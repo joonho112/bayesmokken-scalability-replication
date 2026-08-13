@@ -1,0 +1,54 @@
+{
+  "schema_version": "paperA-v2-phase08-interval-validation-active-receipt-v1",
+  "status": "PASS_ACTIVE_PENDING_INDEPENDENT_VALIDATION",
+  "evidence_stage": "HELD_OUT_VALIDATION",
+  "terminal_engine_gate": "PHASE08_ENGINE_AUDIT_PASS",
+  "root_explicit_release_token": "PHASE08_ENGINE_AUDIT_PASS",
+  "terminal_engine_receipt_sha256": "c17c6096f68b516ab12df43fd404f4b0c7c669a7fd8c168eff759912f10e40d9",
+  "supplemental_prefix_audit": {
+    "status": "PASS",
+    "total_keys": 2700,
+    "b4000_keys": 2160,
+    "b8000_keys": 540,
+    "first_b2000_exact": true,
+    "audit_only": true,
+    "cannot_replace_primary": true,
+    "receipt_sha256": "7a066dcf059f29de2a2cefcc9ee0e65ba9badac47129c5f4647cd8ccdb7eccac",
+    "main_raw_hashes_unchanged": true,
+    "dgp_and_seed_replay_exact": true,
+    "primary_endpoint_replay_exact": true,
+    "primary_threshold_replay_exact": true,
+    "independent_audit_outputs_exact": true,
+    "endpoint_stability_sha256": "52e3f6696f9cbe550e83b50ffc4896b0c00f0e00bf9d380285c881ff01712486",
+    "threshold_stability_sha256": "bffdea566bcebe4efc20916b5265f3fec9435801321961d1a1e564c25493e63a",
+    "key_inventory_sha256": "76b0bc7fb24d2cf0f22d62540421d75e08e1727334dab2a27a2dacfef77a6668",
+    "independent_validation_receipt_sha256": "162bf287995714af4024cf8c0fefe60e3029b62f3a8588268c0fcf465f6f8b78"
+  },
+  "raw_contract_sha256": "ac41fd90909cfb4e0dff1ff595d42783b10e3d61116b33b1a296afe6a15606b0",
+  "interval_endpoints_sha256": "5f9ffab977dd486dcf568e757118eef99105ccab13fd2ca7b51147748c228def",
+  "endpoint_rows_read": 108000,
+  "candidate_endpoint_rows_derived": 162000,
+  "output_grains": {
+    "conditionwise_rows": 96,
+    "familywise_rows": 12,
+    "candidate_rows": 3,
+    "stress_rows": 30
+  },
+  "provisional_decision": {
+    "status": "SELECTED",
+    "selected_candidate_id": "P7-FS-WIDTH-RAW-G025-v1",
+    "required_action": "LOCK_SELECTED_PRIMARY_FOR_UNTOUCHED_TEST",
+    "validation_status": "PENDING_INDEPENDENT_RECOMPUTATION",
+    "sha256": "86724d74481ba58a10bc5f6bbe6c2b5fe30e1cf56189242919e9132f78f7f30c"
+  },
+  "active_manifest_sha256": "b37da022045fdc05c2d9a0ca94dbd4d54cc1d3ba431231292173d88871bc33fa",
+  "code_lock_sha256": "82d3c39c2e8d3231c42ff0e8c0aa1ebbb9b54793ca3bbda8a72f622aacb8122b",
+  "acceptance_threshold_changed": false,
+  "candidate_parameter_changed": false,
+  "fallback_can_rescue": false,
+  "stress_can_rescue_or_veto": false,
+  "phase9_untouched_test_outcomes_accessed": false,
+  "final_signed_decision_emitted": false,
+  "timestamp_policy": "WALL_CLOCK_OMITTED_FOR_BYTE_STABILITY"
+}
+

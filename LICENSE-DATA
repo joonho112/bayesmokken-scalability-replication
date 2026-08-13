@@ -1,0 +1,56 @@
+# Licence for data, exhibits and the guide
+
+Code in this repository is [MIT](LICENSE). Everything that is not code — the
+frozen data snapshot, the rebuilt figures and tables, the provenance record and
+the replication guide — is released under
+**[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)**,
+with one upstream qualification set out below.
+
+Suggested attribution:
+
+> Lee, J. (2026). Replication package for "A Calibrated Bayesian Bootstrap
+> Confidence Interval for Mokken's Scale-Level Scalability Coefficient."
+
+---
+
+## The simulation evidence is unencumbered
+
+The 32-cell confirmatory study is synthetic. Its data-generating processes,
+seeds, and 108,000 replications are the authors' own, generated from the
+documented seed tree in [`provenance/seed-tree.md`](provenance/seed-tree.md).
+The three worker tiers under `data-frozen/worker-tiers/` — 648,000 interval
+endpoints, 324,000 threshold scores, and 108,000 replication feature rows —
+carry no third-party terms.
+
+## The empirical responses carry upstream terms, and they are compatible
+
+`data-frozen/empirical/responses/` holds an administration of the Scientific
+Reasoning Scale that this package **redistributes under the licence its
+depositors chose**. Two hops matter, and both are recorded in
+[`DATA_ACCESS.md`](DATA_ACCESS.md).
+
+**Origin.** Caliciuri et al. (2024), *Psychometric properties of the Scientific
+Reasoning Scale: application to the Italian context*, deposited at OSF project
+[`jk9dp`](https://osf.io/jk9dp/). The project carries
+**CC BY Attribution 4.0 International** (OSF licence id
+`563c1cf88c5e4a3877f9e96a`), verified against the OSF API on 2026-07-26.
+CC BY 4.0 permits redistribution with attribution, which is why the responses
+ship here rather than being left as a download instruction.
+
+**Rendering.** The analysis did not consume the depositors' SPSS file directly.
+It consumed the [Item Response Warehouse](https://datapages.github.io/irw/)
+rendering of that dataset, produced by the IRW transform
+`PPSRS_Caliciuri_2024.r`. The long-format CSV and RDS in this package are that
+rendering, mirrored byte-for-byte under a recorded digest.
+
+**What a downstream user inherits.** Attribution to Caliciuri et al. (2024) for
+the responses, and credit to the Item Response Warehouse for the rendering. The
+authors of this package cannot and do not relicense either.
+
+## Everything else
+
+Figures, tables, the ledger, the codebook, the provenance registers and the
+replication guide are CC BY 4.0 without qualification.
+
+Artifact-class routing — which file falls under which licence — is stated
+explicitly in [`LICENSE-SCOPE.md`](LICENSE-SCOPE.md).

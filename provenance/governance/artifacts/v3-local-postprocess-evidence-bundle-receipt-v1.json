@@ -1,0 +1,34 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-local-postprocess-evidence-bundle-receipt-v1",
+  "status": "PASS",
+  "gate_id": "G-V3.3 EVIDENCE_BUNDLE_SEALED",
+  "sealed_at_utc": "2026-07-26T02:42:40Z",
+  "scientific_gate_status": "PASS",
+  "scientific_gate_id": "G-V3.1 INTERVAL_POSITIVE",
+  "local_completion_receipt": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-local-postprocess-completion-receipt-v1.json",
+    "sha256": "d31717c5e95afc469518be090f39a6d88aa067b308fbe6995b9bff0de796a405"
+  },
+  "evidence_bundle": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-local-postprocess-evidence-bundle-v1.tar.gz",
+    "sha256": "db870efafdf5cfd34d33bfd529d3396605d91dda8cc099b7388c6d3ffb5761f2",
+    "bytes": 1317770,
+    "tar_members": 46,
+    "unsafe_tar_paths": 0,
+    "appledouble_files": 0
+  },
+  "completion_log": {
+    "qmd_project_relative_path": "log/028_v3-local-postprocessing-and-interval-gate.qmd",
+    "qmd_sha256": "78025ab122f84c34df4beca631b5f927567c6a16a12505249eabc7cdef069d19",
+    "html_project_relative_path": "log/028_v3-local-postprocessing-and-interval-gate.html",
+    "html_sha256": "11492e953ce43db7cbbf06c02b4e8d8a0cad59f15279269a0679afe59a7f6084"
+  },
+  "raw_transfer_bundle_sha256": "9d9a55d7673137482daf1940dfc75dc6675108c5a3e976976e7a8c4d6f6b4afb",
+  "criteria_passed": 9,
+  "criteria_total": 9,
+  "independent_validation_checks_passed": 14,
+  "independent_validation_checks_total": 14,
+  "raw_files_modified": false,
+  "gcp_accessed": false,
+  "next_action": "INTEGRATE_VALIDATED_INTERVAL_RESULT_INTO_MANUSCRIPT"
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-finalizer-postcompute-preevaluation-addendum-v1",
+  "status": "RELEASED_POSTCOMPUTE_PREEVALUATION",
+  "gate_id": "G-V3.0G FINALIZER_SERIALIZATION_REPAIR_RELEASED",
+  "released_at_utc": "2026-07-26T02:30:20Z",
+  "user_authority": "POSTPROCESS_DOWNLOADED_RAW_RESULTS_LOCALLY",
+  "original_authority_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "local_import_receipt": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-local-raw-import-receipt-v1.json",
+    "sha256": "6a4f5a797beb05702222d539fcd644153215d52dda71d2ef5066e263a35de7f8",
+    "bundle_sha256": "9d9a55d7673137482daf1940dfc75dc6675108c5a3e976976e7a8c4d6f6b4afb"
+  },
+  "failure_evidence": {
+    "launch_terminal_receipt_project_relative_path": "codebase/research/v3/confirmatory-restart/evaluation-runs/fresh-untouched-test-v1/launch-metadata/launch-terminal-receipt-v1.json",
+    "launch_terminal_receipt_sha256": "d880c95b93c08e7142df9d72edf90165fd69f41820cb6bd0c24c0b9050e13120",
+    "launch_terminal_status": "PASS",
+    "generated_replication_keys": 108000,
+    "worker_receipts_passed": 12,
+    "serialized_hash_container": "UNNAMED_JSON_ARRAY_LENGTH_12",
+    "actual_receipt_hashes_match_array_positions": true,
+    "original_finalizer_error": "[WORKER_RECEIPT_HASH] 1"
+  },
+  "original_finalizer": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/analysis/finalize_fresh_test_v3_restart_v1.R",
+    "sha256": "75d09e73595328179250a1941562211d830bbc1f5f3859c543c233521d2e31fd"
+  },
+  "replacement_finalizer": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/analysis/finalize_fresh_test_v3_restart_v2.R",
+    "sha256": "536df4e14723661c55136b7b4ef3b7c957cbf161f7ff6be24a1b774db202beb9"
+  },
+  "independent_validator": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/analysis/independently_validate_fresh_test_v3_restart_v2.R",
+    "sha256": "a548ed7f2856f1f5163cfe111be6c4c7ebcac4a2169f41fd716fbb62928b4267",
+    "preoutcome_addendum_project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-independent-validator-preoutcome-addendum-v1.json",
+    "preoutcome_addendum_sha256": "98b0e4b0d6753023107483ded72e075ded7702c3a42838b8764b94ba3240e35b",
+    "unchanged_for_this_repair": true,
+    "recomputes_summary_and_gate_from_worker_endpoints": true
+  },
+  "outcome_boundary": {
+    "raw_replication_feature_rows_persisted": 108000,
+    "raw_interval_endpoint_rows_persisted": 648000,
+    "raw_threshold_score_rows_persisted": 324000,
+    "scientific_csv_rows_semantically_read": 0,
+    "scientific_gate_status": "NOT_EVALUATED",
+    "final_directory_present": false,
+    "v2_r02_files_read": 0
+  },
+  "repair_contract": {
+    "receipt_hash_lookup": "POSITIONAL_ARRAY_INDEX_BY_WORKER_ID",
+    "worker_id_range": "1:12",
+    "expected_positional_hash_count": 12,
+    "expected_hash_format": "LOWERCASE_SHA256",
+    "raw_files_modified": false,
+    "scientific_method_changed": false,
+    "acceptance_criteria_changed": false,
+    "seed_namespace_changed": false,
+    "comparator_set_changed": false,
+    "test_reselection_allowed": false,
+    "threshold_scores_allowed_in_interval_gate": false,
+    "original_summarizer_reused": true,
+    "original_evaluator_reused": true
+  },
+  "execution_contract": {
+    "environment": "LOCAL_MACOS",
+    "output_root_project_relative_path": "codebase/research/v3/confirmatory-restart/evaluation-runs/fresh-untouched-test-v1",
+    "final_root_must_be_absent_before_execution": true,
+    "run_replacement_finalizer_once": true,
+    "run_independent_validator_v2_after_finalizer": true,
+    "preserve_aws_ebs_original": true
+  },
+  "next_action": "RUN_HASH_BOUND_FINALIZER_V2_THEN_INDEPENDENT_VALIDATOR_V2"
+}

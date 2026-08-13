@@ -1,0 +1,35 @@
+# Which licence covers which file
+
+Two licences apply. This file routes every artifact class to one of them so the
+question never needs to be inferred from a file's location.
+
+The machine-readable authority is `provenance/release-files.csv`, with one row
+per public file. **Executable type takes precedence over directory:** every
+`.R`, `.py`, and `.sh` file is MIT-licensed even when it sits under
+`data-frozen/` or `provenance/`. The path rules below apply after that override.
+
+| Path | Class | Licence |
+|---|---|---|
+| `00_setup.R`, `common/`, `exhibits/`, `verification/`, `reference-code/` | code | [MIT](LICENSE) |
+| `data-frozen/design/`, `data-frozen/confirmatory/`, `data-frozen/worker-tiers/`, `data-frozen/validation/` | synthetic simulation evidence | [CC BY 4.0](LICENSE-DATA) |
+| `data-frozen/empirical/artifacts/` | derived statistics from the SRS application | [CC BY 4.0](LICENSE-DATA) |
+| `data-frozen/empirical/responses/` | **third-party responses** | CC BY 4.0 **upstream** — Caliciuri et al. (2024), OSF `jk9dp`; see [LICENSE-DATA](LICENSE-DATA) |
+| `outputs/` | rebuilt figures and tables | [CC BY 4.0](LICENSE-DATA) |
+| `provenance/` | protocol, receipts, registers (except executable code) | [CC BY 4.0](LICENSE-DATA) |
+| `docs/` | the replication guide | [CC BY 4.0](LICENSE-DATA) |
+| `verification/oracles/` | code | [MIT](LICENSE) |
+
+The release-boundary audit rejects an executable whose per-file register does
+not resolve to MIT and rejects any public file missing a classification.
+
+## The one case that is not ours to grant
+
+`data-frozen/empirical/responses/` is redistributed under the depositors' own
+CC BY 4.0 terms. This package adds no restriction and removes none. A user who
+redistributes those files inherits the obligation to attribute Caliciuri et al.
+(2024), independently of anything this package says.
+
+## What is not here
+
+The `bayesmokken` package is not vendored. It is a separate public repository
+with its own licence: <https://github.com/joonho112/bayesmokken>.

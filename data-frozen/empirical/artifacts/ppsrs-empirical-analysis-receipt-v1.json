@@ -1,0 +1,54 @@
+{
+  "schema_version": "paperA-v3-ppsrs-empirical-analysis-receipt-v1",
+  "generated_at_utc": "2026-07-26 23:21:53 UTC",
+  "status": "PASS_EMPIRICAL_RESULTS_READY",
+  "phase_scope": "11.5-11.8",
+  "terminal_state": "STOP_AFTER_EMPIRICAL_RESULTS",
+  "dataset_id": "ppsrs_caliciuri_2024",
+  "n": 337,
+  "j": 11,
+  "fixed_items": ["SRS1", "SRS2", "SRS3", "SRS4", "SRS5", "SRS6", "SRS7", "SRS8", "SRS9", "SRS10", "SRS11"],
+  "classical": {
+    "scale_H": 0.13020592996257491,
+    "mokken_scale_H": 0.13020592996257208,
+    "mokken_scale_se": 0.01483085959402553,
+    "maximum_absolute_mokken_concordance_difference": 4.7462034302725442e-15
+  },
+  "selected_interval": {
+    "method_id": "P7-FS-WIDTH-RAW-G025-v1",
+    "point_estimate": 0.13020592996257491,
+    "raw_lower": 0.10291024334766455,
+    "raw_upper": 0.1614430587653006,
+    "gamma": 0.25,
+    "width_multiplier": 1.0136183677675712,
+    "calibrated_lower": 0.10251168264425019,
+    "calibrated_upper": 0.16184161946871498,
+    "endpoint_clipping": "NONE",
+    "status": "OK",
+    "conventional_0_30_relation": "CALIBRATED_INTERVAL_ENTIRELY_BELOW_0.30"
+  },
+  "sensitivity": {
+    "main_seed": 2026072611,
+    "main_draws": 50000,
+    "defined_draws": 50000,
+    "undefined_draws": 0,
+    "endpoint_mcse": [0.00016978991534173491, 0.00019008666567564439],
+    "full_seed_calibrated_lower_range": [0.10251168264425019, 0.1027740887807676],
+    "full_seed_calibrated_upper_range": [0.16113372844659887, 0.16184161946871498],
+    "item_order_maximum_drawwise_difference": 2.8033131371785203e-15
+  },
+  "validation": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0
+  },
+  "scope": {
+    "item_and_pair_H": "DESCRIPTIVE_ONLY_NO_CALIBRATED_INTERVAL",
+    "threshold_branch": "DEFERRED_NO_SCORE_GENERATED",
+    "alternative_item_subsets": 0,
+    "six_item_subset_analyses": 0,
+    "package_steps_executed": false,
+    "phase12_executed": false
+  }
+}
+

@@ -1,0 +1,47 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-local-raw-import-receipt-v1",
+  "status": "PASS",
+  "gate_id": "G-V3.0F LOCAL_RAW_IMPORT_VERIFIED",
+  "verified_at_utc": "2026-07-26T02:28:25Z",
+  "source_cloud_provider": "AWS_EC2_ONLY",
+  "gcp_accessed": false,
+  "bundle": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-aws-raw-transfer-bundle-v1.tar.gz",
+    "sha256": "9d9a55d7673137482daf1940dfc75dc6675108c5a3e976976e7a8c4d6f6b4afb",
+    "bytes": 34583194,
+    "verified_before_extraction": true,
+    "tar_members": 86,
+    "unsafe_tar_paths": 0
+  },
+  "manifest": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-aws-raw-transfer-manifest-v1.tsv",
+    "sha256": "5d17de7ef839219ff0d9d30714a07278de5472f1191e69bf0d394dff01308e7f",
+    "entries": 70,
+    "hashes_verified_in_staging": 70,
+    "sizes_verified_in_staging": 70
+  },
+  "local_raw_import": {
+    "output_root_project_relative_path": "codebase/research/v3/confirmatory-restart/evaluation-runs/fresh-untouched-test-v1",
+    "output_root_absent_before_import": true,
+    "raw_output_files": 61,
+    "raw_output_bytes": 395113736,
+    "raw_file_hashes_verified_after_import": 61,
+    "raw_file_sizes_verified_after_import": 61,
+    "final_directory_present": false
+  },
+  "declared_scientific_rows_from_worker_receipts": {
+    "replication_features": 108000,
+    "interval_endpoints": 648000,
+    "threshold_scores": 324000
+  },
+  "evidence_boundary": {
+    "scientific_csv_rows_semantically_read_during_transfer": 0,
+    "scientific_gate_status": "NOT_EVALUATED",
+    "method_reselection_performed": false,
+    "acceptance_criteria_modified": false,
+    "v2_r02_files_read": 0
+  },
+  "transfer_authority_sha256": "c12d5e105fd9649643ff2995b19731b7c59b71823a2dce69cb7c67fd0883095a",
+  "aws_transfer_receipt_sha256": "313124cf40df942e40edcb76be6a261d33a24dd146a2bc64e88152cae0a91ddb",
+  "next_action": "RELEASE_MINIMAL_FINALIZER_REPAIR_ADDENDUM_BEFORE_SEMANTIC_CSV_PARSE"
+}

@@ -1,0 +1,79 @@
+# The SRS application
+
+An Italian administration of the Scientific Reasoning Scale: **337 complete
+cases, 11 true/false items, 55 item pairs.**
+
+## The result
+
+| | |
+|---|---|
+| Scale H | **0.1302** |
+| Raw equal-tail 95 % interval | [0.10291, 0.16144] |
+| **Calibrated 95 % interval** | **[0.10251, 0.16184]** |
+| Width multiplier | **1.0136** |
+| `mokken::coefH()` scale H | 0.1302059299625**72** |
+| `mokken` standard error | 0.014831 |
+
+The interval sits far below any conventional scalability threshold — and says
+so *with a margin of error*, which is the point of the exercise. Reporting
+H = 0.13 alone leaves a reader unable to tell a precisely-estimated weak scale
+from a noisy one.
+
+## Item and pair structure
+
+| | |
+|---|---|
+| Item H range | 0.0534 (SRS1) – 0.2290 (SRS10) |
+| Pairs with **negative** H | **5** of 55 |
+| Largest pair H | 0.644 (SRS8–SRS10) |
+
+Five negative pair coefficients in a scale whose overall H is 0.13 is a
+coherent picture, not an anomaly: the items are not measuring one thing
+strongly, and the interval reflects that rather than smoothing it over.
+
+## What the .30 line is not
+
+Figure 6 draws a reference at H = 0.30 because that is the rule of thumb
+readers orient against. It is **descriptive only**. No threshold is tested, and
+no probability of exceeding one is reported — the package computes no threshold
+probabilities at all.
+
+## Concordance with an independent implementation
+
+The point estimates were checked against `mokken::coefH()` — a separate
+codebase by different authors — at scale, item and pair level: **67 values.**
+
+The oracle lane recomputes this live from the shipped responses:
+
+| | agreement |
+|---|---|
+| scale H | \|diff\| = 8.33e-17 |
+| 11 item values | max \|diff\| = 5.00e-16 |
+| 55 pair values | max \|diff\| = 5.00e-16 |
+| the locked artifact's own claim | max = 4.75e-15 |
+
+```bash
+Rscript verification/oracles/run_oracles.R
+```
+
+The fourth row asks a different question from the first three: not *does mokken
+still agree*, but *was the locked concordance artifact telling the truth about
+the agreement it recorded*.
+
+## Stability
+
+`ppsrs-seed-sensitivity-v1.csv` and `ppsrs-draw-count-sensitivity-v1.csv` record
+how the interval moves with the bootstrap seed and with the number of draws;
+Figure G1 shows it. The spread is small relative to the interval's width, which
+is what makes a single reported interval defensible.
+
+## Provenance
+
+The responses reach the analysis through two hops — OSF deposit → Item Response
+Warehouse rendering → the mirror shipped here — and both are digest-locked. See
+[the data chapter](03-data.qmd#where-the-responses-come-from) and
+`DATA_ACCESS.md`.
+
+The eligibility decision (which respondents and items enter the analysis) was
+fixed in `ppsrs-empirical-eligibility-contract-v1.yml` before the analysis ran;
+that contract ships under `provenance/governance/protocol/ppsrs/`.

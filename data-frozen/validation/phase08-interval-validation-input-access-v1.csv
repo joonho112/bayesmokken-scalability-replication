@@ -1,0 +1,8 @@
+"input_id","relative_path","sha256","rows_read","evidence_scope","phase9_outcome"
+"TERMINAL_ENGINE_RECEIPT","codebase/research/v2/evaluation-runs/phase08-validation/engine/artifacts/phase08-engine-validation-receipt-v1.json","c17c6096f68b516ab12df43fd404f4b0c7c669a7fd8c168eff759912f10e40d9",0,"HELD_OUT_VALIDATION",FALSE
+"RAW_CONTRACT","codebase/research/v2/evaluation-runs/phase08-validation/engine/artifacts/phase08-raw-data-contract-v1.json","ac41fd90909cfb4e0dff1ff595d42783b10e3d61116b33b1a296afe6a15606b0",0,"HELD_OUT_VALIDATION",FALSE
+"INTERVAL_ENDPOINTS","codebase/research/v2/evaluation-runs/phase08-validation/raw/interval-endpoints-v1.csv","5f9ffab977dd486dcf568e757118eef99105ccab13fd2ca7b51147748c228def",108000,"HELD_OUT_VALIDATION",FALSE
+"PHASE6_ALLOCATION","codebase/research/v2/evaluation-charter/protocol/registries/cell-evidence-allocation-v1.csv","33ac3358d8531e066d3fd645c725cb8cf170927cc8d47526aa5d056fbfc1ffa0",32,"OUTCOME_BLIND_PROTOCOL",FALSE
+"PHASE7_CANDIDATE_REGISTRY","codebase/research/v2/evaluation-runs/phase07-training/analysis/interval/artifacts/interval-candidate-registry-v1.csv","92bebe4362949115944f6f95a32805c0c4a5eb430eae2ba90099ac54ffb6b886",3,"V2_TRAINING_ONLY_CANDIDATES",FALSE
+"OUTCOME_BLIND_CODE_LOCK","codebase/research/v2/evaluation-runs/phase08-validation/analysis/interval/artifacts/interval-validation-code-lock-v1.csv","82d3c39c2e8d3231c42ff0e8c0aa1ebbb9b54793ca3bbda8a72f622aacb8122b",16,"OUTCOME_BLIND_CODE",FALSE
+"ROOT_EXPLICIT_RELEASE_TOKEN","NOT_A_FILE__ENVIRONMENT_RELEASE_TOKEN","",0,"PHASE08_ENGINE_AUDIT_PASS",FALSE

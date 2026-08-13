@@ -1,0 +1,157 @@
+# The simulation pipeline
+
+The confirmatory study ran once, on one cloud instance, in July 2026. This
+chapter is the short version; `reference-code/PIPELINE.md` is the full one, and
+every figure in both is drawn from a receipt that ships.
+
+## What ran
+
+| | |
+|---|---|
+| Instance | AWS EC2 `c6a.8xlarge`, `us-east-1d`, 32 logical cores |
+| Workers | 12, in a detached `tmux` session |
+| Output | 61 files, **395,113,736 bytes** |
+| Design | 22 regular cells × 4,000 + 10 stress × 2,000 = **108,000** replications |
+
+The launcher, worker, finalizer and independent validator were all **hash-bound
+and reused unchanged** from the pre-declared protocol. The output root was
+verified absent before the run started, so nothing could be mistaken for a
+previous attempt.
+
+## It did not go smoothly, and that is on the record
+
+`v3-aws-run-completion-marker-v1.txt`:
+
+```
+status=FAIL
+exit_status=1
+scientific_gate=NOT_EVALUATED_OR_NOT_FINALIZED
+```
+
+All twelve workers finished and their receipts passed. The **remote finalizer**
+then failed on a worker-receipt hash check. The marker is explicit that the
+scientific gate was *not evaluated* on the instance — which is the honest
+state: the raw evidence existed, and nothing had yet judged it.
+
+Rather than repair a finalizer in place on a machine holding un-adjudicated
+results, the raw output was bundled, transferred and finalized locally:
+
+| Step | Result |
+|---|---|
+| Bundle | 34,583,194 bytes, 86 members, **0 unsafe tar paths** |
+| Manifest | 70 entries, 70 hashes and sizes verified in staging |
+| Import | output root confirmed absent first; **61 files, 61 hashes verified** |
+
+The bundle was verified *before* extraction. Its SHA-256 appears in the import
+receipt and again in the post-process receipt, so the chain from instance to
+local disk closes on a digest rather than on a claim.
+
+::: {.callout-note}
+A pipeline that reported success at every step would tell you less than this
+one does. The failure, the transfer, and the re-verification are all part of
+what makes the final result checkable.
+:::
+
+## A defect was found, confirmed, and bounded — before the gate
+
+Before any outcome was evaluated, an audit compared the truth values in the
+launch lock against those serialized into the endpoint files.
+
+| | |
+|---|---|
+| Endpoint rows scanned | 648,000 |
+| Cells with exact binary match | 8 of 32 |
+| Cells with a mismatch | **24** |
+| Maximum absolute difference | **3.886e-16** |
+| Inside the worker's 1e-12 tolerance | all 32 |
+
+Twenty-four cells disagreed in the last bit or two of the double, from a
+round-trip through serialization. The audit read **only** the two semantic
+columns it needed and computed no coverage or efficiency metric — recorded in
+the receipt as `coverage_or_efficiency_metrics_computed: false` — so confirming
+the defect could not have informed the result.
+
+The gate id is `G-V3.0H TRUTH_SERIALIZATION_DEFECT_CONFIRMED` and the status is
+`PASS_DEFECT_CONFIRMED`: real, bounded at 4e-16, and on the record.
+
+::: {.callout-warning}
+## Two numbers that are easy to conflate
+
+`3.886e-16` is the **serialization** difference — between two encodings of the
+same truth value.
+
+`6.100303595602e-11` is the **design residual** — how far realised population
+values sit from the design's targets. Four orders of magnitude larger, a
+different quantity, and the only one of the two that is a registered ledger key.
+:::
+
+## Then the gate
+
+| | |
+|---|---|
+| Scientific gate `G-V3.1 INTERVAL_POSITIVE` | **PASS**, 9 of 9 criteria |
+| Independent validation | **PASS**, 14 of 14 checks |
+| Selected primary | `P7-FS-WIDTH-RAW-G025-v1` |
+| Replication keys | **108,000** |
+| Interval endpoint rows | **648,000** |
+| Threshold score rows | **324,000** |
+
+Those three counts are the tiers this package ships, confirmed by a receipt
+written at the time rather than by counting files afterwards. The readers in
+`common/R/io.R` assert the same numbers on every load.
+
+## The reference code
+
+`reference-code/` holds the pipeline as it ran. The registered runnable layer
+does not source, import, or execute it:
+
+```bash
+python3 verification/verify_quarantine.py
+```
+
+Verification may still read archival files as text/data for banner and digest
+checks. The execution boundary is a rule, not an accident. The archival code
+cannot run here — it needs the research
+tree's layout, a twelve-worker fleet and about 32 core-hours — and keeping it
+unsourced means it cannot break a build, which in turn lets it stay **faithful
+to what actually ran** rather than being quietly modernised until it no longer
+documents the run it exists to document.
+
+```
+reference-code/
+  R/dgp/          the four data-generating families
+  R/metrics/      coefficient, coverage-MC, probability calibration
+  R/primary/      the confirmatory engine and its shards
+  R/comparators/  NPB percentile, screened delta Wald, MAEL
+  dgp-v3/         the v3 generators and the truth oracle, as they ran
+  scripts/        32 launch, lock, audit, profile and summarize scripts
+  PIPELINE.md     the full narrative
+```
+
+Every `.R` file carries a nine-line banner saying it is archival. **No code line
+was changed**: `ARCHIVAL-DIGESTS.csv` records the archival and shipped SHA-256
+for all 52 files, so `tail -n +11 <file> | shasum -a 256` recovers the original
+exactly.
+
+### The `-v1.1` pairs
+
+Several engine and script files exist in a base and a `-v1.1` form. The `-v1.1`
+set produced the shipped evidence; the base set is its predecessor. Both ship
+because the audit scripts that compare them —
+`audit-primary-v1.1-execution-path.R`, `validate-primary-runtime-identity.R` —
+are part of the record. Reading the pair is how you check that the revision
+changed what it said it changed.
+
+## What you can and cannot re-run
+
+**Cannot:** the pipeline. Documented, not enabled.
+
+**Can:** everything downstream. `exhibits/00_build_all.R` rebuilds all 15
+exhibits and the ledger in about six seconds.
+
+**Can, independently:** recompute any coverage number from
+`data-frozen/worker-tiers/endpoints/`. All 648,000 rows are there, with
+`interval_defined` so undefined intervals can be counted as the unconditional
+misses they are. And `replication-features/` carries the seed of every one of
+the 108,000 replications, so an individual replication can be regenerated
+rather than taken on trust — `provenance/seed-tree.md` shows how.

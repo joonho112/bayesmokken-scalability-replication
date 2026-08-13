@@ -1,0 +1,2 @@
+"dataset_id","n","j","scale_H","scale_covariance_numerator","scale_maximum_covariance_denominator","normalized_scale_denominator","mokken_scale_H","mokken_scale_se","maximum_pair_H","minimum_pair_H","maximum_item_H","minimum_item_H","number_negative_pair_H","number_negative_item_H","calibrated_lower","calibrated_upper"
+"ppsrs_caliciuri_2024",337,11,0.130205929962575,1.25221671406813,9.61720187727285,0.174858215950416,0.130205929962572,0.0148308595940255,0.644358455720695,-0.0666572184429287,0.228970128197267,0.0533662872216579,5,0,0.10251168264425,0.161841619468715

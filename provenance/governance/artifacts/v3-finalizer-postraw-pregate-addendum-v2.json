@@ -1,0 +1,95 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-finalizer-postraw-pregate-addendum-v2",
+  "status": "RELEASED_POSTRAW_PREGATE",
+  "gate_id": "G-V3.0I FINALIZER_TRUTH_CANONICALIZATION_REPAIR_RELEASED",
+  "released_at_utc": "2026-07-26T02:36:09Z",
+  "user_authority": "POSTPROCESS_DOWNLOADED_RAW_RESULTS_LOCALLY",
+  "original_authority_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "supersedes": {
+    "addendum_project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-finalizer-postcompute-preevaluation-addendum-v1.json",
+    "addendum_sha256": "35ce30c332924f1aad0a36701a761a3046eec503498c497e02df5a62a2f8eaba",
+    "reason": "WORKER_TRUTH_H_WITHIN_TOLERANCE_BUT_NOT_BINARY_IDENTICAL_TO_LAUNCH_LOCK",
+    "prior_finalizer_error": "[TEST_TRUTH_H_MISMATCH] Endpoint truth_h differs from the launch-locked DGP truth oracle.",
+    "prior_finalizer_created_final_directory": false,
+    "prior_finalizer_computed_coverage_or_efficiency_metrics": false,
+    "prior_finalizer_evaluated_scientific_gate": false
+  },
+  "local_import_receipt": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-local-raw-import-receipt-v1.json",
+    "sha256": "6a4f5a797beb05702222d539fcd644153215d52dda71d2ef5066e263a35de7f8",
+    "bundle_sha256": "9d9a55d7673137482daf1940dfc75dc6675108c5a3e976976e7a8c4d6f6b4afb"
+  },
+  "truth_diagnostic_receipt": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-truth-serialization-diagnostic-receipt-v1.json",
+    "sha256": "c7a4cafe2296663f6cfe4609fa6f12bc67a230ae8f254839fc36e257d6867480",
+    "by_cell_project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-truth-serialization-mismatch-by-cell-v1.csv",
+    "by_cell_sha256": "f12d3f4f9551bf5bf6514414542bf46af63a93ae160963937b90764f7c5085d0",
+    "cells_checked": 32,
+    "cells_with_binary_mismatch": 24,
+    "maximum_absolute_truth_difference": 3.88578058618805e-16,
+    "all_cells_within_worker_tolerance_1e12": true
+  },
+  "original_finalizer": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/analysis/finalize_fresh_test_v3_restart_v1.R",
+    "sha256": "75d09e73595328179250a1941562211d830bbc1f5f3859c543c233521d2e31fd"
+  },
+  "prior_replacement_finalizer": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/analysis/finalize_fresh_test_v3_restart_v2.R",
+    "sha256": "536df4e14723661c55136b7b4ef3b7c957cbf161f7ff6be24a1b774db202beb9",
+    "status": "FAIL_CLOSED_BEFORE_SUMMARY_OR_GATE"
+  },
+  "replacement_finalizer": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/analysis/finalize_fresh_test_v3_restart_v3.R",
+    "sha256": "75b6c64fdc76c451090329f2299495410409d313b2cd91f4aa2780698fb6b516"
+  },
+  "independent_validator": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/analysis/independently_validate_fresh_test_v3_restart_v3.R",
+    "sha256": "c95887d6d51ce374bcc85e2729b748602b8807f84db18f7bccf7968fa47b227f",
+    "preoutcome_addendum_project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-independent-validator-preoutcome-addendum-v1.json",
+    "preoutcome_addendum_sha256": "98b0e4b0d6753023107483ded72e075ded7702c3a42838b8764b94ba3240e35b",
+    "recomputes_summary_and_gate_from_worker_endpoints": true,
+    "applies_same_launch_truth_canonicalization_independently": true
+  },
+  "outcome_boundary": {
+    "raw_replication_feature_rows_persisted": 108000,
+    "raw_interval_endpoint_rows_persisted": 648000,
+    "raw_threshold_score_rows_persisted": 324000,
+    "prior_finalizer_feature_rows_semantically_read": 108000,
+    "prior_finalizer_endpoint_rows_semantically_read": 648000,
+    "truth_diagnostic_endpoint_rows_scanned": 648000,
+    "truth_diagnostic_semantic_columns": [
+      "cell_id",
+      "truth_h"
+    ],
+    "threshold_score_rows_semantically_read": 0,
+    "coverage_or_efficiency_metrics_computed": false,
+    "scientific_gate_status": "NOT_EVALUATED",
+    "final_directory_present": false,
+    "v2_r02_files_read": 0
+  },
+  "repair_contract": {
+    "receipt_hash_lookup": "POSITIONAL_ARRAY_INDEX_BY_WORKER_ID",
+    "truth_h_handling": "VERIFY_WITHIN_1E12_THEN_CANONICALIZE_TO_LAUNCH_LOCK_IN_MEMORY",
+    "raw_files_modified": false,
+    "canonicalization_is_in_memory_only": true,
+    "launch_manifest_is_truth_authority": true,
+    "maximum_allowed_truth_residual": 1e-12,
+    "scientific_method_changed": false,
+    "acceptance_criteria_changed": false,
+    "seed_namespace_changed": false,
+    "comparator_set_changed": false,
+    "test_reselection_allowed": false,
+    "threshold_scores_allowed_in_interval_gate": false,
+    "original_summarizer_reused": true,
+    "original_evaluator_reused": true
+  },
+  "execution_contract": {
+    "environment": "LOCAL_MACOS",
+    "output_root_project_relative_path": "codebase/research/v3/confirmatory-restart/evaluation-runs/fresh-untouched-test-v1",
+    "final_root_must_be_absent_before_execution": true,
+    "run_replacement_finalizer_v3_once": true,
+    "run_independent_validator_v3_after_finalizer": true,
+    "preserve_aws_ebs_original": true
+  },
+  "next_action": "RUN_HASH_BOUND_FINALIZER_V3_THEN_INDEPENDENT_VALIDATOR_V3"
+}

@@ -1,0 +1,120 @@
+# Getting started
+
+## Requirements
+
+The publication-parity build is declared for **macOS** because the published
+PDFs were produced with the Quartz device. It requires R ≥ 4.1 and eleven CRAN
+packages: `dplyr`, `tidyr`, `readr`, `ggplot2`, `scales`, `patchwork`, `tibble`,
+`ragg`, `yaml`, `digest`, and `jsonlite`.
+
+Four command-line tools: `pdfinfo` and `pdftoppm` (Poppler — figure parity
+renders PDFs to compare pixels), `python3` (the disclosure scan), and `quarto`
+(the release-gated guide render).
+
+**Optional:** `mokken` and `bayesmokken`. They are needed only for the
+[independent oracle lane](09-reproducibility.qmd#the-independent-oracle-lane).
+Without them the oracle reports `skipped` and everything else runs normally.
+
+## Check the contract first
+
+```bash
+Rscript 00_setup.R
+```
+
+It reports what is missing and **installs nothing**. It reads the contract from
+`config.yml`, exercises a JSON receipt parse and a one-page Quartz PDF, and
+checks Quarto. Exit status 0 means the release commands below will work.
+
+Typical output ends with the frozen tiers:
+
+```
+frozen snapshot
+OK    data-frozen/design                        1 files
+OK    data-frozen/confirmatory                  11 files
+OK    data-frozen/worker-tiers/endpoints        12 files
+OK    data-frozen/worker-tiers/threshold-scores 12 files
+OK    data-frozen/worker-tiers/replication-features 12 files
+...
+contract met.
+```
+
+## Rebuild everything
+
+```bash
+Rscript exhibits/00_build_all.R
+```
+
+About six seconds. It writes 9 figures (PDF + PNG) to `outputs/figures/`, 6
+LaTeX floats to `outputs/floats/`, and the 196-key ledger to
+`outputs/key_numbers.csv`.
+
+**Order matters and the driver enforces it.** `01_build_key_numbers.R` runs
+first: it writes the ledger that every other generator asserts its displayed
+values against, and `00_common.R` refuses to define `kn()` without it.
+
+## Check it reproduced
+
+```bash
+Rscript verification/verify_reproduction.R
+```
+
+```
+16 / 16 exhibits reproduce
+```
+
+The target is the **published manuscript build**, not this package's own
+output — so a pass means the rebuild agrees with print, not merely with itself.
+
+## Run everything, from a bare copy
+
+```bash
+bash verification/cold_start_rehearsal.sh
+```
+
+About 19 seconds. It copies the package to a temporary location, deletes the
+build outputs so the rebuild is genuine, and runs the whole workflow **by
+absolute path from outside the copy** — which is how a reader actually invokes
+things, and what catches path handling that only works when the working
+directory happens to be right.
+
+It deliberately puts the copy under a directory whose name contains a space.
+That is not decoration: R encodes spaces in the `--file=` argument as `~+~`,
+and an absolute invocation from such a directory silently resolves to a path
+that does not exist. It broke `00_setup.R` during development and this test is
+what found it.
+
+## What green looks like
+
+```
+ok  00_setup.R                    1s     ok  verify_governance.R      1s
+ok  exhibits/00_build_all.R       6s     ok  disclosure_scan.py       8s
+ok  verify_reproduction.R         1s     ok  oracles/run_oracles.R    1s
+ok  verify_manuscript_numbers.R   0s
+ok  verify_semantics.R            1s
+8 passed, 0 failed
+```
+
+## When it is not green
+
+| Symptom | Likely cause |
+|---|---|
+| `could not find .replication-root` | You moved a script out of the package. Root resolution walks up from the file to a `.replication-root` marker. |
+| `contract violation: … expected N rows, read M` | A frozen tier was copied incompletely. Every read asserts its shape; this is that assertion working. |
+| One figure fails, geometry matches, pixels differ | Almost certainly a different Poppler build. See [reproducibility](09-reproducibility.qmd#known-limits). |
+| A float differs | Not a rendering tolerance issue — LaTeX has none. Something real changed; read the diff. |
+| An oracle fails | A finding about the **method**, not the packaging. Do not reconcile it against the locked artifact. |
+
+## Running the pieces individually
+
+```bash
+Rscript verification/verify_manuscript_numbers.R   # ledger digest + 62 predicates
+Rscript verification/verify_semantics.R            # registers, chart specs, codebook
+Rscript verification/verify_governance.R           # the receipt chain
+python3 verification/disclosure_scan.py            # is anything here that shouldn't be
+Rscript verification/oracles/run_oracles.R         # the independent lane
+bash    verification/negative_controls.sh          # do the gates fail when they should
+```
+
+`negative_controls.sh` is the one worth running if you doubt any of the others.
+It plants a defect in a scratch copy and asserts the owning gate turns red —
+including a control that changes nothing and requires all five gates to pass.

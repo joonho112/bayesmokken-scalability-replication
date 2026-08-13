@@ -1,0 +1,31 @@
+"test_id","expected","observed","pass","detail","phase8_outcome_accessed","phase9_outcome_accessed"
+"WILSON_PHASE6_IDENTITY_0000","0","0",TRUE,"Active Wilson implementation is bit-identical to frozen Phase 6.",FALSE,FALSE
+"WILSON_PHASE6_IDENTITY_1800","0.87933149904641639","0.87933149904641639",TRUE,"Active Wilson implementation is bit-identical to frozen Phase 6.",FALSE,FALSE
+"WILSON_PHASE6_IDENTITY_1900","0.93427712997720336","0.93427712997720336",TRUE,"Active Wilson implementation is bit-identical to frozen Phase 6.",FALSE,FALSE
+"WILSON_PHASE6_IDENTITY_2000","0.99599016538624641","0.99599016538624641",TRUE,"Active Wilson implementation is bit-identical to frozen Phase 6.",FALSE,FALSE
+"CP_PHASE6_IDENTITY_0000","0.0030387609546422192","0.0030387609546422192",TRUE,"Active Clopper-Pearson implementation is bit-identical to Phase 6.",FALSE,FALSE
+"CP_PHASE6_IDENTITY_0001","0.0041518027513130383","0.0041518027513130383",TRUE,"Active Clopper-Pearson implementation is bit-identical to Phase 6.",FALSE,FALSE
+"CP_PHASE6_IDENTITY_0020","0.018105645087529543","0.018105645087529543",TRUE,"Active Clopper-Pearson implementation is bit-identical to Phase 6.",FALSE,FALSE
+"CP_PHASE6_IDENTITY_0021","0.018754588337975608","0.018754588337975608",TRUE,"Active Clopper-Pearson implementation is bit-identical to Phase 6.",FALSE,FALSE
+"CP_PHASE6_IDENTITY_2000","1","1",TRUE,"Active Clopper-Pearson implementation is bit-identical to Phase 6.",FALSE,FALSE
+"C99_TYPED_READER_PRESERVES_BINARY64","0.14999999999999999","0.14999999999999999",TRUE,"All double fields are read from explicit C99 hex tokens.",FALSE,FALSE
+"DECIMAL_DOUBLE_TOKEN_REJECTED","TRUE","TRUE",TRUE,"The active reader fails closed on a non-C99 double token.",FALSE,FALSE
+"CONTRACT_AND_PREFIX_AUDIT_EXPLICIT_PASS_ACCEPTED","TRUE","TRUE",TRUE,"Both test-access flags are false and the 2,700-key supplemental prefix audit is exact, audit-only, cannot-replace, and SHA-pinned.",FALSE,FALSE
+"CONTRACT_OR_PREFIX_AUDIT_DRIFT_REJECTED","TRUE","TRUE",TRUE,"Protected-test access and every missing field, wrong or fractional count, required FALSE replay/nonreplacement flag, malformed hash, or non-PASS status in the supplemental prefix audit fail closed.",FALSE,FALSE
+"RELATIVE_TIE_SELECTS_LOWER_SIMPLICITY_RANK","P7-FS-WIDTH-RAW-G025-v1","P7-FS-WIDTH-RAW-G025-v1",TRUE,"A 1.5% relative length difference invokes the frozen simplicity rank.",FALSE,FALSE
+"FALLBACK_NEVER_SELECTED_DESPITE_SHORTEST_LENGTH","FALSE","FALSE",TRUE,"The separately reported raw fallback cannot enter primary selection.",FALSE,FALSE
+"RELATIVE_TIE_BOUNDARY_IS_EXACTLY_0P02","0.02","0.02",TRUE,"Boundary relative difference is abs(L1-L2)/min(L1,L2).",FALSE,FALSE
+"RELATIVE_TIE_BOUNDARY_USES_SIMPLICITY","TRUE","TRUE",TRUE,"The <= operator includes the exact 2% boundary.",FALSE,FALSE
+"LENGTH_DIFFERENCE_OVER_2PCT_SELECTS_SHORTEST","P7-FS-WIDTH-BASIC-G100-v1","P7-FS-WIDTH-BASIC-G100-v1",TRUE,"Outside the relative tie, the smallest equal-family/equal-cell score wins.",FALSE,FALSE
+"HETEROGENEOUS_CELL_STRATIFIED_MCSE","0.0022360679774997894","0.0022360679774997894",TRUE,"MCSE sums cell-specific binomial variances before equal-cell scaling.",FALSE,FALSE
+"HETEROGENEOUS_MCSE_DIFFERS_FROM_POOLED_SHORTCUT","TRUE","TRUE",TRUE,"Synthetic heterogeneity catches an impermissible pooled-binomial shortcut.",FALSE,FALSE
+"HOLM_FAMILY_ORDER_INVARIANCE","TRUE","TRUE",TRUE,"Holm-adjusted family TOST decisions do not depend on row order.",FALSE,FALSE
+"ELIGIBILITY_COMPONENT_BLOCKS_COVERAGE","FALSE","FALSE",TRUE,"Frozen coverage criterion independently blocks eligibility.",FALSE,FALSE
+"ELIGIBILITY_COMPONENT_BLOCKS_CATASTROPHIC","FALSE","FALSE",TRUE,"Frozen catastrophic criterion independently blocks eligibility.",FALSE,FALSE
+"ELIGIBILITY_COMPONENT_BLOCKS_TOTAL_UNDEFINED","FALSE","FALSE",TRUE,"Frozen total_undefined criterion independently blocks eligibility.",FALSE,FALSE
+"ELIGIBILITY_COMPONENT_BLOCKS_NUMERICAL_FAILURE","FALSE","FALSE",TRUE,"Frozen numerical_failure criterion independently blocks eligibility.",FALSE,FALSE
+"FALLBACK_CANNOT_RESCUE_NO_PRIMARY","RETURN_TO_PHASE7_NEW_VERSION","RETURN_TO_PHASE7_NEW_VERSION",TRUE,"A passing fallback cannot rescue two ineligible primary candidates.",FALSE,FALSE
+"NO_ELIGIBLE_STATUS","NO_SELECTION","NO_SELECTION",TRUE,"No eligible primary produces an explicit no-selection decision.",FALSE,FALSE
+"NO_ELIGIBLE_VALIDATION_BECOMES_DEVELOPMENT","TRUE","TRUE",TRUE,"Consumed validation evidence is transferred to development evidence.",FALSE,FALSE
+"MALFORMED_SUCCESS_FAILS_CLOSED_AS_NUMERICAL","NUMERICAL_FAILURE","NUMERICAL_FAILURE",TRUE,"A success token with invalid geometry cannot evade failure guardrails.",FALSE,FALSE
+"STRUCTURAL_STATUS_REMAINS_TYPED","STRUCTURAL_UNDEFINED","STRUCTURAL_UNDEFINED",TRUE,"Structural undefined remains separate and is still total undefined.",FALSE,FALSE

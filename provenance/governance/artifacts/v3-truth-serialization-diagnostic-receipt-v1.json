@@ -1,0 +1,28 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-truth-serialization-diagnostic-v1",
+  "status": "PASS_DEFECT_CONFIRMED",
+  "gate_id": "G-V3.0H TRUTH_SERIALIZATION_DEFECT_CONFIRMED",
+  "original_authority_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "launch_manifest_sha256": "e6c8c69782431b2b8fc8d8f539613ca1123be8e1573cab7f400dc6d4f7f53621",
+  "endpoint_files": 12,
+  "endpoint_rows_scanned": 648000,
+  "semantic_columns_read": ["cell_id", "truth_h"],
+  "other_scientific_outcome_columns_read": false,
+  "cells_checked": 32,
+  "cells_exact_binary_match": 8,
+  "cells_with_binary_mismatch": 24,
+  "maximum_absolute_truth_difference": 3.88578058618805e-16,
+  "all_cells_within_worker_tolerance_1e12": true,
+  "coverage_or_efficiency_metrics_computed": false,
+  "scientific_gate_status": "NOT_EVALUATED",
+  "final_directory_present": false,
+  "v2_r02_files_read": 0,
+  "by_cell_file": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-truth-serialization-mismatch-by-cell-v1.csv",
+    "sha256": "f12d3f4f9551bf5bf6514414542bf46af63a93ae160963937b90764f7c5085d0",
+    "rows": 32
+  },
+  "diagnosed_repair": "CANONICALIZE_IN_MEMORY_TRUTH_H_TO_LAUNCH_LOCK_AFTER_TOLERANCE_CHECK"
+}
+
+

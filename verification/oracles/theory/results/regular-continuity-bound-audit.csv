@@ -1,0 +1,3 @@
+"case","A","A_tilde","B","B_tilde","eta","lhs","corrected_rhs","rc1_juxtaposed_rhs","corrected_bound_holds","rc1_display_holds","draws_checked","minimum_corrected_slack"
+"rc1_omitted_plus_counterexample",1,0,1,1,1,1,1,0,TRUE,FALSE,1,0
+"seeded_random_property_check",,,,,,121.515183840666,86592290.7190668,,TRUE,,100000,0.000610988895908816

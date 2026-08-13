@@ -1,0 +1,105 @@
+# The claim, in one page
+
+Mokken scale analysis summarises whether a fixed set of items forms a scale
+using the scalability coefficient **H**. In practice H is almost always
+reported as a point estimate with no margin of error at all — a number, and a
+rule of thumb about which side of .30 or .40 it falls on.
+
+This paper supplies a confidence interval for H whose coverage has been
+*measured* in a large prespecified simulation rather than assumed.
+
+## The method
+
+For a fixed set of binary items:
+
+1. Draw respondent weights from a **Bayesian bootstrap** — a Dirichlet(1, …, 1)
+   over the observed respondents.
+2. Recompute H under each weight draw. That gives a distribution of H, and an
+   equal-tailed interval from its quantiles.
+3. **Widen** that interval by a fixed factor. The midpoint is preserved; each
+   half-width is multiplied by a factor depending on the sample size, with a
+   frozen constant γ = 0.25.
+
+Step 3 is the contribution. The raw equal-tailed interval is close but
+consistently a little short, and the widening corrects a measured shortfall
+rather than an assumed one.
+
+## What the simulation found
+
+A 32-cell design — four data-generating families crossed with four levels of
+*n* and four of *J* — at **108,000 replications** and 2,000 bootstrap draws
+each.
+
+| Interval | Family-level coverage range |
+|---|---|
+| Raw equal-tail BB | 94.04 % – 94.59 % |
+| **Calibrated BB** | **94.53 % – 95.06 %** |
+
+Nominal is 95 %, and the prespecified equivalence band is [92.5 %, 97.5 %]. The
+raw interval sits below nominal everywhere; the calibrated one straddles it.
+
+Two things about how that is reported are worth stating up front, because they
+are easy to get wrong and the package enforces both:
+
+- **Coverage is unconditional.** A replication where the interval is undefined
+  counts as a miss, not as a case to be dropped. Conditioning on definedness
+  would flatter every method that fails loudly.
+- **Length is conditional**, and labelled as such. The two summaries are not
+  over the same subset.
+
+Ten of the 32 cells are **stress-diagnostic** — deliberately hard constructions
+probing where the estimator's regularity assumptions bind. They are reported
+separately throughout, never averaged into the headline.
+
+## The application
+
+An Italian administration of the Scientific Reasoning Scale: 337 complete
+cases, 11 true/false items.
+
+| | |
+|---|---|
+| Scale H | **0.130** |
+| Raw equal-tail 95 % interval | [0.1029, 0.1614] |
+| **Calibrated 95 % interval** | **[0.1025, 0.1618]** |
+| Width multiplier | 1.0136 |
+
+The interval is far below any conventional scalability threshold, and it says
+so with a margin of error — which is the point. Five of the 55 item pairs have
+negative H, and item-level H ranges from 0.053 to 0.229.
+
+## The boundary
+
+This is the part that most deserves a careful reading, and the package checks
+it mechanically.
+
+**The interval is a confidence interval, not a posterior credible interval.**
+The Bayesian bootstrap is used as a resampling device; the property being
+claimed is repeated-sampling coverage. Nothing here licenses a statement of the
+form "there is a 95 % probability that H lies in …".
+
+Five phrases the article deliberately never asserts:
+
+> "credible interval" · "posterior probabilit…" · "second-order accura…" ·
+> "analytically optimal" · "analytically derived"
+
+Each appears in the manuscript only inside a negation or a boundary statement,
+and the manuscript's preflight audits that. The calibration factor is
+**measured and fixed**, not derived — it comes from a simulation, and its
+justification is that its coverage was checked, not that it falls out of an
+expansion.
+
+The package also reports **no threshold probabilities** and performs **no item
+selection**. An interval for the H of a *fixed* item set is what is on offer.
+
+## What this package adds to the paper
+
+Three things a reader cannot get from the PDF:
+
+1. **Every exhibit, rebuildable in six seconds** from the frozen snapshot, and
+   checked against what the paper prints.
+2. **The raw evidence.** All 648,000 stored interval endpoints, all 324,000
+   threshold scores, and the seeds of all 108,000 replications. You can
+   recompute any coverage number yourself rather than taking it on trust.
+3. **The governance record.** The protocol locks, gate criteria and receipts
+   that fixed each rule before the outcome it governs existed — with a
+   verifier that walks the digest chain and fails if any reference dangles.

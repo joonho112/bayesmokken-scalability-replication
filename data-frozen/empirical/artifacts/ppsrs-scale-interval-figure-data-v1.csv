@@ -1,0 +1,3 @@
+"interval","lower","upper","point","selected"
+"Raw equal-tail BB",0.102910243347665,0.161443058765301,0.130205929962575,FALSE
+"Selected calibrated BB",0.10251168264425,0.161841619468715,0.130205929962575,TRUE

@@ -1,0 +1,20 @@
+{
+  "schema_version": "paperA-v2-phase10-defer-terminal-receipt-v1",
+  "status": "PASS",
+  "phase8_decision": "DEFER_THRESHOLD",
+  "reporting_decision": "DEFER_TO_FUTURE_PAPER",
+  "selected_map_id": null,
+  "raw_threshold_outcome_argument_present": false,
+  "raw_threshold_outcomes_read": false,
+  "untouched_score_rows_consumed": 0,
+  "map_applied": false,
+  "validation_or_test_refit_performed": false,
+  "interval_gate_affected": false,
+  "required_statement": "Threshold calibration was deferred in held-out validation.",
+  "gv28_receipt_sha256": "861d8b6b19a9dbc6c50b4a19ccbe5207e039a41fd2d9dd7ba450698ba01e3058",
+  "public_semantics_lock_sha256": "6e6dbc094d1f6767ce32e150a42dde7937224656cdc4a4991898c9a446544651",
+  "defer_contract_sha256": "bd232752060bc935d5f60f8d31dcb82659cc5323f8b19fca3720063130047d8c",
+  "full_executable_code_manifest_sha256": "762e3dc2e98afc8ab1ae5e6aead249a486a98fd1e862ce0b56e16d1153818710"
+}
+
+

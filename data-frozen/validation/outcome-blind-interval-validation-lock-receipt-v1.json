@@ -1,0 +1,51 @@
+{
+  "schema_version": "paperA-v2-phase08-interval-validation-outcome-blind-lock-v1",
+  "status": "PASS",
+  "evidence_stage": "HELD_OUT_VALIDATION",
+  "lock_rows": 16,
+  "code_lock_sha256": "82d3c39c2e8d3231c42ff0e8c0aa1ebbb9b54793ca3bbda8a72f622aacb8122b",
+  "synthetic_charter_tests": {
+    "rows": 30,
+    "passed": 30,
+    "sha256": "9c66a5db34486200e9fd46085f48fb30c7bef8a56f33f482328dd985a68e69b4"
+  },
+  "synthetic_independent_replay": {
+    "rows": 8,
+    "passed": 8,
+    "sha256": "19fe89877f93a247fec1755aefd88125da70fc6b7de902b4fee5eab8b2856ac9"
+  },
+  "active_runner_requires_exact_engine_receipt_sha": true,
+  "independent_validator_requires_exact_engine_receipt_sha": true,
+  "required_terminal_engine_receipt_sha256": "c17c6096f68b516ab12df43fd404f4b0c7c669a7fd8c168eff759912f10e40d9",
+  "active_and_independent_require_root_release_token": "PHASE08_INTERVAL_RAW_ACCESS_AUTHORIZED=PHASE08_ENGINE_AUDIT_PASS",
+  "required_engine_gate_id": "PHASE08_ENGINE_AUDIT_PASS",
+  "required_analysis_release_composite": true,
+  "required_supplemental_prefix_audit": {
+    "status": "PASS",
+    "total_keys": 2700,
+    "b4000_keys": 2160,
+    "b8000_keys": 540,
+    "first_b2000_exact": true,
+    "audit_only": true,
+    "cannot_replace_primary": true,
+    "receipt_sha256": "7a066dcf059f29de2a2cefcc9ee0e65ba9badac47129c5f4647cd8ccdb7eccac",
+    "main_raw_hashes_unchanged": true,
+    "dgp_and_seed_replay_exact": true,
+    "primary_endpoint_replay_exact": true,
+    "primary_threshold_replay_exact": true,
+    "independent_audit_outputs_exact": true,
+    "endpoint_stability_sha256": "52e3f6696f9cbe550e83b50ffc4896b0c00f0e00bf9d380285c881ff01712486",
+    "threshold_stability_sha256": "bffdea566bcebe4efc20916b5265f3fec9435801321961d1a1e564c25493e63a",
+    "key_inventory_sha256": "76b0bc7fb24d2cf0f22d62540421d75e08e1727334dab2a27a2dacfef77a6668",
+    "independent_validation_receipt_sha256": "162bf287995714af4024cf8c0fefe60e3029b62f3a8588268c0fcf465f6f8b78"
+  },
+  "final_signed_decision_requires_independent_pass_receipt": true,
+  "literal_relative_tie_rule": "RELATIVE_DIFFERENCE_LE_0.02",
+  "validation_performance_rows_read": 0,
+  "acceptance_threshold_changed": false,
+  "candidate_parameter_changed": false,
+  "fallback_can_rescue": false,
+  "phase9_untouched_test_outcomes_accessed": false,
+  "timestamp_policy": "WALL_CLOCK_OMITTED_FOR_BYTE_STABILITY"
+}
+

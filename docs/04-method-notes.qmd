@@ -1,0 +1,160 @@
+# Method notes
+
+This chapter states what the interval is, what it is not, and which conventions
+the exhibits follow. The package enforces several of these mechanically; where
+it does, the check is named.
+
+## The estimand
+
+Let \(S\) be the **fixed** set of \(J\) items and let
+
+\[
+F_{cc}=\mathcal L(Y_S\mid R_{all}=1)
+\]
+
+be the joint response distribution among respondents observed on every item in
+\(S\). The empirical target is the fixed-\(J\), ratio-of-sums functional
+
+\[
+H_S(F_{cc})=
+\frac{\sum_{j<k}\operatorname{Cov}_{F_{cc}}(Y_j,Y_k)}
+     {\sum_{j<k}\operatorname{Cov}^{\max}_{F_{cc}}(Y_j,Y_k)}.
+\]
+
+This is not the unconditional population coefficient unless an additional
+missingness model identifies that quantity. The functional is undefined when
+its scale denominator is zero; the implementation also reports a typed
+undefined result when a required pair maximum-covariance denominator is at its
+zero boundary.
+
+**Fixed items.** \(S\) is given, not selected by looking at H. This package
+performs no item selection and reports no threshold probabilities. An interval
+for a set selected after examining H would be a different target.
+
+**Repeated-sampling claim.** The interval's stated property is coverage of
+\(H_S(F_{cc})\) under the paper's sampling experiment. It is not a probability
+statement about a latent parameter and does not expand the target beyond the
+complete-scale response distribution.
+
+### Empirical claim boundary
+
+The PPSRS illustration has four limitations that remain part of its estimand:
+
+1. The snowball/nonprobability sample does not support population
+   generalization.
+2. Restricting to complete cases defines \(F_{cc}\); it is not a missing-data
+   correction.
+3. Respondent independence is a working assumption for this application.
+4. The observed \((n,J)=(337,11)\) lies between simulation conditions; the
+   application is supported by interpolation, not a matched design cell.
+
+## The procedure
+
+1. **Bayesian bootstrap over respondents.** Weights are drawn from a
+   Dirichlet(1, …, 1) — 2,000 draws in the simulation.
+2. **Recompute H under each draw**, giving a distribution and an equal-tailed
+   interval from its quantiles.
+3. **Widen by a fixed factor.** The midpoint is preserved and each half-width
+   is multiplied by a factor depending on *n*, with the frozen constant
+   γ = 0.25.
+
+The frozen constants live in `config.yml` under `constants:` and the exhibit
+layer reads them rather than restating them.
+
+## Where the calibration factor came from, and what it is not
+
+It came from a **simulation**. Its justification is that its coverage was
+measured across a prespecified 32-cell design; it is not the leading term of an
+expansion, and the paper does not claim it is.
+
+That distinction is why the manuscript never uses the phrases "second-order
+accura…", "analytically optimal" or "analytically derived" except inside a
+negation. A calibration that has been measured and a calibration that has been
+derived support different claims, and conflating them would overstate the
+result.
+
+The measured effect on the application is small — a width multiplier of
+**1.0136** — which is worth seeing plainly. The correction is a modest
+adjustment to a slightly-short interval, not a rescue of a broken one.
+
+## The interval is not a credible interval
+
+::: {.callout-important}
+The Bayesian bootstrap is used here as a **resampling device**. The property
+claimed is repeated-sampling coverage. Nothing licenses a statement of the form
+"there is a 95 % probability that H lies in this interval".
+:::
+
+Five phrases the article deliberately never asserts:
+
+> "credible interval" · "posterior probabilit…" · "second-order accura…" ·
+> "analytically optimal" · "analytically derived"
+
+Each occurs in the manuscript only inside a negation or a boundary statement.
+That is audited as a claim-boundary check by the manuscript's own preflight,
+which lives with the manuscript rather than in this package — the phrases are a
+property of the article's text, not of the analysis. This guide observes the
+same discipline.
+
+## Two reporting conventions that are easy to get wrong
+
+### Coverage is unconditional
+
+A replication whose interval is **undefined** counts as a **miss**, not as a
+case to drop.
+
+This matters more than it sounds. Some comparators — the screened
+delta-method Wald and studentized variants — issue typed refusals when
+regularity conditions fail, which is honest behaviour. Conditioning coverage on
+definedness would reward exactly that: a method that declines to answer
+whenever it would be wrong would post excellent conditional coverage.
+
+`family_macro_unconditional_coverage` is the column, and the name says so.
+
+### Length is conditional, and labelled
+
+Mean length is computed over **defined** intervals only, because an undefined
+interval has no length. So coverage and length are not summaries of the same
+subset, and every exhibit that shows length says "conditional".
+
+`verify_semantics.R` asserts the direction that follows: the calibrated
+interval is **wider** than the raw one in all four families. A figure or caption
+implying the calibration tightens the interval would be backwards, and that
+check is what would catch it.
+
+## The equivalence band
+
+Coverage panels always show the frozen band **[0.925, 0.975]** and the nominal
+**0.95** line. Both are prespecified, both live in `config.yml`, and
+`verify_semantics.R` asserts that every declared band in
+`provenance/chart-specs.csv` matches the protocol constants — so a figure
+cannot quietly draw a different band from the one the protocol fixed.
+
+## Regular and stress cells are never averaged together
+
+Ten of the 32 cells are `STRESS_DIAGNOSTIC`: deliberately hard constructions —
+`LOW_N_HIGH_J`, `PAIR_DENOMINATOR_BOUNDARY`, `NEAR_PAIR_DENOMINATOR` — chosen
+to probe where the estimator's regularity assumptions bind.
+
+They are diagnostic, not failures-in-waiting, and they are reported separately
+throughout. The headline coverage numbers are over the 22 regular cells; the
+stress cells get their own figure and their own table.
+
+## The .30 reference line is descriptive only
+
+The SRS panels draw a reference at H = 0.30 because that is the conventional
+rule of thumb readers expect to orient against. It is **not** a threshold this
+paper tests, and no probability of exceeding it is reported. The
+scientific-claim contract at the top of `exhibits/00_common.R` records this
+alongside the other display rules, in the file that enforces them.
+
+## What the package checks about all this
+
+| Convention | Where it is enforced |
+|---|---|
+| frozen band and nominal line | `verify_semantics.R`, against `config.yml` |
+| calibrated is wider than raw | `verify_semantics.R` |
+| calibrated coverage ≥ raw, per cell | `verify_semantics.R`, all 22 regular cells |
+| stress cells shown separately | `verify_semantics.R`, 10 cells, none regular |
+| every displayed headline value | asserted against the ledger before the file is written |
+| the ledger itself | byte-identical to the manuscript's |

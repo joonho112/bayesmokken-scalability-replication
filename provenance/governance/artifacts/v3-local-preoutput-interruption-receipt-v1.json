@@ -1,0 +1,27 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-local-preoutput-interruption-v1",
+  "status": "SEALED_PREOUTPUT_INFRASTRUCTURE_INTERRUPTION",
+  "scientific_gate_status": "NOT_EVALUATED",
+  "scientific_gate_id": "G-V3.1 NOT_OPENED",
+  "cause": "LOCAL_PROCESS_GROUP_WAS_EXTERNALLY_TERMINATED",
+  "original_output_root_project_relative_path": "codebase/research/v3/confirmatory-restart/evaluation-runs/fresh-untouched-test-v1",
+  "quarantine_root_project_relative_path": "codebase/research/v3/confirmatory-restart/evaluation-runs/quarantine/local-preoutput-interrupted-v1",
+  "startup_log_files": 12,
+  "startup_log_bytes": 7932,
+  "startup_log_sha256": "9b80406c97750e9baa3bdecfc42245d27560171b57ef844b1a1838ba2a521932",
+  "worker_terminal_receipts_present": 0,
+  "replication_feature_files_present": 0,
+  "interval_endpoint_files_present": 0,
+  "threshold_score_files_present": 0,
+  "final_result_lock_present": false,
+  "scientific_outcome_rows_persisted": 0,
+  "scientific_outcome_rows_read": 0,
+  "threshold_score_rows_read": 0,
+  "v2_r02_files_read": 0,
+  "method_reselection_performed": false,
+  "acceptance_threshold_modified": false,
+  "retry_uses_same_scientific_contract": true,
+  "original_authority_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028"
+}
+
+

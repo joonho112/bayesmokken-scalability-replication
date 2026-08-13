@@ -1,0 +1,25 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-result-lock-v1",
+  "status": "LOCKED",
+  "scientific_gate_status": "PASS",
+  "scientific_gate_id": "G-V3.1 INTERVAL_POSITIVE",
+  "paper_a_positive_branch_authorized": true,
+  "phase11_authorized": true,
+  "phase12_authorized": true,
+  "selected_primary_id": "P7-FS-WIDTH-RAW-G025-v1",
+  "method_changed_from_v2_validation": false,
+  "acceptance_changed_from_v2_validation": false,
+  "fresh_sf04_test_used": true,
+  "v2_r02_outputs_used": false,
+  "threshold_branch": "DEFER_TO_FUTURE_PAPER",
+  "gate_result_sha256": "2ea57f27dad4c82bac9e3cc7dd31b5faa740ad3d83d4143f5f8fb51a3373a57d",
+  "authority_receipt_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "analysis_finalizer_repair_addendum_sha256": "d09234a0656b8745e7aa61b1895d91ca987eca59799686de86bd22cfe52255be",
+  "analysis_finalizer_executed_sha256": "75b6c64fdc76c451090329f2299495410409d313b2cd91f4aa2780698fb6b516",
+  "raw_transfer_bundle_sha256": "9d9a55d7673137482daf1940dfc75dc6675108c5a3e976976e7a8c4d6f6b4afb",
+  "truth_h_canonicalization": "LAUNCH_LOCK_IN_MEMORY_AFTER_1E12_RESIDUAL_CHECK",
+  "truth_h_rows_canonicalized": 492000,
+  "maximum_absolute_truth_h_residual_before_canonicalization": 3.88578058618805e-16
+}
+
+

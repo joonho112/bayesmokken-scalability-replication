@@ -1,0 +1,33 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-aws-preflight-receipt-v1",
+  "status": "PASS",
+  "gate_id": "G-V3.0C AWS_NODE_READY",
+  "cloud_provider": "AWS_EC2_ONLY",
+  "instance_id": "i-0ad4ffafc8bb19ff0",
+  "instance_type": "c6a.8xlarge",
+  "region": "us-east-1",
+  "architecture": "x86_64",
+  "r_version": "R version 4.6.0 (2026-04-24)",
+  "logical_cores": 32,
+  "memory_kib": 64524224,
+  "disk_available_kib": 286441852,
+  "required_package_versions": {
+    "digest": "0.6.39",
+    "jsonlite": "2.0.0"
+  },
+  "original_authority_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "aws_execution_addendum_sha256": "df5cc91b730992dfb3eb9db82dbe89e69f658fdb4c548f5103d7fbc32b36b2f3",
+  "original_locks_verified": 17,
+  "source_files_parsed": 11,
+  "launch_cells": 32,
+  "scheduled_replication_keys": 108000,
+  "maximum_absolute_truth_residual": 3.88578058618805e-16,
+  "output_root_accessed": false,
+  "output_root_absent": true,
+  "scientific_outcome_rows_read": 0,
+  "threshold_score_rows_read": 0,
+  "v2_r02_files_read": 0,
+  "next_action": "LAUNCH_ORIGINAL_HASH_BOUND_PIPELINE_IN_TMUX"
+}
+
+

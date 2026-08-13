@@ -1,0 +1,139 @@
+schema_version: paperA-v3-ppsrs-empirical-analysis-contract-v1
+status: FROZEN_BEFORE_H_OR_INTERVAL_ACCESS
+frozen_at_utc: '2026-07-26T23:15:03Z'
+
+authority:
+  source: user_approved_chat_instruction
+  phase_scope: PHASE_11_STEPS_11_5_TO_11_8_ONLY
+  stop_after: EMPIRICAL_RESULTS_QMD_HTML_AND_BRIEFING
+  forbidden_next_steps:
+    - PHASE_11_STEP_11_9_PACKAGE_API
+    - PHASE_11_STEP_11_10_PACKAGE_DOCUMENTATION
+    - PHASE_11_STEP_11_11_PACKAGE_CHECK
+    - PHASE_12_MANUSCRIPT
+
+eligibility_dependency:
+  required_status: ELIGIBLE_FOR_LOCKED_EMPIRICAL_H_AND_INTERVAL_ANALYSIS
+  receipt: codebase/research/v3/empirical-ppsrs/artifacts/ppsrs-eligibility-receipt-v1.json
+  fixed_dataset_id: ppsrs_caliciuri_2024
+  fixed_participants: 337
+  fixed_item_ids:
+    - SRS1
+    - SRS2
+    - SRS3
+    - SRS4
+    - SRS5
+    - SRS6
+    - SRS7
+    - SRS8
+    - SRS9
+    - SRS10
+    - SRS11
+  item_deletion_reversal_reselection: FORBIDDEN
+  original_authors_selected_six_item_subset: FORBIDDEN
+
+step_11_5_classical_H:
+  estimands:
+    pair: H_ij
+    item: H_i
+    scale: H_S
+  covariance_convention: respondent_probability_weights_sum_to_one
+  maximum_covariance_denominator: min_p_i_p_j_minus_p_i_times_p_j
+  independent_implementations:
+    - direct_pairwise_covariance_ratio
+    - total_score_vectorized_scale_identity
+    - mokken_coefH_version_3_1_2
+  mokken_call: mokken::coefH(X, se=TRUE, nice.output=FALSE)
+  concordance_absolute_tolerance: 1.0e-10
+  inference_scope:
+    scale_H: selected_calibrated_interval_authorized
+    item_H: DESCRIPTIVE_ONLY_NO_CALIBRATED_INTERVAL
+    pair_H: DESCRIPTIVE_ONLY_NO_CALIBRATED_INTERVAL
+
+step_11_6_selected_interval:
+  selected_method_id: P7-FS-WIDTH-RAW-G025-v1
+  base_method_id: CMP-RAW-BB-EQUAL-TAIL-v1
+  estimand: fixed_complete_11_item_binary_scale_H
+  respondent_weights: Dirichlet_1_equal_parameters
+  exponential_generation_layout: draw_major
+  main_seed: 2026072611
+  main_draws: 50000
+  interval_level: 0.95
+  quantile_type: 8
+  minimum_defined_draws: 100
+  minimum_defined_fraction: 0.90
+  fixed_gamma: 0.25
+  width_multiplier: 1_plus_gamma_over_sqrt_n
+  endpoint_formula: midpoint_plus_or_minus_multiplier_times_raw_halfwidth
+  endpoint_clipping: NONE
+  per_dataset_method_cascade: FORBIDDEN
+  method_reselection: FORBIDDEN
+  inferential_name: calibrated_BB_based_confidence_interval
+  forbidden_name: posterior_credible_interval
+
+step_11_7_predeclared_sensitivity:
+  draw_count_prefixes:
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+    - 50000
+  full_draw_seed_set:
+    - 2026072611
+    - 2026072612
+    - 2026072613
+  undefined_draws:
+    report_count_and_fraction: required
+    interval_undefined_below_frozen_minimum: true
+  denominator_diagnostics:
+    report_minimum_scale_denominator_across_main_draws: required
+    report_minimum_pair_denominator_at_empirical_point: required
+  endpoint_monte_carlo_error:
+    method: 50_consecutive_batches_of_1000_main_draws
+    endpoint_mcse_formula: sd_batch_endpoint_divided_by_sqrt_50
+    maximum_acceptable_endpoint_mcse: 0.0015
+  center_concordance:
+    report_point_minus_BB_mean: required
+    report_point_minus_BB_median: required
+    pass_fail_gate: false
+  item_order_invariance:
+    permutation: reverse_fixed_item_order
+    same_main_weight_draws: true
+    scale_point_absolute_tolerance: 1.0e-12
+    drawwise_H_maximum_absolute_tolerance: 1.0e-12
+    interval_endpoint_absolute_tolerance: 1.0e-12
+  no_selection_check:
+    exact_11_item_set_required: true
+    alternative_subset_analyses: 0
+    imputations: 0
+
+step_11_8_reporting:
+  primary_figure: scale_H_point_raw_and_calibrated_95_intervals_with_0_30_reference
+  secondary_figure: fixed_11_item_H_dot_plot
+  optional_figure: pair_H_heatmap
+  conventional_reference_value: 0.30
+  reference_interpretation: descriptive_comparison_only
+  threshold_probability_or_evidence_score: FORBIDDEN
+  result_dependent_item_selection: FORBIDDEN
+  required_scope_caveats:
+    - snowball_nonprobability_sample
+    - 337_respondent_complete_case_distribution
+    - working_independent_respondent_assumption
+    - N337_J11_inside_but_not_exact_v3_simulation_node
+    - binary_fixed_complete_scale_only
+    - item_and_pair_H_are_descriptive
+    - threshold_branch_deferred
+
+validation_and_stop:
+  required_checks:
+    - source_hashes_unchanged
+    - eligibility_status_authorizes_analysis
+    - exact_fixed_data_shape_and_item_set
+    - custom_pair_item_scale_H_matches_mokken_within_tolerance
+    - vectorized_scale_H_matches_direct_scale_H_within_tolerance
+    - main_defined_draw_fraction_at_least_0_90
+    - main_interval_finite_ordered_and_unclipped
+    - item_order_invariance_passes
+    - endpoint_mcse_at_most_0_0015
+    - no_forbidden_selection_or_threshold_outputs
+  terminal_state: STOP_AFTER_EMPIRICAL_RESULTS

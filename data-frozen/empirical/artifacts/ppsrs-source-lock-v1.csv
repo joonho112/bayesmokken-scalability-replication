@@ -1,0 +1,5 @@
+"artifact","absolute_path","size_bytes","expected_sha256","observed_sha256","status"
+"rds","Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/data/ppsrs_caliciuri_2024.rds","7062","72ca8785e01bcc78f26ff616f7a2249161d6072676cd65e0d0eb96ba84def6fc","72ca8785e01bcc78f26ff616f7a2249161d6072676cd65e0d0eb96ba84def6fc","PASS"
+"csv","Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/data/ppsrs_caliciuri_2024.csv","47707","0f05a9bdefac02edf13d28132f4c3d6b7894125c40de8c0048cc3a8d9e07c64f","0f05a9bdefac02edf13d28132f4c3d6b7894125c40de8c0048cc3a8d9e07c64f","PASS"
+"manifest","Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/meta/dataset_manifest.yml","2506","bcf4e0cb628f4cd18c72d1740f5d24608758adce1bf51a5cc445e3361067465b","bcf4e0cb628f4cd18c72d1740f5d24608758adce1bf51a5cc445e3361067465b","PASS"
+"source_transform","Item Response Warehouse Project/dev/github_repos/irw-main/data/PPSRS_Caliciuri_2024.r","616","953a01a72e331c523acb4d7822c894b6cd2b1f3f3cc41fde4789f9f183f3ba50","953a01a72e331c523acb4d7822c894b6cd2b1f3f3cc41fde4789f9f183f3ba50","PASS"

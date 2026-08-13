@@ -1,0 +1,302 @@
+{
+  "schema_version": "paperA-v2-phase09-raw-data-contract-v1",
+  "status": "PROSPECTIVELY_FROZEN",
+  "evidence_state": "UNTOUCHED_TEST",
+  "scope": {
+    "split_id": "SF03_UNTOUCHED_TEST_ONLY",
+    "cells": 32,
+    "cell_ordinals": "64:95",
+    "regular_cells": 22,
+    "stress_cells": 10,
+    "scheduled_replication_keys": 108000,
+    "primary_bb_draws": 2000
+  },
+  "primary_expected_rows": {
+    "replication_features": 108000,
+    "interval_endpoints": 648000,
+    "threshold_scores": 324000
+  },
+  "supplemental_prefix_expected_rows": {
+    "audit_keys": 5400,
+    "b4000_keys": 4320,
+    "b8000_keys": 1080,
+    "interval_endpoints": 32400,
+    "threshold_scores": 16200,
+    "primary_replay_interval_endpoints": 32400,
+    "primary_replay_threshold_scores": 16200
+  },
+  "required_interval_method_ids": [
+    "CMP-RAW-BB-EQUAL-TAIL-v1",
+    "CMP-BASIC-BB-v1",
+    "CMP-ANALYTIC-STUDENTIZED-BB-v1",
+    "CMP-BCA-BB-v1",
+    "CMP-DELTA-IF-WALD-v1",
+    "CMP-NPB-PERCENTILE-v1"
+  ],
+  "optional_interval_method_ids": [
+    "CMP-NPB-BASIC-v1",
+    "CMP-NPB-BCA-STANDARD-v1"
+  ],
+  "thresholds": [0.2, 0.3, 0.4],
+  "serialization": "CSV_C99_HEXADECIMAL_BINARY64",
+  "missing_value": "EMPTY_FIELD",
+  "row_schema_versions": {
+    "replication_features": "paperA-v2-phase09-replication-feature-v1",
+    "interval_endpoints": "paperA-v2-phase09-interval-endpoint-v1",
+    "threshold_scores": "paperA-v2-phase09-threshold-score-v1",
+    "prefix_keys": "paperA-v2-phase09-prefix-audit-key-v1",
+    "prefix_intervals": "paperA-v2-phase09-prefix-audit-interval-endpoint-v1",
+    "prefix_thresholds": "paperA-v2-phase09-prefix-audit-threshold-score-v1",
+    "prefix_primary_replay_intervals": "paperA-v2-phase09-interval-endpoint-v1",
+    "prefix_primary_replay_thresholds": "paperA-v2-phase09-threshold-score-v1"
+  },
+  "canonical_projection_filenames": {
+    "interval_prefix_keys": "prefix-audit-interval-keys-v1.csv",
+    "threshold_prefix_keys": "prefix-audit-threshold-keys-v1.csv"
+  },
+  "exact_columns": {
+    "replication_features": [
+      "schema_version", "evidence_state", "cell_ordinal", "cell_id",
+      "family_id", "subfamily_id", "evaluation_domain",
+      "primary_regular_gate_eligible", "n", "j", "target_h", "truth_h",
+      "replication_id", "dgp_global_rng_rank", "dgp_scalar_seed",
+      "bb_outer_global_rng_rank", "bb_outer_scalar_seed",
+      "npb_global_rng_rank", "npb_scalar_seed", "point_status",
+      "point_estimate", "scale_numerator", "scale_denominator",
+      "normalized_scale_denominator", "minimum_pair_denominator",
+      "minimum_marginal_gap", "minimum_item_margin", "maximum_item_margin",
+      "if_se", "if_skewness", "bb_defined_draws", "npb_defined_draws",
+      "elapsed_seconds"
+    ],
+    "interval_endpoints": [
+      "schema_version", "evidence_state", "cell_ordinal", "cell_id",
+      "family_id", "subfamily_id", "evaluation_domain",
+      "primary_regular_gate_eligible", "n", "j", "target_h", "truth_h",
+      "replication_id", "method_id", "status", "lower", "upper",
+      "point_estimate", "defined_draws", "total_draws", "interval_defined",
+      "interval_length", "runtime_seconds", "bb_draws"
+    ],
+    "threshold_scores": [
+      "schema_version", "evidence_state", "cell_ordinal", "cell_id",
+      "family_id", "subfamily_id", "evaluation_domain", "n", "j",
+      "target_h", "truth_h", "replication_id", "threshold", "event_truth",
+      "raw_score", "score_status", "defined_draws", "total_draws",
+      "bb_draws"
+    ],
+    "prefix_keys": [
+      "schema_version", "evidence_state", "cell_ordinal", "cell_id",
+      "family_id", "subfamily_id", "evaluation_domain", "n", "j",
+      "target_h", "truth_h", "replication_id", "primary_draws",
+      "audit_draws", "dgp_global_rng_rank", "dgp_scalar_seed",
+      "bb_outer_global_rng_rank", "bb_outer_scalar_seed",
+      "npb_global_rng_rank", "npb_scalar_seed",
+      "bb_weight_prefix_exact", "npb_weight_prefix_exact",
+      "bb_h_prefix_exact", "npb_h_prefix_exact",
+      "bb_h_prefix_max_absolute_error",
+      "npb_h_prefix_max_absolute_error",
+      "primary_endpoint_replay_exact",
+      "primary_threshold_replay_exact", "first_b2000_exact",
+      "audit_only", "cannot_replace_primary"
+    ],
+    "prefix_intervals": [
+      "schema_version", "evidence_state", "cell_ordinal", "cell_id",
+      "family_id", "subfamily_id", "evaluation_domain",
+      "primary_regular_gate_eligible", "n", "j", "target_h", "truth_h",
+      "replication_id", "method_id", "status", "lower", "upper",
+      "point_estimate", "defined_draws", "total_draws", "interval_defined",
+      "interval_length", "runtime_seconds", "bb_draws", "primary_draws",
+      "audit_draws", "audit_only", "cannot_replace_primary"
+    ],
+    "prefix_thresholds": [
+      "schema_version", "evidence_state", "cell_ordinal", "cell_id",
+      "family_id", "subfamily_id", "evaluation_domain", "n", "j",
+      "target_h", "truth_h", "replication_id", "threshold", "event_truth",
+      "raw_score", "score_status", "defined_draws", "total_draws",
+      "bb_draws", "primary_draws", "audit_draws", "audit_only",
+      "cannot_replace_primary"
+    ],
+    "prefix_primary_replay_intervals": [
+      "schema_version", "evidence_state", "cell_ordinal", "cell_id",
+      "family_id", "subfamily_id", "evaluation_domain",
+      "primary_regular_gate_eligible", "n", "j", "target_h", "truth_h",
+      "replication_id", "method_id", "status", "lower", "upper",
+      "point_estimate", "defined_draws", "total_draws", "interval_defined",
+      "interval_length", "bb_draws"
+    ],
+    "prefix_primary_replay_thresholds": [
+      "schema_version", "evidence_state", "cell_ordinal", "cell_id",
+      "family_id", "subfamily_id", "evaluation_domain", "n", "j",
+      "target_h", "truth_h", "replication_id", "threshold", "event_truth",
+      "raw_score", "score_status", "defined_draws", "total_draws",
+      "bb_draws"
+    ]
+  },
+  "double_columns": {
+    "replication_features": [
+      "target_h", "truth_h", "dgp_global_rng_rank", "dgp_scalar_seed",
+      "bb_outer_global_rng_rank", "bb_outer_scalar_seed",
+      "npb_global_rng_rank", "npb_scalar_seed", "point_estimate",
+      "scale_numerator", "scale_denominator",
+      "normalized_scale_denominator", "minimum_pair_denominator",
+      "minimum_marginal_gap", "minimum_item_margin", "maximum_item_margin",
+      "if_se", "if_skewness", "elapsed_seconds"
+    ],
+    "interval_endpoints": [
+      "target_h", "truth_h", "lower", "upper", "point_estimate",
+      "interval_length", "runtime_seconds"
+    ],
+    "threshold_scores": [
+      "target_h", "truth_h", "threshold", "raw_score"
+    ],
+    "prefix_keys": [
+      "target_h", "truth_h", "dgp_global_rng_rank",
+      "bb_outer_global_rng_rank", "npb_global_rng_rank",
+      "bb_h_prefix_max_absolute_error",
+      "npb_h_prefix_max_absolute_error"
+    ],
+    "prefix_intervals": [
+      "target_h", "truth_h", "lower", "upper", "point_estimate",
+      "interval_length", "runtime_seconds"
+    ],
+    "prefix_thresholds": [
+      "target_h", "truth_h", "threshold", "raw_score"
+    ],
+    "prefix_primary_replay_intervals": [
+      "target_h", "truth_h", "lower", "upper", "point_estimate",
+      "interval_length"
+    ],
+    "prefix_primary_replay_thresholds": [
+      "target_h", "truth_h", "threshold", "raw_score"
+    ]
+  },
+  "status_taxonomy": {
+    "priority_order": [
+      "SUCCESS",
+      "STRUCTURAL_UNDEFINED",
+      "NUMERICAL_FAILURE"
+    ],
+    "success_exact": [
+      "OK",
+      "OK_WITH_UNDEFINED_DRAWS"
+    ],
+    "structural_undefined_exact": [
+      "UNDEFINED_SCALE_DENOMINATOR",
+      "NONREGULAR_MARGINAL_TIE",
+      "NONREGULAR_ITEM_MARGIN_BOUNDARY",
+      "DEGENERATE_IF_VARIANCE",
+      "ROOT_UNDEFINED_SCALE_DENOMINATOR",
+      "ROOT_NONREGULAR_MARGINAL_TIE",
+      "ROOT_NONREGULAR_ITEM_MARGIN_BOUNDARY",
+      "ROOT_DEGENERATE_IF_VARIANCE",
+      "BCA_ACCELERATION_UNDEFINED_SCALE_DENOMINATOR",
+      "BCA_ACCELERATION_NONREGULAR_MARGINAL_TIE",
+      "BCA_ACCELERATION_NONREGULAR_ITEM_MARGIN_BOUNDARY",
+      "BCA_ACCELERATION_DELETE_UNDEFINED_SCALE_DENOMINATOR",
+      "BCA_ACCELERATION_DELETE_NONREGULAR_MARGINAL_TIE",
+      "BCA_ACCELERATION_DELETE_NONREGULAR_ITEM_MARGIN_BOUNDARY",
+      "BCA_ACCELERATION_DELETE_ACTIVE_CELL_CHANGE",
+      "BCA_ACCELERATION_ZERO_JACKKNIFE_SPREAD"
+    ],
+    "numerical_failure_rule": "ANY_OBSERVED_NON_SUCCESS_NOT_IN_STRUCTURAL_UNDEFINED_EXACT",
+    "numerical_failure_exact": [
+      "UNDEFINED_POINT_ESTIMATE",
+      "NO_DEFINED_DRAWS",
+      "INSUFFICIENT_DEFINED_DRAWS",
+      "INSUFFICIENT_DEFINED_NPB_DRAWS",
+      "INSUFFICIENT_DEFINED_STUDENTIZED_DRAWS",
+      "NONFINITE_FUNCTIONAL_STATE",
+      "NEGATIVE_SCALE_DENOMINATOR",
+      "NONFINITE_IF_VARIANCE",
+      "BCA_ACCELERATION_NONFINITE",
+      "BCA_ACCELERATION_CONVENTION_MISMATCH",
+      "BCA_Z0_PROPORTION_EXTREME",
+      "BCA_ADJUSTMENT_DENOMINATOR_SINGULAR",
+      "BCA_ADJUSTED_PROBABILITIES_INVALID",
+      "STUDENTIZED_ENGINE_ERROR_CAUGHT",
+      "STUDENTIZED_ENGINE_SCHEMA_MISMATCH"
+    ],
+    "threshold_success_exact": [
+      "OK",
+      "OK_WITH_UNDEFINED_DRAWS"
+    ],
+    "threshold_non_success_exact": [
+      "INSUFFICIENT_DEFINED_BB_DRAWS"
+    ]
+  },
+  "failure_policy": "PRESERVE_EVERY_SCHEDULED_KEY_AND_TYPED_FAILURE;NO_ROW_DELETION",
+  "prefix_policy": {
+    "selection_rule": "EVERY_REPLICATION_DIVISIBLE_BY_20",
+    "draw_rule": "B8000_IF_DIVISIBLE_BY_100_ELSE_B4000",
+    "first_b2000_exact": true,
+    "primary_endpoint_replay_exact_runtime_excluded_only": true,
+    "primary_threshold_replay_exact": true,
+    "audit_only": true,
+    "cannot_replace_primary": true
+  },
+  "prefix_key_channel_projections": {
+    "serialization": "CSV_C99_HEXADECIMAL_BINARY64_WITH_ORIGINAL_COLUMN_ORDER_AND_HEADER",
+    "raw_prefix_key_sha256_role": "GENERIC_PROVENANCE_ONLY",
+    "interval_projection_columns_rule": "EXACT_PREFIX_KEYS_COLUMNS_EXCLUDING_PRIMARY_THRESHOLD_REPLAY_EXACT_AND_FIRST_B2000_EXACT",
+    "interval_projection_excluded_columns": [
+      "primary_threshold_replay_exact",
+      "first_b2000_exact"
+    ],
+    "threshold_projection_columns": [
+      "schema_version", "evidence_state", "cell_ordinal", "cell_id",
+      "family_id", "subfamily_id", "evaluation_domain", "n", "j",
+      "target_h", "truth_h", "replication_id", "primary_draws",
+      "audit_draws", "primary_threshold_replay_exact",
+      "first_b2000_exact"
+    ],
+    "interval_gate_uses_interval_projection_sha256": true,
+    "threshold_generic_integrity_uses_threshold_projection_sha256": true,
+    "threshold_projection_hash_or_value_can_affect_interval_gate": false
+  },
+  "worker_sharding": {
+    "primary_worker_namespace": "PRIMARY_GLOBAL_KEY_MODULO12_V1",
+    "primary_worker_formula": "((global_key_ordinal-1)%%12)+1",
+    "prefix_worker_namespace": "PREFIX_AUDIT_KEY_MODULO12_V1",
+    "prefix_worker_formula": "((audit_key_ordinal-1)%%12)+1",
+    "prefix_keys_per_worker": 450,
+    "namespaces_distinct": true
+  },
+  "domain_launch_contract": {
+    "regular": {
+      "launch_domain_id": "REGULAR_PRIMARY",
+      "evaluation_domain": "PRIMARY_REGULAR",
+      "cells": 22,
+      "primary_keys": 88000,
+      "prefix_keys": 4400,
+      "prefix_b4000_keys": 3520,
+      "prefix_b8000_keys": 880
+    },
+    "stress": {
+      "launch_domain_id": "STRESS_DIAGNOSTIC",
+      "evaluation_domain": "STRESS_DIAGNOSTIC",
+      "cells": 10,
+      "primary_keys": 20000,
+      "prefix_keys": 1000,
+      "prefix_b4000_keys": 800,
+      "prefix_b8000_keys": 200
+    },
+    "physically_mixed_worker_files_allowed": true,
+    "immutable_domain_receipts_required": true,
+    "analysis_pooling_forbidden": true
+  },
+  "threshold_defer_integrity_only_contract": {
+    "threshold_rows_generated_for_engine_integrity": true,
+    "threshold_rows_read_for_integrity_only": true,
+    "threshold_score_values_used_for_selection_or_interval_gate": false,
+    "threshold_metric_rows_consumed": 0,
+    "phase10_threshold_scientific_analysis_executed": false
+  },
+  "forbidden": {
+    "nested_or_prepivot": true,
+    "method_reselection": true,
+    "parameter_refit": true,
+    "replacement_seeds": true,
+    "row_deletion": true,
+    "prefix_substitution_for_primary": true,
+    "threshold_score_effect_on_interval_gate": true
+  }
+}

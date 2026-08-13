@@ -1,0 +1,137 @@
+# Reproducibility and known limits
+
+## The gates
+
+```bash
+bash verification/cold_start_rehearsal.sh     # runs all of these
+```
+
+| Gate | Asks | Result |
+|---|---|---|
+| `verify_reproduction.R` | did the build reproduce the paper's exhibits? | **16 / 16** |
+| `verify_manuscript_numbers.R` | does the rebuilt ledger agree with the paper? | digest match + **62 / 62** |
+| `verify_semantics.R` | are IDs, exact inputs, axes, claims and the codebook consistent? | **20 / 20** |
+| `verify_governance.R` | does the receipt chain close? | **114 / 114** |
+| `verify_reobtainment.R` | does an order-independent IRW row set reproduce the archived CSV? | **pass** |
+| `verify_quarantine.py` | can runnable code execute the archival pipeline? | **0 findings** |
+| `disclosure_scan.py` | does the exact release set contain a disclosure or licence defect? | **0 findings** |
+| `oracles/run_oracles.R` | does an independent implementation agree? | **6 / 6** |
+| `negative_controls.sh` | do the gates fail when they should? | **16 / 16** |
+| `cold_start_rehearsal.sh` | does it work from a bare copy? | **15 / 15** |
+
+## A gate that cannot fail is not a gate
+
+Every gate above has a negative control that plants one defect in a scratch
+copy and asserts the owning gate turns red.
+
+| Control | Gate |
+|---|---|
+| corrupt a float | `verify_reproduction` |
+| perturb one ledger value | `verify_manuscript_numbers` |
+| reverse a chart-direction claim | `verify_semantics` |
+| plant an absolute path | `disclosure_scan` |
+| add a normal or hidden file outside the exact release manifest | `disclosure_scan` |
+| hide an absolute path inside a declared tar member | `disclosure_scan` |
+| drop one documented exclusion | `verify_governance` |
+| source an archival file from the runnable layer | `verify_quarantine` |
+| mutate one exhibit's declared input | `verify_semantics` |
+| corrupt a raw endpoint or duplicate a seed | `verify_numeric_basis` |
+| attempt to self-bless a changed output | `build_expected` must refuse |
+| **change nothing** | every integrity gate must pass |
+
+The last one is what makes the planted controls mean anything. Without it, every
+control could be firing because the gate is broken rather than because the
+defect was found — and it caught a real instance of exactly that during
+development.
+
+The third is the one this project most needed. A chart whose axis mapping and
+caption point in opposite directions has passed type-checking, parity and
+rendering in two sibling projects. `provenance/chart-specs.csv` declares each
+figure's mapping and direction claim as data, and `verify_semantics.R` tests it
+against the frozen numbers.
+
+## The independent oracle lane
+
+Everything else checks the package against itself or against the paper. This
+checks it against a **separate implementation by different authors**:
+`mokken::coefH()`, recomputed live from the shipped responses.
+
+| Check | Agreement |
+|---|---|
+| scale H | \|diff\| = 8.33e-17 |
+| 11 item values | max \|diff\| = 5.00e-16 |
+| 55 pair values | max \|diff\| = 5.00e-16 |
+| the locked artifact's own concordance claim | max = 4.75e-15 |
+
+It is non-blocking: `mokken` is an optional dependency, so a reader without it
+gets `skipped`, not `failed`.
+
+::: {.callout-important}
+An oracle failure is a finding about the **method**, not about the packaging.
+If `mokken` and this project's computation stop agreeing, the useful question is
+which one moved and why. Do not reconcile the difference against the locked
+artifact — that converts the only external check in the package into an internal
+one.
+:::
+
+## Known limits
+
+These are real and are not worked around.
+
+### Cross-platform raster identity
+
+Figure parity uses `pdftoppm` at 150 dpi and hashes the pixels. **That hash
+depends on the Poppler build doing the rendering.**
+
+If a figure fails with matching page geometry but differing pixels, the likely
+cause is a different Poppler version, not a different figure. Check the geometry
+line first, then render both to PNG and compare by eye before concluding
+anything. Comparing PDF bytes instead is not an option: quartz embeds a creation
+timestamp, so every figure differs on every run regardless.
+
+### This reproduces the analysis snapshot, not the production run
+
+The 12-worker confirmatory run is documented, not enabled. Re-running it needs
+the research tree's layout and about 32 core-hours. What is checkable here is
+that the exhibits follow from the snapshot, that the snapshot is what the run's
+own receipts say it is, and that the rules preceded the outcomes.
+
+### A regenerated replication reproduces the computation, not the platform
+
+The seeds ship, so any replication can be regenerated. BLAS and RNG-stream
+details can differ across machines, so treat a mismatch in the last bits as a
+platform difference until you have ruled one out.
+
+The upstream run took this seriously: the truth-serialization audit found 24 of
+32 cells disagreeing at 4e-16 between two encodings of the same value.
+
+### The receipt chain is scoped
+
+`verify_governance.R` verifies references made by v3 confirmatory receipts. The
+ancestry ships as context; its own outward references are out of scope. See
+[governance](08-governance.qmd#where-the-chain-stops-and-why).
+
+### The manuscript-text checks live with the manuscript
+
+62 of the manuscript's 63 concordance checks are re-expressed here against the
+rebuilt ledger. The 63rd — that the storyline abstract contains no numerals —
+is a property of the `.tex` and is checked by `make check` in the manuscript
+directory, together with the needle half of every other check.
+
+## Two traps worth knowing about
+
+Both cost sibling projects real work, and both are guarded here.
+
+**`grep` silently skips Latin-1 TeX logs as binary.** A search that returns zero
+hits may mean "did not read", not "found nothing" — 25 real defects once hid
+behind that. Use `grep -a` on any `.log`.
+
+**`data.table::fread()` given a `.gz` path decompresses it in place**, mutating
+the frozen snapshot. The readers in `common/R/io.R` open `gzfile()` connections
+instead.
+
+## Environment
+
+`sessioninfo.txt` records the exact environment this package was built and
+verified in: R 4.6.0 on aarch64-apple-darwin23, with package versions and tool
+paths.

@@ -1,0 +1,35 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-worker-terminal-receipt-v1",
+  "status": "PASS",
+  "evidence_state": "UNTOUCHED_TEST",
+  "worker_id": 7,
+  "worker_count": 12,
+  "owned_replication_keys": 9000,
+  "interval_rows": 54000,
+  "threshold_rows": 27000,
+  "elapsed_seconds": 26233.758,
+  "method_reselection_performed": false,
+  "parameter_refit_performed": false,
+  "acceptance_threshold_modified": false,
+  "v2_r02_files_read": 0,
+  "authority_receipt_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "files": {
+    "replication_features": {
+      "filename": "replication-features-v1.csv",
+      "rows": 9000,
+      "sha256": "e2ca9e0ae0cbd44643e4f187e012f65a1d5c4f8fe86eab182e2ab3e7bd8e73d1"
+    },
+    "interval_endpoints": {
+      "filename": "interval-endpoints-v1.csv",
+      "rows": 54000,
+      "sha256": "ee8a5ad688c4ba51b32096a3b6be00f4dbf134976c90b96811a31c6abb847251"
+    },
+    "threshold_scores": {
+      "filename": "threshold-scores-v1.csv",
+      "rows": 27000,
+      "sha256": "ec6a8b92ec1e55e63a7eb4a774980e97ef1f30c852817c4da5f9a02add8274c2"
+    }
+  }
+}
+
+

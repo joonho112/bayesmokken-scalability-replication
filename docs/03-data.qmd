@@ -1,0 +1,184 @@
+# The frozen data
+
+Six tiers, 120 evidence files, 36 MB. Everything the exhibit layer reads lives in
+`data-frozen/` and nothing else does.
+
+| Tier | Files | Size | What |
+|---|---:|---:|---|
+| `design/` | 1 | 0.01 MB | the 32-cell design and its truth values |
+| `confirmatory/` | 11 | 0.10 MB | the run's final aggregated output |
+| `worker-tiers/` | 49 | **34.42 MB** | the raw per-replication evidence |
+| `empirical/` | 37 | 1.45 MB | the SRS application, plus the response mirror |
+| `validation/` | 20 | 0.10 MB | the earlier interval-validation study |
+| `receipts/` | 2 | — | two cross-cutting locked receipts |
+
+Full column-level documentation is in `data-frozen/CODEBOOK.md`; the raw tiers
+have their own `data-frozen/worker-tiers/SCHEMA.md`.
+
+## Reading it
+
+Exhibit reads go through `common/R/io.R`; named readers assert the dimensions
+and required columns declared in `config.yml`:
+
+```r
+source("common/R/paths.R")
+source("common/R/io.R")
+
+sf04 <- read_design()                        # 32 rows, cell counts asserted
+fam  <- read_confirmatory("family_metrics-v1.csv")
+ep   <- read_worker_tier("endpoints")        # 648,000 rows, binds all 12 workers
+resp <- read_responses()                     # 337 x 11, complete cases asserted
+```
+
+A tier copied incompletely fails here, with a named contract violation, rather
+than silently producing a figure with missing rows.
+
+::: {.callout-warning}
+## Never hand a `.gz` path to `fread()`
+
+`data.table::fread()` given a `.gz` path **decompresses it in place**, mutating
+the frozen snapshot. The readers here open `gzfile()` connections instead. This
+is not hypothetical — it cost a sibling package real work.
+:::
+
+::: {.callout-note}
+## Doubles are C99 hex floats
+
+Locked CSVs store doubles as `0x1.b99…p-1` so they round-trip exactly. Parse
+with `hx()`. `as.numeric()` handles them natively, but only if nothing coerces
+the column to factor first.
+:::
+
+## The design tier
+
+`v3-restart-sf04-truth-lock-v1.csv`, 32 rows:
+
+- 4 data-generating families — LMCI (latent monotone), HMTC (heterogeneous
+  margins), AQNE (nonexchangeable items), CLDM (local dependence);
+- 4 levels of *n*, 4 of *J*;
+- **22 `PRIMARY_REGULAR`** cells at 4,000 replications and **10
+  `STRESS_DIAGNOSTIC`** at 2,000 → **108,000** replications.
+
+Its integrity claim: `max |truth_h − target_h|` = **6.100303595602e-11** across
+all 32 cells — how far the realised population values sit from the design's
+targets.
+
+## The confirmatory tier
+
+The twelve workers' output, aggregated and locked. **All seven interval methods
+appear here**, including the proposed calibrated one.
+
+| File | Rows |
+|---|---:|
+| `family_metrics-v1.csv` | 28 (7 methods × 4 families) |
+| `cell_metrics-v1.csv` | 224 (7 × 32) |
+| `stress_evidence-v1.csv` | 70 (7 × 10) |
+| plus efficiency, eligibility, integrity checks, gate criteria, the gate verdict, the result lock, and the independent validator's 14 checks | |
+
+## The worker tiers — the raw evidence
+
+392 MB of upstream CSV, shipped gzipped at 34.42 MB:
+
+| Tier | Rows | Cols | What |
+|---|---:|---:|---|
+| `endpoints/` | **648,000** | 24 | every interval: bounds, definedness, length |
+| `threshold-scores/` | **324,000** | 19 | the probability-calibration evidence |
+| `replication-features/` | **108,000** | 33 | one row per replication, **carrying its seeds** |
+
+### Why six methods and not seven
+
+A reader counting `method_id` values in `endpoints/` finds **six**, and the
+paper reports seven. Nothing is missing.
+
+The proposed interval, `P7-FS-WIDTH-RAW-G025-v1`, is a **deterministic width
+transformation** of `CMP-RAW-BB-EQUAL-TAIL-v1` — same midpoint, half-widths
+scaled by a factor depending on *n*. It is *derived*, not *drawn*, so it never
+existed as a stored endpoint row. It appears in the aggregated `confirmatory/`
+tier, where all seven are present.
+
+This was verified against the upstream tree before it was documented: the
+six-method structure is how the run wrote its output.
+
+### The seeds
+
+`replication-features/` holds one row per replication — 108,000, exactly the
+design total — with `dgp_scalar_seed`, `bb_outer_scalar_seed`,
+`npb_scalar_seed` and their RNG ranks.
+
+That is what turns `provenance/seed-tree.md` from a description into a
+checkable claim. Measured across all 108,000 rows: every seed distinct, the BB
+stream always exactly `dgp + 1`, the NPB stream always exactly `dgp + 7`, and
+each replication owning a block of 64 consecutive values.
+
+Work was interleaved: within each cell a worker holds every twelfth replication
+(the starting residue varies with the global scheduling order). A single worker
+file is **not** a contiguous slice of the design, which is why per-cell summaries
+must bind all twelve. `verify_numeric_basis.R` checks every within-cell stride,
+all seed offsets, and the complete bound key set.
+
+## The empirical tier
+
+The Italian administration of the Scientific Reasoning Scale — **337 complete
+cases, 11 true/false items, 55 pairs** — plus 34 locked analysis artifacts.
+
+### Where the responses come from
+
+```
+OSF jk9dp  ──►  Item Response Warehouse  ──►  data-frozen/empirical/responses/
+ the deposit     the rendering the             the mirror this
+                 analysis actually read        package ships
+```
+
+**Hop 1.** Caliciuri et al. (2024), <https://osf.io/jk9dp/>, released under
+**CC BY 4.0** (OSF licence id `563c1cf88c5e4a3877f9e96a`, verified against the
+OSF API on 2026-07-26). 624 responses received, 606 consent-eligible, 337
+complete cases analysed.
+
+**Hop 2.** The analysis did **not** read the depositors' SPSS file. It read an
+archived [Item Response Warehouse](https://datapages.github.io/irw/) rendering.
+The transform is pinned to the IRW organization's `itemresponsewarehouse/misc`
+fork at commit `b494b1f…`, with SHA-256 `953a01…ba50`; that fork descends from
+the original `ben-domingue/irw` repository. The transform creates the long
+`id`/`item`/`resp` layout and `SRS1`…`SRS11` names, but it does not complete-case
+filter—the deposited 337-case file already represents that analysis set.
+
+Direct transform output and the shipped CSV contain the same 3,707 keyed rows,
+but do not have the same row order or bytes. The previously implicit IRW export
+ordering is now explicit in `provenance/ppsrs-irw-export-order-v1.csv`;
+`verification/reobtain_ppsrs.R` applies it and reproduces the shipped CSV byte
+for byte. RDS output is asserted by object equality because serialization can
+vary by runtime. `DATA_ACCESS.md` gives the immutable links, full digests, and
+commands.
+
+CC BY 4.0 permits redistribution with attribution, which is why the responses
+ship here rather than being left as a download instruction. `DATA_ACCESS.md`
+carries the digests and the re-obtaining procedure.
+
+::: {.callout-important}
+## The mirror is a hard dependency
+
+`01_fig1_concept.R` draws Figure 1's observed-data panel from the response
+matrix itself. Without the mirror that figure cannot be rebuilt at all. Shipping
+it is not a convenience.
+:::
+
+### One redaction in the frozen data
+
+`ppsrs-source-lock-v1.csv` recorded the four files it verified **by absolute
+path on the authoring machine**. Those paths were rewritten project-relative
+before shipping; every digest, size and status is untouched, and the mirror
+still verifies against it.
+
+The file is therefore no longer byte-identical to upstream. That cost is
+recorded rather than absorbed: `provenance/redactions.csv` carries both
+digests, and `verify_governance.R` accepts the upstream one so the receipt
+chain still closes.
+
+## What does not ship
+
+Scheduling metadata, two transport containers whose contents ship individually,
+and the 256 MB raw tier of an earlier validation study. Each exclusion has a
+reason in `provenance/publication-boundary.md` and a per-file verdict in
+`provenance/ship-ledger.csv`.
+
+**Nothing excluded is an input to a claim.**

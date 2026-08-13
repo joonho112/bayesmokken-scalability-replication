@@ -1,0 +1,146 @@
+# =============================================================================
+# config.yml -- declared facts about this package.
+#
+# Read by 00_setup.R, by common/R/io.R on every frozen-data read, and by the
+# verification harness. Nothing here is a tuning knob: every value is either a
+# property of the frozen snapshot or a threshold that a gate enforces. Changing
+# a value changes what the package asserts about itself, so changes belong in a
+# phase log.
+# =============================================================================
+
+package:
+  name: bayesmokken-scalability-replication
+  version: 1.0.0
+  paper: >-
+    A Calibrated Bayesian Bootstrap Confidence Interval for Mokken's
+    Scale-Level Scalability Coefficient
+  authors: [JoonHo Lee]
+  arxiv_id: null            # TODO(author): fill in once posted
+  repository: https://github.com/joonho112/bayesmokken-scalability-replication
+  pages: https://joonho112.github.io/bayesmokken-scalability-replication/
+  companion:
+    paper: >-
+      Cluster-Aware Uncertainty for Polytomous Mokken Scalability:
+      A Calibrated Hierarchical Bayesian Bootstrap
+    repository: https://github.com/joonho112/bayesmokken-clustered-polytomous-replication
+
+# The reproduction tier this package supports. See
+# provenance/publication-boundary.md for what each tier would require.
+reproduction:
+  tier: T1
+  description: >-
+    Every exhibit rebuilds from the frozen analysis snapshot. The twelve-worker
+    confirmatory run that produced the snapshot ships as annotated reference
+    code and is documented rather than enabled.
+  guide_executes_code: false
+
+environment:
+  r_min: "4.1"
+  required_os: Darwin             # published PDFs use the macOS quartz device
+  graphics_device: quartz
+  required:
+    - dplyr
+    - tidyr
+    - readr
+    - ggplot2
+    - scales
+    - patchwork
+    - tibble
+    - ragg
+    - yaml
+    - digest
+    - jsonlite
+  optional:
+    # Needed only for the oracle lane and to re-run the production pipeline,
+    # neither of which this package requires. Absence is not an error.
+    - bayesmokken
+    - mokken
+  commands:
+    required:
+      - pdfinfo
+      - pdftoppm
+      - python3
+      - quarto
+  engines:
+    bayesmokken:
+      version: "0.9.0"
+      source: https://github.com/joonho112/bayesmokken
+
+# Dimensions the frozen snapshot must satisfy. Asserted by common/R/io.R on
+# every read and by verification/verify_reproduction.R on every build.
+frozen_contract:
+  design:
+    cells_total: 32
+    cells_regular: 22
+    cells_stress: 10
+    reps_regular: 4000
+    reps_stress: 2000
+    reps_total: 108000
+    bb_draws: 2000
+    n_levels: 4
+    j_levels: 4
+    max_truth_residual: 6.10030359560199e-11
+  confirmatory:
+    methods: 7
+    families: 4
+    family_metrics_rows: 28       # 7 methods x 4 families
+    cell_metrics_rows: 224        # 7 methods x 32 cells
+    stress_evidence_rows: 70      # 7 methods x 10 stress cells
+    sf04_rows: 32
+  worker_tiers:
+    workers: 12
+    endpoints:            {rows: 648000, columns: 24}
+    threshold_scores:     {rows: 324000, columns: 19}
+    replication_features: {rows: 108000, columns: 33}
+  empirical:
+    respondents: 337
+    items: 11
+    pairs: 55
+    ppsrs_interval_rows: 1
+    source:
+      osf_node: jk9dp
+      licence: CC-BY-4.0
+      responses_sha256: 0f05a9bdefac02edf13d28132f4c3d6b7894125c40de8c0048cc3a8d9e07c64f
+
+# The tiers 00_setup.R checks for, as paths relative to data-frozen/. Declaring
+# them here is what lets 00_setup.R be byte-identical across both packages.
+frozen_tiers:
+  - design
+  - confirmatory
+  - worker-tiers/endpoints
+  - worker-tiers/threshold-scores
+  - worker-tiers/replication-features
+  - worker-tiers/receipts
+  - empirical/artifacts
+  - empirical/responses
+  - validation
+  - receipts
+
+# Frozen evaluation constants, from the locked protocol. The exhibit layer
+# reads these rather than restating them.
+constants:
+  nominal: 0.95
+  band_lo: 0.925        # frozen family-coverage equivalence band
+  band_hi: 0.975
+  gamma: 0.25           # frozen width-calibration constant
+  h_ref: 0.30           # descriptive reference for the PPSRS panels
+
+# Exhibit counts the build must produce. A mismatch means a generator silently
+# stopped emitting.
+exhibit_contract:
+  figures:
+    main: 6
+    supplement: 3
+  tables:
+    main: 2
+    supplement: 4
+  key_numbers_rows: 196
+  manuscript_checks: 62
+
+# Release gates. All must pass before Phase 12 closes.
+gates:
+  size_budget_mb: 60
+  disclosure_findings_allowed: 0
+  table_parity: byte-identical
+  figure_parity: sha256-of-fixed-dpi-render
+  render_dpi: 150

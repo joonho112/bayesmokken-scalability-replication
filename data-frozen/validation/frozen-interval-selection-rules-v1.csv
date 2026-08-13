@@ -1,0 +1,11 @@
+"rule_id","exact_rule","outcome_information_used_to_define","acceptance_threshold_changed","phase9_outcome_accessed"
+"P8I-ELIGIBLE-CANDIDATE-SET","Only P7-FS-WIDTH-RAW-G025-v1 and P7-FS-WIDTH-BASIC-G100-v1 may be selected.","NONE",FALSE,FALSE
+"P8I-FAMILY-COVERAGE-TOST","For each candidate and each of four primary-regular families, compute the equal-cell macro coverage and condition-stratified MCSE sqrt(sum_c[p_c(1-p_c)/R_c])/K; TOST against [0.925,0.975] uses p_equiv=max(p_lower,p_upper), then Holm across exactly four families; every adjusted p<=0.05.","NONE",FALSE,FALSE
+"P8I-CATASTROPHIC-CELL","Across exactly 22 primary-regular cells, every one-sided Wilson lower bound at alpha=0.05/22 must be >=0.90.","NONE",FALSE,FALSE
+"P8I-NUMERICAL-FAILURE-CELL","Across exactly 22 primary-regular cells, numerical-failure point rate must be <=0.01 and one-sided Clopper-Pearson upper bound at alpha=0.05/22 must be <=0.02.","NONE",FALSE,FALSE
+"P8I-TOTAL-UNDEFINED-CELL","Across exactly 22 primary-regular cells, total undefined includes every structural and numerical undefined interval; point rate must be <=0.01 and one-sided Clopper-Pearson upper bound at alpha=0.05/22 must be <=0.02; every undefined remains an unconditional coverage miss.","NONE",FALSE,FALSE
+"P8I-LENGTH-SCORE","For an eligible candidate, first average conditional mean length equally over regular cells within each family, then average those four family means equally.","NONE",FALSE,FALSE
+"P8I-RELATIVE-TIE","With two eligible candidates, relative difference is abs(L1-L2)/min(L1,L2). If <=0.02, choose lower prelocked simplicity_rank; otherwise choose the smaller length score.","NONE",FALSE,FALSE
+"P8I-NONE-ELIGIBLE","If no primary is eligible, return RETURN_TO_PHASE7_NEW_VERSION; consumed validation evidence becomes development evidence; no rule or parameter changes.","NONE",FALSE,FALSE
+"P8I-FALLBACK-SEPARATION","CMP-RAW-BB-EQUAL-TAIL-v1 is evaluated and reported as a separate fallback only; it cannot enter eligibility/selection, replace a failed replication, or rescue either primary.","NONE",FALSE,FALSE
+"P8I-STRESS-SEPARATION","Stress cells are reported separately; success cannot rescue and failure cannot veto the primary-regular gate.","NONE",FALSE,FALSE

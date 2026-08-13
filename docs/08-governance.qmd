@@ -1,0 +1,105 @@
+# Governance: what was fixed before what
+
+A replication package can show that the exhibits follow from the data and that
+the data follows from a pipeline. Neither shows that the pipeline was not tuned
+after the results were seen. That is what this tier is for.
+
+The claim is narrow and checkable: **every rule was serialized into a
+hash-locked file before the outcome it governs existed.**
+
+```bash
+Rscript verification/verify_governance.R
+#   references: 114   resolved: 114   dangling: 0
+```
+
+## The order
+
+```
+protocol lock, method and acceptance lock, cell allocation, truth lock
+        │   hash-bound, pre-outcome
+        ▼
+   the run  ──►  raw evidence, 395 MB, hashes verified twice
+        │
+        ▼
+   truth-serialization audit   (2 semantic columns; no outcome metric computed)
+        │
+        ▼
+   gate evaluation  ──►  9/9 criteria, then independent validation 14/14
+        │
+        ▼
+   result lock, authority release
+```
+
+Each arrow is a receipt carrying a SHA-256, and each receipt names the digest of
+the authority it descends from.
+
+## What ships
+
+| Directory | What |
+|---|---|
+| `provenance/governance/protocol/` | the protocol lock and its build script, the engine and analysis contracts, acceptance gates, the cleanroom checks |
+| `provenance/governance/artifacts/` | lock receipts, gate verdicts, authority releases, addenda, transfer manifests and digests |
+| `provenance/governance/ancestry/` | the seven upstream authorities the v3 receipts name directly |
+| `provenance/governance/DIGESTS.csv` | all 67 governance files with their SHA-256 |
+
+## Four documents worth opening
+
+**`v3-restart-method-and-acceptance-lock-v1.json`** — which interval methods
+were in the running and what would count as acceptance, fixed before any of
+them was evaluated on this data.
+
+**`frozen-interval-candidate-set-v1.csv`** and
+**`frozen-interval-selection-rules-v1.csv`** (under `data-frozen/validation/`) —
+the pre-declared candidate set and selection rules from the earlier Phase 8
+study. This is the record that the *method itself* was chosen before its
+confirmatory outcome existed, which is a stronger claim than that the analysis
+was fixed.
+
+**`v3-truth-serialization-diagnostic-receipt-v1.json`** — a defect found,
+confirmed and bounded *before* the gate, with the audit explicitly recording
+that it computed no outcome metric. Discussed in
+[the pipeline chapter](05-simulation-pipeline.qmd#a-defect-was-found-confirmed-and-bounded-before-the-gate).
+
+**`independent-validation-checks-v2.csv`** — 14 checks run by a separate
+validator against the finalized results.
+
+## Where the chain stops, and why
+
+Receipt chains regress. The v3 receipts name the Phase 8 and Phase 10
+authorities they inherit; those name their own predecessors; and so on back
+through the research programme. Chasing that to its root would pull several
+earlier studies into a package none of them is an input to.
+
+So the gate is **scoped**: it verifies every reference made by a *v3
+confirmatory* receipt. The direct ancestry ships under `governance/ancestry/`
+as context, and the references those ancestry files make in turn are out of
+scope — they belong to the records of the studies that produced them.
+
+This is a decision, not an omission, and it is written into
+`verify_governance.R` as a named constant with the reasoning in the file header.
+
+## Two documented departures from byte-identity
+
+A package may modify what it ships **only if it records what the file was
+before**. Two kinds of change were made here, and both are on record:
+
+| What | Register | Why |
+|---|---|---|
+| Three files redacted | `provenance/redactions.csv` | `ppsrs-source-lock-v1.csv` recorded four files by absolute path under the author's home directory; the paths were rewritten project-relative. Two v3 governance files named the local command-line harness in their `cause` string; that name describes the authoring environment rather than the scientific record, and was removed. Every digest, size, status and count is untouched. |
+| 52 reference-code files bannered | `reference-code/ARCHIVAL-DIGESTS.csv` | A nine-line "archival, do not run" banner prepended. No code line changed. |
+
+`verify_governance.R` accepts the pre-modification digest from either register.
+That is what lets both departures coexist with a chain that closes — and it is
+why the rule is *record it*, not *avoid it*.
+
+## What excluded means here
+
+`provenance/excluded-digests.csv` holds 29 rows: files a receipt names that this
+package deliberately does not ship, each with a reason. Two transport containers
+whose contents ship individually, the scheduling metadata, and the author's
+project log for one step.
+
+A reference to an excluded file therefore resolves to **a documented decision**
+rather than to nothing. The distinction matters: a chain with a dangling
+reference and a chain with a recorded exclusion look identical to a careless
+checker and completely different to a careful reader.

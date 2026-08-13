@@ -1,0 +1,37 @@
+Package: bayesmokken.scalability.replication
+Title: Replication Package for a Calibrated Bayesian Bootstrap Interval for
+    Mokken's Scale-Level Scalability Coefficient
+Version: 1.0.0
+Authors@R:
+    person("JoonHo", "Lee", email = "jlee296@ua.edu",
+           role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0009-0006-4019-8703"))
+Description: Rebuilds every number, figure and table in Lee (2026) from a
+    frozen analysis snapshot of a 32-cell, 108,000-replication confirmatory
+    simulation and an application to the Scientific Reasoning Scale. Ships the
+    648,000 stored interval endpoints the article reports, the per-replication
+    seed record, the hash-locked protocol and receipt files that fixed each rule
+    before the outcomes it governs existed, an annotated reference copy of the
+    twelve-worker pipeline, and an independent oracle lane. This is not an R
+    package and is not meant to be installed; the DESCRIPTION declares the
+    dependency contract that 00_setup.R checks.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends:
+    R (>= 4.1)
+Imports:
+    digest,
+    dplyr,
+    ggplot2,
+    jsonlite,
+    patchwork,
+    ragg,
+    readr,
+    scales,
+    tibble,
+    tidyr,
+    yaml
+Suggests:
+    bayesmokken (>= 0.9.0),
+    mokken
+URL: https://github.com/joonho112/bayesmokken-scalability-replication

@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; The frozen data – A Calibrated Bayesian Bootstrap Interval for Mokken's H</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./04-method-notes.html" rel="next">
+<link href="./02-getting-started.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-71f848a2aeb245bba3d660789bb1be18.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-data.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Calibrated Bayesian Bootstrap Interval for Mokken’s H</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/joonho112/bayesmokken-scalability-replication/tree/main/docs/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-overview.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">The claim, in one page</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Getting started</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-data.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-method-notes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Method notes</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-exhibits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The exhibits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-empirical.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The SRS application</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-governance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Governance: what was fixed before what</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Reproducibility and known limits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-artifact-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Artifact index</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#reading-it" id="toc-reading-it" class="nav-link active" data-scroll-target="#reading-it"><span class="header-section-number">3.1</span> Reading it</a></li>
+  <li><a href="#the-design-tier" id="toc-the-design-tier" class="nav-link" data-scroll-target="#the-design-tier"><span class="header-section-number">3.2</span> The design tier</a></li>
+  <li><a href="#the-confirmatory-tier" id="toc-the-confirmatory-tier" class="nav-link" data-scroll-target="#the-confirmatory-tier"><span class="header-section-number">3.3</span> The confirmatory tier</a></li>
+  <li><a href="#the-worker-tiers-the-raw-evidence" id="toc-the-worker-tiers-the-raw-evidence" class="nav-link" data-scroll-target="#the-worker-tiers-the-raw-evidence"><span class="header-section-number">3.4</span> The worker tiers — the raw evidence</a>
+  <ul class="collapse">
+  <li><a href="#why-six-methods-and-not-seven" id="toc-why-six-methods-and-not-seven" class="nav-link" data-scroll-target="#why-six-methods-and-not-seven"><span class="header-section-number">3.4.1</span> Why six methods and not seven</a></li>
+  <li><a href="#the-seeds" id="toc-the-seeds" class="nav-link" data-scroll-target="#the-seeds"><span class="header-section-number">3.4.2</span> The seeds</a></li>
+  </ul></li>
+  <li><a href="#the-empirical-tier" id="toc-the-empirical-tier" class="nav-link" data-scroll-target="#the-empirical-tier"><span class="header-section-number">3.5</span> The empirical tier</a>
+  <ul class="collapse">
+  <li><a href="#where-the-responses-come-from" id="toc-where-the-responses-come-from" class="nav-link" data-scroll-target="#where-the-responses-come-from"><span class="header-section-number">3.5.1</span> Where the responses come from</a></li>
+  <li><a href="#one-redaction-in-the-frozen-data" id="toc-one-redaction-in-the-frozen-data" class="nav-link" data-scroll-target="#one-redaction-in-the-frozen-data"><span class="header-section-number">3.5.2</span> One redaction in the frozen data</a></li>
+  </ul></li>
+  <li><a href="#what-does-not-ship" id="toc-what-does-not-ship" class="nav-link" data-scroll-target="#what-does-not-ship"><span class="header-section-number">3.6</span> What does not ship</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/docs/03-data.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Six tiers, 120 evidence files, 36 MB. Everything the exhibit layer reads lives in <code>data-frozen/</code> and nothing else does.</p>
+<table class="table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th style="text-align: right;">Files</th>
+<th style="text-align: right;">Size</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>design/</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.01 MB</td>
+<td>the 32-cell design and its truth values</td>
+</tr>
+<tr class="even">
+<td><code>confirmatory/</code></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0.10 MB</td>
+<td>the run’s final aggregated output</td>
+</tr>
+<tr class="odd">
+<td><code>worker-tiers/</code></td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;"><strong>34.42 MB</strong></td>
+<td>the raw per-replication evidence</td>
+</tr>
+<tr class="even">
+<td><code>empirical/</code></td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">1.45 MB</td>
+<td>the SRS application, plus the response mirror</td>
+</tr>
+<tr class="odd">
+<td><code>validation/</code></td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.10 MB</td>
+<td>the earlier interval-validation study</td>
+</tr>
+<tr class="even">
+<td><code>receipts/</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td>two cross-cutting locked receipts</td>
+</tr>
+</tbody>
+</table>
+<p>Full column-level documentation is in <code>data-frozen/CODEBOOK.md</code>; the raw tiers have their own <code>data-frozen/worker-tiers/SCHEMA.md</code>.</p>
+<section id="reading-it" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="reading-it"><span class="header-section-number">3.1</span> Reading it</h2>
+<p>Exhibit reads go through <code>common/R/io.R</code>; named readers assert the dimensions and required columns declared in <code>config.yml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"common/R/paths.R"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"common/R/io.R"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sf04 <span class="ot">&lt;-</span> <span class="fu">read_design</span>()                        <span class="co"># 32 rows, cell counts asserted</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>fam  <span class="ot">&lt;-</span> <span class="fu">read_confirmatory</span>(<span class="st">"family_metrics-v1.csv"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ep   <span class="ot">&lt;-</span> <span class="fu">read_worker_tier</span>(<span class="st">"endpoints"</span>)        <span class="co"># 648,000 rows, binds all 12 workers</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>resp <span class="ot">&lt;-</span> <span class="fu">read_responses</span>()                     <span class="co"># 337 x 11, complete cases asserted</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A tier copied incompletely fails here, with a named contract violation, rather than silently producing a figure with missing rows.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Never hand a <code>.gz</code> path to <code>fread()</code>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>data.table::fread()</code> given a <code>.gz</code> path <strong>decompresses it in place</strong>, mutating the frozen snapshot. The readers here open <code>gzfile()</code> connections instead. This is not hypothetical — it cost a sibling package real work.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Doubles are C99 hex floats
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Locked CSVs store doubles as <code>0x1.b99…p-1</code> so they round-trip exactly. Parse with <code>hx()</code>. <code>as.numeric()</code> handles them natively, but only if nothing coerces the column to factor first.</p>
+</div>
+</div>
+</section>
+<section id="the-design-tier" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="the-design-tier"><span class="header-section-number">3.2</span> The design tier</h2>
+<p><code>v3-restart-sf04-truth-lock-v1.csv</code>, 32 rows:</p>
+<ul>
+<li>4 data-generating families — LMCI (latent monotone), HMTC (heterogeneous margins), AQNE (nonexchangeable items), CLDM (local dependence);</li>
+<li>4 levels of <em>n</em>, 4 of <em>J</em>;</li>
+<li><strong>22 <code>PRIMARY_REGULAR</code></strong> cells at 4,000 replications and <strong>10 <code>STRESS_DIAGNOSTIC</code></strong> at 2,000 → <strong>108,000</strong> replications.</li>
+</ul>
+<p>Its integrity claim: <code>max |truth_h − target_h|</code> = <strong>6.100303595602e-11</strong> across all 32 cells — how far the realised population values sit from the design’s targets.</p>
+</section>
+<section id="the-confirmatory-tier" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="the-confirmatory-tier"><span class="header-section-number">3.3</span> The confirmatory tier</h2>
+<p>The twelve workers’ output, aggregated and locked. <strong>All seven interval methods appear here</strong>, including the proposed calibrated one.</p>
+<table class="table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th style="text-align: right;">Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>family_metrics-v1.csv</code></td>
+<td style="text-align: right;">28 (7 methods × 4 families)</td>
+</tr>
+<tr class="even">
+<td><code>cell_metrics-v1.csv</code></td>
+<td style="text-align: right;">224 (7 × 32)</td>
+</tr>
+<tr class="odd">
+<td><code>stress_evidence-v1.csv</code></td>
+<td style="text-align: right;">70 (7 × 10)</td>
+</tr>
+<tr class="even">
+<td>plus efficiency, eligibility, integrity checks, gate criteria, the gate verdict, the result lock, and the independent validator’s 14 checks</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-worker-tiers-the-raw-evidence" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="the-worker-tiers-the-raw-evidence"><span class="header-section-number">3.4</span> The worker tiers — the raw evidence</h2>
+<p>392 MB of upstream CSV, shipped gzipped at 34.42 MB:</p>
+<table class="table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tier</th>
+<th style="text-align: right;">Rows</th>
+<th style="text-align: right;">Cols</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>endpoints/</code></td>
+<td style="text-align: right;"><strong>648,000</strong></td>
+<td style="text-align: right;">24</td>
+<td>every interval: bounds, definedness, length</td>
+</tr>
+<tr class="even">
+<td><code>threshold-scores/</code></td>
+<td style="text-align: right;"><strong>324,000</strong></td>
+<td style="text-align: right;">19</td>
+<td>the probability-calibration evidence</td>
+</tr>
+<tr class="odd">
+<td><code>replication-features/</code></td>
+<td style="text-align: right;"><strong>108,000</strong></td>
+<td style="text-align: right;">33</td>
+<td>one row per replication, <strong>carrying its seeds</strong></td>
+</tr>
+</tbody>
+</table>
+<section id="why-six-methods-and-not-seven" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="why-six-methods-and-not-seven"><span class="header-section-number">3.4.1</span> Why six methods and not seven</h3>
+<p>A reader counting <code>method_id</code> values in <code>endpoints/</code> finds <strong>six</strong>, and the paper reports seven. Nothing is missing.</p>
+<p>The proposed interval, <code>P7-FS-WIDTH-RAW-G025-v1</code>, is a <strong>deterministic width transformation</strong> of <code>CMP-RAW-BB-EQUAL-TAIL-v1</code> — same midpoint, half-widths scaled by a factor depending on <em>n</em>. It is <em>derived</em>, not <em>drawn</em>, so it never existed as a stored endpoint row. It appears in the aggregated <code>confirmatory/</code> tier, where all seven are present.</p>
+<p>This was verified against the upstream tree before it was documented: the six-method structure is how the run wrote its output.</p>
+</section>
+<section id="the-seeds" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="the-seeds"><span class="header-section-number">3.4.2</span> The seeds</h3>
+<p><code>replication-features/</code> holds one row per replication — 108,000, exactly the design total — with <code>dgp_scalar_seed</code>, <code>bb_outer_scalar_seed</code>, <code>npb_scalar_seed</code> and their RNG ranks.</p>
+<p>That is what turns <code>provenance/seed-tree.md</code> from a description into a checkable claim. Measured across all 108,000 rows: every seed distinct, the BB stream always exactly <code>dgp + 1</code>, the NPB stream always exactly <code>dgp + 7</code>, and each replication owning a block of 64 consecutive values.</p>
+<p>Work was interleaved: within each cell a worker holds every twelfth replication (the starting residue varies with the global scheduling order). A single worker file is <strong>not</strong> a contiguous slice of the design, which is why per-cell summaries must bind all twelve. <code>verify_numeric_basis.R</code> checks every within-cell stride, all seed offsets, and the complete bound key set.</p>
+</section>
+</section>
+<section id="the-empirical-tier" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="the-empirical-tier"><span class="header-section-number">3.5</span> The empirical tier</h2>
+<p>The Italian administration of the Scientific Reasoning Scale — <strong>337 complete cases, 11 true/false items, 55 pairs</strong> — plus 34 locked analysis artifacts.</p>
+<section id="where-the-responses-come-from" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="where-the-responses-come-from"><span class="header-section-number">3.5.1</span> Where the responses come from</h3>
+<pre><code>OSF jk9dp  ──►  Item Response Warehouse  ──►  data-frozen/empirical/responses/
+ the deposit     the rendering the             the mirror this
+                 analysis actually read        package ships</code></pre>
+<p><strong>Hop 1.</strong> Caliciuri et al.&nbsp;(2024), <a href="https://osf.io/jk9dp/" class="uri">https://osf.io/jk9dp/</a>, released under <strong>CC BY 4.0</strong> (OSF licence id <code>563c1cf88c5e4a3877f9e96a</code>, verified against the OSF API on 2026-07-26). 624 responses received, 606 consent-eligible, 337 complete cases analysed.</p>
+<p><strong>Hop 2.</strong> The analysis did <strong>not</strong> read the depositors’ SPSS file. It read an archived <a href="https://datapages.github.io/irw/">Item Response Warehouse</a> rendering. The transform is pinned to the IRW organization’s <code>itemresponsewarehouse/misc</code> fork at commit <code>b494b1f…</code>, with SHA-256 <code>953a01…ba50</code>; that fork descends from the original <code>ben-domingue/irw</code> repository. The transform creates the long <code>id</code>/<code>item</code>/<code>resp</code> layout and <code>SRS1</code>…<code>SRS11</code> names, but it does not complete-case filter—the deposited 337-case file already represents that analysis set.</p>
+<p>Direct transform output and the shipped CSV contain the same 3,707 keyed rows, but do not have the same row order or bytes. The previously implicit IRW export ordering is now explicit in <code>provenance/ppsrs-irw-export-order-v1.csv</code>; <code>verification/reobtain_ppsrs.R</code> applies it and reproduces the shipped CSV byte for byte. RDS output is asserted by object equality because serialization can vary by runtime. <code>DATA_ACCESS.md</code> gives the immutable links, full digests, and commands.</p>
+<p>CC BY 4.0 permits redistribution with attribution, which is why the responses ship here rather than being left as a download instruction. <code>DATA_ACCESS.md</code> carries the digests and the re-obtaining procedure.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>The mirror is a hard dependency
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>01_fig1_concept.R</code> draws Figure 1’s observed-data panel from the response matrix itself. Without the mirror that figure cannot be rebuilt at all. Shipping it is not a convenience.</p>
+</div>
+</div>
+</section>
+<section id="one-redaction-in-the-frozen-data" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="one-redaction-in-the-frozen-data"><span class="header-section-number">3.5.2</span> One redaction in the frozen data</h3>
+<p><code>ppsrs-source-lock-v1.csv</code> recorded the four files it verified <strong>by absolute path on the authoring machine</strong>. Those paths were rewritten project-relative before shipping; every digest, size and status is untouched, and the mirror still verifies against it.</p>
+<p>The file is therefore no longer byte-identical to upstream. That cost is recorded rather than absorbed: <code>provenance/redactions.csv</code> carries both digests, and <code>verify_governance.R</code> accepts the upstream one so the receipt chain still closes.</p>
+</section>
+</section>
+<section id="what-does-not-ship" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="what-does-not-ship"><span class="header-section-number">3.6</span> What does not ship</h2>
+<p>Scheduling metadata, two transport containers whose contents ship individually, and the 256 MB raw tier of an earlier validation study. Each exclusion has a reason in <code>provenance/publication-boundary.md</code> and a per-file verdict in <code>provenance/ship-ledger.csv</code>.</p>
+<p><strong>Nothing excluded is an input to a claim.</strong></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./02-getting-started.html" class="pagination-link" aria-label="Getting started">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Getting started</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./04-method-notes.html" class="pagination-link" aria-label="Method notes">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Method notes</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/docs/03-data.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

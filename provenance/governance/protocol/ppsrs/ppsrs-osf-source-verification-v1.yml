@@ -1,0 +1,58 @@
+schema_version: paperA-v3-ppsrs-osf-source-verification-v1
+status: VERIFIED_WITH_SCOPE_CAVEAT
+verified_at_utc: '2026-07-26T22:55:00Z'
+verification_scope: provenance_license_sampling_design_and_fixed_item_definition_only
+
+osf_project:
+  node_id: jk9dp
+  url: https://osf.io/jk9dp/
+  api_url: https://api.osf.io/v2/nodes/jk9dp/
+  title: 'Psychometric properties of the Scientific Reasoning Scale: application to the Italian context.'
+  public: true
+  project_created: '2024-02-14T10:24:25.249159'
+  project_modified: '2024-12-11T10:59:27.190189'
+  license_id: 563c1cf88c5e4a3877f9e96a
+  license_name: CC-By Attribution 4.0 International
+  license_url: https://creativecommons.org/licenses/by/4.0/legalcode
+
+source_files:
+  analysis_source:
+    guid: ynf8g
+    name: '3. CFA&IRT_SRS (n=337).sav'
+    sha256_from_osf: 5e74c650295a44f5250c43f01ee6df949b19db4addb177878dcb22b0de76fac0
+  readme:
+    guid: 748k2
+    name: 'Report_SRS (readme).html'
+    sha256_from_osf: 0744fa9e760212d6348c49032eb16a8d2da15a71d029f0bdc5822e3ca9e4ea60
+  codebook:
+    guid: rgcwq
+    name: '1. CODEBOOK SRS.xlsx'
+    sha256_from_osf: 6ea931e5ac46a4365e8c67d03db435c097048afec07df82901d73b3c6f2f6f26
+
+design_evidence:
+  scale_definition: original_SRS_11_true_false_items
+  population_description: Italian_adults_age_18_plus
+  collection_window: '2024-03-25 through 2024-05-31'
+  administration: three_Qualtrics_versions_with_different_question_orders
+  recruitment: snowball_sampling
+  received_responses: 624
+  consent_eligible_responses: 606
+  complete_case_analysis_responses: 337
+  repeated_measurement_described: false
+  multilevel_or_cluster_identifier_present_in_analysis_file: false
+  respondent_vector_grain: one_fixed_11_item_vector_per_ID
+
+scope_caveats:
+  - Snowball recruitment is a nonprobability design and limits population generalization.
+  - The 337-row analysis file is a complete-case subset of 606 consent-eligible respondents.
+  - The independent-respondent assumption is a working sampling assumption; no recruiter or network-cluster identifier is available for design-based adjustment.
+  - The original readme contains CTT and IRT results. They were not used to select PPSRS, items, or an eligibility threshold.
+
+outcome_firewall:
+  ppsrs_selected_before_readme_access: true
+  fixed_11_item_set_retained_despite_original_author_item_reduction: true
+  original_author_6_item_selected_subset_used: false
+  original_CTT_IRT_results_used_for_paperA_eligibility: false
+  paperA_H_computed: false
+  paperA_interval_computed: false
+

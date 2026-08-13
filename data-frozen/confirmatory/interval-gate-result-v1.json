@@ -1,0 +1,59 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-interval-gate-result-v1",
+  "status": "PASS",
+  "gate_id": "G-V3.1 INTERVAL_POSITIVE",
+  "selected_primary_id": "P7-FS-WIDTH-RAW-G025-v1",
+  "criteria_passed": 9,
+  "criteria_total": 9,
+  "no_reselection_performed": true,
+  "acceptance_threshold_modified": false,
+  "threshold_score_used_in_interval_gate": false,
+  "v2_r02_files_read": 0,
+  "threshold_metric_rows_consumed": 0,
+  "authority_receipt_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "analysis_finalizer_repair_addendum_sha256": "d09234a0656b8745e7aa61b1895d91ca987eca59799686de86bd22cfe52255be",
+  "analysis_finalizer_executed_sha256": "75b6c64fdc76c451090329f2299495410409d313b2cd91f4aa2780698fb6b516",
+  "worker_receipt_hash_lookup": "POSITIONAL_ARRAY_INDEX_BY_WORKER_ID",
+  "truth_h_canonicalization": "LAUNCH_LOCK_IN_MEMORY_AFTER_1E12_RESIDUAL_CHECK",
+  "truth_h_rows_canonicalized": 492000,
+  "maximum_absolute_truth_h_residual_before_canonicalization": 3.88578058618805e-16,
+  "output_files": {
+    "cell_metrics": {
+      "filename": "cell_metrics-v1.csv",
+      "rows": 224,
+      "sha256": "95929ca154a2bae2f72c0eeac56dae050b6011750a864ad02b25558a22b00609"
+    },
+    "family_metrics": {
+      "filename": "family_metrics-v1.csv",
+      "rows": 28,
+      "sha256": "d84d12119dbab5efbd3e803c94592cfa45a67f0e731ee7d3981bd0edadbc2b5f"
+    },
+    "same_gate_eligibility": {
+      "filename": "same_gate_eligibility-v1.csv",
+      "rows": 7,
+      "sha256": "373edb1c40a8b9977bc8868c81ec59e77b8f5ae11204a2fca4514f8982ec8762"
+    },
+    "efficiency_metrics": {
+      "filename": "efficiency_metrics-v1.csv",
+      "rows": 24,
+      "sha256": "570b91a9acee800a7d17728e3e4fbe9905d2d195864f06bca003ead7b2dd772b"
+    },
+    "stress_evidence": {
+      "filename": "stress_evidence-v1.csv",
+      "rows": 70,
+      "sha256": "1c9936602a404de5a44111dee2a05e840761557420b3dbcec61aa0793b795fa4"
+    },
+    "interval_integrity_checks": {
+      "filename": "interval_integrity_checks-v1.csv",
+      "rows": 44,
+      "sha256": "7d2527b716cc4ad8a8f7fc24e80bd55f8e9105daf4c1803a040c846a0acddd71"
+    },
+    "gate_criteria": {
+      "filename": "gate_criteria-v1.csv",
+      "rows": 9,
+      "sha256": "43ef3bcdfe48b342779d483cb5c88f9b17f9de14d0aa5e9d532e6543f7f56e4c"
+    }
+  }
+}
+
+

@@ -1,0 +1,17 @@
+exhibit_id,paper_label,output_path,claim_supported
+fig1_concept,Figure 1,outputs/figures/fig1_concept.pdf,"The calibrated interval end to end, illustrated on the SRS application"
+fig2_design,Figure 2,outputs/figures/fig2_design.pdf,The 32-cell confirmatory design
+fig3_coverage,Figure 3,outputs/figures/fig3_coverage.pdf,Family-level unconditional coverage against the frozen equivalence band
+fig4_cells,Figure 4,outputs/figures/fig4_cells.pdf,Cell-level coverage across the primary regular domain
+fig5_stress,Figure 5,outputs/figures/fig5_stress.pdf,Behaviour in the ten stress-diagnostic cells
+fig6_srs,Figure 6,outputs/figures/fig6_srs.pdf,"The SRS application: item and pair structure, and the calibrated interval"
+FigF1_cells_all_methods,Figure F1,outputs/figures/FigF1_cells_all_methods.pdf,"Cell-level coverage, all seven methods"
+FigF2_lengths,Figure F2,outputs/figures/FigF2_lengths.pdf,Conditional mean interval length
+FigG1_srs_sensitivity,Figure G1,outputs/figures/FigG1_srs_sensitivity.pdf,SRS interval stability across seeds and draw counts
+tab3_family,Table 1,outputs/floats/tab3_family.tex,Family-level unconditional coverage and mean length
+tab4_srs,Table 2,outputs/floats/tab4_srs.tex,The SRS application summary
+tabF1_cells_calibrated,Table F1,outputs/floats/tabF1_cells_calibrated.tex,"Per-cell results, calibrated interval"
+tabF2_cells_raw,Table F2,outputs/floats/tabF2_cells_raw.tex,"Per-cell results, raw equal-tail interval"
+tabF3_stress,Table F3,outputs/floats/tabF3_stress.tex,The stress-diagnostic cells
+tabG1_items,Table G1,outputs/floats/tabG1_items.tex,SRS per-item scalability
+key_numbers,(ledger),outputs/key_numbers.csv,The 196-key registry every quantitative claim is drawn from

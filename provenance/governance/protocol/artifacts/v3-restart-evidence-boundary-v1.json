@@ -1,0 +1,29 @@
+{
+  "schema_version": "paperA-v3-restart-evidence-boundary-v1",
+  "status": "LOCKED",
+  "v2_phase9_gate": "WITHHELD_NOT_EVALUATED",
+  "v2_phase9_retry_authorized": false,
+  "v2_r02_root_policy": "SEALED_NONCONFIRMATORY_NO_V3_READ_BEFORE_V3_RESULT_LOCK",
+  "v2_r02_root_project_relative_path": "codebase/research/v2/evaluation-runs/phase09-untouched-test-r02-v1",
+  "v2_phase9_terminal_receipt": {
+    "project_relative_path": "codebase/research/v2/evaluation-runs/phase08-validation/integration/repair-r03/artifacts/phase09-g4-single-consolidator-attempt-receipt-v1.json",
+    "sha256": "e9f2660e8686646ca62a523ba4ac2b7246fba9501d7b4e3b7ee9ac856ca374f0"
+  },
+  "v2_phase10_threshold": "DEFER_TO_FUTURE_PAPER",
+  "v2_phase10_terminal_receipt": {
+    "project_relative_path": "codebase/research/v2/evaluation-runs/phase10-threshold-score-validation/artifacts/phase10-defer-terminal-receipt-v1.json",
+    "sha256": "c52310a5709530a549efa917476c8c800c947bd8dd931ae18a78cdf7adb4bd31"
+  },
+  "v3_fresh_test": {
+    "subfamily_suffix": "SF04",
+    "cell_ordinals": "96:127",
+    "seed_namespace_disjoint_from_v2": true,
+    "output_root_project_relative_path": "codebase/research/v3/confirmatory-restart/evaluation-runs/fresh-untouched-test-v1"
+  },
+  "scientific_method_changed": false,
+  "acceptance_criteria_changed": false,
+  "test_families_changed": true,
+  "seeds_changed": true
+}
+
+

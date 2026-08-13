@@ -1,0 +1,159 @@
+# The exhibits
+
+All 15, with the generator that builds each, the frozen inputs it reads, and
+the claim it supports. Everything here rebuilds in about six seconds:
+
+```bash
+Rscript exhibits/00_build_all.R
+```
+
+The machine-readable version of this chapter is
+`provenance/reproduction-map.csv` (generator and inputs) and
+`provenance/manuscript-artifact-contract.csv` (printed label and claim).
+`verify_semantics.R` asserts the two agree in both directions.
+
+## How parity is checked
+
+**Floats** are compared **byte for byte**. LaTeX has no rendering tolerance: if
+a `.tex` differs at all, something real changed. All six are byte-identical to
+what the paper prints.
+
+**Figures** are compared by page geometry plus the SHA-256 of a **150-dpi
+raster render**. PDF bytes are not usable — quartz embeds a creation timestamp,
+so every figure's container changes on every run even when every pixel is
+identical.
+
+The target is the **published manuscript build**, not this package's output.
+
+---
+
+## Main figures
+
+### Figure 1 — the interval, end to end
+
+![](assets/fig1_concept.png)
+
+`01_fig1_concept.R`. Four stages on the SRS data: the observed response matrix,
+three illustrative Dirichlet weight draws, the induced BB distribution of scale
+H, and the raw interval with its width calibration.
+
+Reads the **response mirror directly** — which is why that mirror is a hard
+dependency of this package. The weight draws in stage 2 are display-only and
+seeded; every reported statistic comes from a locked artifact.
+
+### Figure 2 — the design
+
+![](assets/fig2_design.png)
+
+`02_fig2_design.R`, from the SF04 truth lock. The 32 cells over *n* and *J*,
+with the regular and stress domains distinguished.
+
+This is the one exhibit whose generator comes from the **v3 arXiv build** rather
+than the journal build: v3 relaid it out full-width with the legend below.
+Content is unchanged; the parity target is the v3 output.
+
+### Figure 3 — coverage
+
+![](assets/fig3_coverage.png)
+
+`03_fig3_coverage.R`, from `family_metrics-v1.csv` and the eligibility table.
+
+Panel (a): family-level unconditional coverage on the **x**-axis, method on the
+y-axis, with the frozen band [.925, .975] as a vertical ribbon and nominal .95
+as a dashed line. Panel (b): relative length on x against coverage on y — the
+band is **horizontal** there.
+
+That the band's orientation differs between the two panels is exactly the kind
+of thing `provenance/chart-specs.csv` records, so a caption cannot drift from
+the mapping.
+
+### Figure 4 — cell-level coverage
+
+![](assets/fig4_cells.png)
+
+`04_fig4_cells.R`. Design cells on x ordered by sample size, coverage on y, with
+a segment running from the raw estimate to the calibrated one.
+
+The direction of that segment is a claim, and `verify_semantics.R` tests it:
+calibrated coverage ≥ raw coverage in **all 22** regular cells.
+
+### Figure 5 — the stress cells
+
+![](assets/fig5_stress.png)
+
+`05_fig5_stress.R`, from `stress_evidence-v1.csv`. The ten stress-diagnostic
+cells, displayed separately from the regular ones and never averaged into them.
+
+### Figure 6 — the SRS application
+
+![](assets/fig6_srs.png)
+
+`06_fig6_ppsrs.R`. Item and pair structure, and the calibrated interval. The
+0.30 reference line is descriptive only — no threshold is tested and no
+probability of exceeding it is reported.
+
+---
+
+## Supplement figures
+
+### Figure F1 — all seven methods
+
+![](assets/FigF1_cells_all_methods.png)
+
+`08_osm_figures.R`, from `cell_metrics-v1.csv`. Cell-level coverage for every
+method, including the comparators that issue typed refusals.
+
+### Figure F2 — interval length
+
+![](assets/FigF2_lengths.png)
+
+Conditional mean length by method — conditional, and labelled so. The
+calibrated interval is **wider** than the raw one; `verify_semantics.R` asserts
+that direction in all four families.
+
+### Figure G1 — SRS sensitivity
+
+![](assets/FigG1_srs_sensitivity.png)
+
+Interval stability across seeds and draw counts.
+
+---
+
+## The floats
+
+All six byte-identical to the published `.tex`.
+
+| File | Printed as | Content |
+|---|---|---|
+| `tab3_family.tex` | Table 1 | family-level coverage and mean length, all 7 methods |
+| `tab4_srs.tex` | Table 2 | the SRS application summary |
+| `tabF1_cells_calibrated.tex` | Table F1 | per-cell results, calibrated |
+| `tabF2_cells_raw.tex` | Table F2 | per-cell results, raw equal-tail |
+| `tabF3_stress.tex` | Table F3 | the stress-diagnostic cells |
+| `tabG1_items.tex` | Table G1 | SRS per-item scalability |
+
+::: {.callout-note}
+## One presentational wrapper lives in the generator
+
+`tab3_family.tex` is wrapped in an `adjustbox` that shrinks its nine-column body
+to the text block — it overran the measure by 88.7 pt at the arXiv build's
+6-inch width, and neither `\footnotesize` nor `\scriptsize` closes that gap.
+
+The published float carries that wrapper, so `07_tables.R` emits it. A
+replication package whose generator produced something the paper does not print
+would be reproducing a draft. No value, column or note is affected.
+:::
+
+## The ledger
+
+`outputs/key_numbers.csv` — 196 keys, one per registered quantity, each with
+the locked artifact it came from.
+
+It is **byte-identical** to `tools/key_numbers.csv` in the manuscript, and its
+SHA-256 (`d128c692ce2b3c21…`) is the constant the manuscript's own verifier
+carries. That single fact is the strongest evidence in the package: the frozen
+snapshot carries the paper's entire numeric basis exactly, not approximately.
+
+Every generator asserts its displayed headline values against this ledger
+**before writing a file**, so a figure cannot show a number the ledger does not
+contain.

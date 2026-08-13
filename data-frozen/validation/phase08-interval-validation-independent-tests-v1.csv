@@ -1,0 +1,9 @@
+"check_id","pass","detail","performance_source","phase8_outcome_accessed","phase9_outcome_accessed"
+"INDEPENDENT_CONDITIONWISE_RECOMPUTATION",TRUE,"Independent candidate reconstruction and all 96 cell summaries match.","SYNTHETIC_DUMMY_ONLY",FALSE,FALSE
+"INDEPENDENT_FAMILYWISE_RECOMPUTATION",TRUE,"Independent stratified MCSE, TOST, and Holm results match all 12 rows.","SYNTHETIC_DUMMY_ONLY",FALSE,FALSE
+"INDEPENDENT_ELIGIBILITY_AND_SELECTION_RECOMPUTATION",TRUE,"All four eligibility components, length score, and selected flag match.","SYNTHETIC_DUMMY_ONLY",FALSE,FALSE
+"INDEPENDENT_SELECTED_ID_MATCH",TRUE,"Independent selected candidate ID matches the active clean-room result.","SYNTHETIC_DUMMY_ONLY",FALSE,FALSE
+"INDEPENDENT_SELECTION_REASON_MATCH",TRUE,"Independent deterministic selection reason matches.","SYNTHETIC_DUMMY_ONLY",FALSE,FALSE
+"SYNTHETIC_EXPECTED_ROW_COUNTS",TRUE,"Full-size dummy exercises exact Phase 8 grains and the independent pre-read gate accepts only the frozen supplemental prefix-audit block.","SYNTHETIC_DUMMY_ONLY",FALSE,FALSE
+"INDEPENDENT_REJECTS_STRATIFIED_MCSE_MUTATION",TRUE,"A material family-MCSE change is detected.","SYNTHETIC_DUMMY_ONLY",FALSE,FALSE
+"INDEPENDENT_REJECTS_SELECTED_FLAG_MUTATION",TRUE,"A selected-primary mutation is detected.","SYNTHETIC_DUMMY_ONLY",FALSE,FALSE

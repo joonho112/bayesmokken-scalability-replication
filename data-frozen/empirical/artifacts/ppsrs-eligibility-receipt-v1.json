@@ -1,0 +1,33 @@
+{
+  "schema_version": "paperA-v3-ppsrs-eligibility-receipt-v1",
+  "generated_at_utc": "2026-07-26 23:02:28 UTC",
+  "status": "ELIGIBLE_FOR_LOCKED_EMPIRICAL_H_AND_INTERVAL_ANALYSIS",
+  "phase_scope": "11.1-11.4",
+  "dataset_id": "ppsrs_caliciuri_2024",
+  "table_uid": "tbl_core_947416979d42",
+  "table_version_id": "tv_tbl_core_947416979d42_step4320260420T210618Z",
+  "n": 337,
+  "j": 11,
+  "fixed_items": ["SRS1", "SRS2", "SRS3", "SRS4", "SRS5", "SRS6", "SRS7", "SRS8", "SRS9", "SRS10", "SRS11"],
+  "checks": {
+    "total": 23,
+    "pass": 23,
+    "fail": 0
+  },
+  "regularity": {
+    "item_margin_range": [0.40652818991097922, 0.75370919881305642],
+    "minimum_category_mass": 0.24629080118694358,
+    "minimum_pair_denominator": 0.10012415359825305,
+    "minimum_ordered_margin_gap": 0.0029673590504452063,
+    "normalized_scale_denominator": 0.1748582159504154
+  },
+  "scope_caveats": ["Snowball nonprobability recruitment limits population generalization.", "The estimand population is the 337-respondent complete-case distribution.", "N=337 and J=11 are inside the tested envelope but not an exact v3 design node."],
+  "outcome_firewall": {
+    "H_computed": false,
+    "covariance_numerators_computed": false,
+    "BB_draws_generated": 0,
+    "interval_endpoints_generated": 0,
+    "threshold_scores_generated": 0,
+    "alternate_dataset_selections": 0
+  }
+}

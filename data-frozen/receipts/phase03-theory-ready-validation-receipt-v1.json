@@ -1,0 +1,79 @@
+{
+  "schema_version": "paperA-v2-phase03-theory-ready-receipt-v1",
+  "phase": "Phase 3",
+  "steps": ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12"],
+  "estimand": "paperA-v2-fixed-binary-scale-H-v1",
+  "status": "PASS",
+  "overall_pass": true,
+  "gate": {
+    "gate_id": "G-V2.3 THEORY_READY",
+    "decision": "PASS",
+    "interpretation": "Quotient IF, variance estimator, local second-order curvature mechanism, BCa acceleration plan, and numerical oracle use the same frozen estimand. This is not a higher-order coverage theorem."
+  },
+  "checks": {
+    "required_evidence_present": true,
+    "estimand_identity": true,
+    "first_order_registry": true,
+    "higher_order_algebra": true,
+    "higher_order_claim_boundary": true,
+    "numerical_oracle_receipt": true,
+    "se_and_bca_conventions": true,
+    "theory_numerical_hash_alignment": true,
+    "numerical_manifest_replay": true,
+    "gate_components_same_estimand": true
+  },
+  "details": {
+    "required_evidence_present": {
+      "required": 15,
+      "missing": []
+    },
+    "first_order_registry": {
+      "rows": 17,
+      "missing_objects": []
+    },
+    "higher_order_algebra": {
+      "status": "PASS",
+      "checks": [true, true, true, true, true, true],
+      "recorded_verifier_sha256": "0b186ca0622f56a2fc595a63185b63e06d2a65c6dbcdb3ec1c87075cf677a72c",
+      "observed_verifier_sha256": "0b186ca0622f56a2fc595a63185b63e06d2a65c6dbcdb3ec1c87075cf677a72c"
+    },
+    "numerical_oracle_receipt": {
+      "derivative_oracle_tests": 1561,
+      "derivative_oracle_failures": 0,
+      "maximum_derivative_absolute_error": 1.56950015484103e-08,
+      "maximum_error_to_tolerance_ratio": 0.0058753182737275285,
+      "maximum_influence_centering_error": 3.8857805861880499e-16,
+      "regular_analytic_se_cases": 17,
+      "jackknife_status_cases": 9,
+      "local_quadratic_contraction_error": 2.4286128663675302e-17
+    },
+    "theory_numerical_hash_alignment": {
+      "numerical_receipt": {
+        "theory/v2/estimand/fixed-binary-scale-h-estimand-v2.qmd": "b6c862519d1e35c894a6ffe26bcbf954387601f23cbd9d06e09314d8fe33de4a",
+        "theory/v2/derivation/first-order/fixed-scale-h-first-order.qmd": "a9c209927d807dea6f508dfb585f9084652023c2c65efb19340dda8ed0e87f83",
+        "theory/v2/derivation/higher-order/bb-higher-order-theory-v2.qmd": "56121795311c4d7702fcdb9fd2a8e2cf68347872f260bd3d8d2395090ff5a7aa"
+      },
+      "observed": {
+        "theory/v2/estimand/fixed-binary-scale-h-estimand-v2.qmd": "b6c862519d1e35c894a6ffe26bcbf954387601f23cbd9d06e09314d8fe33de4a",
+        "theory/v2/derivation/first-order/fixed-scale-h-first-order.qmd": "a9c209927d807dea6f508dfb585f9084652023c2c65efb19340dda8ed0e87f83",
+        "theory/v2/derivation/higher-order/bb-higher-order-theory-v2.qmd": "56121795311c4d7702fcdb9fd2a8e2cf68347872f260bd3d8d2395090ff5a7aa"
+      }
+    },
+    "numerical_manifest_replay": {
+      "entries": 21
+    }
+  },
+  "key_boundaries": ["fixed J and independent complete-scale respondents", "strict interior marginal-order cell for ordinary IF/Hessian inference", "exact ties are directional and nonregular", "small/zero denominators retain structured statuses", "local Hessian contraction does not imply existence of the full conditional BB mean", "no interval candidate is selected in Phase 3"],
+  "manifest": {
+    "relative_path": "theory/v2/derivation/phase03-theory-ready-artifact-manifest-v1.csv",
+    "entries": 33,
+    "sha256": "d8e6a8850a424ae0cea2ba83b83d917406aefb4da7eba3499b7d960d8bb1ccfc",
+    "exclusions": ["theory/v2/derivation/phase03-theory-ready-artifact-manifest-v1.csv", "theory/v2/derivation/phase03-theory-ready-validation-receipt-v1.json"]
+  },
+  "authority_hashes": {
+    "estimand_qmd": "b6c862519d1e35c894a6ffe26bcbf954387601f23cbd9d06e09314d8fe33de4a",
+    "first_order_qmd": "a9c209927d807dea6f508dfb585f9084652023c2c65efb19340dda8ed0e87f83",
+    "higher_order_qmd": "56121795311c4d7702fcdb9fd2a8e2cf68347872f260bd3d8d2395090ff5a7aa",
+    "numerical_receipt": "9ee2641232d07ad4b6787e72d8830ee84c603707e08133a9fd46d52c7de4a40b"
+  }
+}

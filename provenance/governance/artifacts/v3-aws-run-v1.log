@@ -1,0 +1,17 @@
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/artifacts/v3-restart-raw-data-contract-v1.json"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/artifacts/v3-restart-method-and-acceptance-lock-v1.json"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v2/evaluation-runs/phase08-validation/protocol/artifacts/phase08-public-method-semantics-lock-v1.json"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/dgp/R/dgp_truth_oracle_v3_restart_v1.R"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/dgp/R/dgp_generators_v3_restart_v1.R"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/R/evaluation_protocol_core_v3_restart_v1.R"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v2/evaluation-runs/phase07-training/engine/phase07_engine_core_v1.R"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/analysis/interval_summarizer_v3_restart_v1.R"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/analysis/interval_gate_evaluator_v3_restart_v1.R"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/analysis/finalize_fresh_test_v3_restart_v1.R"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/analysis/independently_validate_fresh_test_v3_restart_v1.R"
+{"status":"PASS","worker_receipts_passed":12,"receipt":"/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/evaluation-runs/fresh-untouched-test-v1/launch-metadata/launch-terminal-receipt-v1.json","receipt_sha256":"d880c95b93c08e7142df9d72edf90165fd69f41820cb6bd0c24c0b9050e13120"} 
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/engine/run_fresh_test_worker_v3_restart_v1.R"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/engine/launch_fresh_test_v3_restart_v1.R"
+[1] "/home/ubuntu/paper-a-v3-aws-r02/codebase/research/v3/confirmatory-restart/protocol/analysis/independently_validate_fresh_test_v3_restart_v1.R"
+Error: [WORKER_RECEIPT_HASH] 1
+Execution halted

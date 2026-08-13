@@ -1,0 +1,21 @@
+"check_id","blocking","pass","expected","observed","detail","phase9_outcome_accessed"
+"P8I-IV-001_ENGINE_RECEIPT_PIN",TRUE,TRUE,"c17c6096f68b516ab12df43fd404f4b0c7c669a7fd8c168eff759912f10e40d9","c17c6096f68b516ab12df43fd404f4b0c7c669a7fd8c168eff759912f10e40d9","Terminal engine receipt matches the caller-supplied byte pin.",FALSE
+"P8I-IV-002_ENGINE_AUDIT_GATE",TRUE,TRUE,"PHASE08_ENGINE_AUDIT_PASS","PHASE08_ENGINE_AUDIT_PASS","The explicit terminal engine audit gate is PASS.",FALSE
+"P8I-IV-002B_ROOT_RELEASE_TOKEN",TRUE,TRUE,"PHASE08_ENGINE_AUDIT_PASS","PHASE08_ENGINE_AUDIT_PASS","Root explicitly authorizes the independent Phase 8 raw read.",FALSE
+"P8I-IV-002C_SUPPLEMENTAL_PREFIX_AUDIT",TRUE,TRUE,"PASS_2700_2160_540_EXACT_AUDIT_ONLY_CANNOT_REPLACE_RAW_UNCHANGED_REPLAY_AND_INDEPENDENT_EXACT_FIVE_64HEX","PASS|2700|2160|540|TRUE|TRUE|TRUE|TRUE|TRUE|TRUE|TRUE|TRUE|7a066dcf059f29de2a2cefcc9ee0e65ba9badac47129c5f4647cd8ccdb7eccac|52e3f6696f9cbe550e83b50ffc4896b0c00f0e00bf9d380285c881ff01712486|bffdea566bcebe4efc20916b5265f3fec9435801321961d1a1e564c25493e63a|76b0bc7fb24d2cf0f22d62540421d75e08e1727334dab2a27a2dacfef77a6668|162bf287995714af4024cf8c0fefe60e3029b62f3a8588268c0fcf465f6f8b78","Frozen supplemental B=4,000/B=8,000 prefix audit passes before raw read.",FALSE
+"P8I-IV-003_CONTRACT_HASH",TRUE,TRUE,"ac41fd90909cfb4e0dff1ff595d42783b10e3d61116b33b1a296afe6a15606b0","ac41fd90909cfb4e0dff1ff595d42783b10e3d61116b33b1a296afe6a15606b0","Raw contract is engine-hash locked.",FALSE
+"P8I-IV-004_ENDPOINT_HASH",TRUE,TRUE,"5f9ffab977dd486dcf568e757118eef99105ccab13fd2ca7b51147748c228def","5f9ffab977dd486dcf568e757118eef99105ccab13fd2ca7b51147748c228def","Endpoint table is engine-hash locked.",FALSE
+"P8I-IV-005_ENDPOINT_GRAIN",TRUE,TRUE,"108000","108000","Two base rows occur for every one of 54,000 scheduled keys.",FALSE
+"P8I-IV-006_CANDIDATE_REGISTRY_PIN",TRUE,TRUE,"92bebe4362949115944f6f95a32805c0c4a5eb430eae2ba90099ac54ffb6b886","92bebe4362949115944f6f95a32805c0c4a5eb430eae2ba90099ac54ffb6b886","Independent reconstruction uses the frozen two-primary/one-fallback set.",FALSE
+"P8I-IV-007_CONDITIONWISE_EXACT",TRUE,TRUE,"EXACT_INDEPENDENT_MATCH","TRUE","All 96 candidate-by-cell metric rows independently recompute.",FALSE
+"P8I-IV-008_FAMILYWISE_EXACT",TRUE,TRUE,"EXACT_INDEPENDENT_MATCH","TRUE","All 12 stratified-MCSE/TOST/Holm family rows recompute.",FALSE
+"P8I-IV-009_CANDIDATE_DECISION_EXACT",TRUE,TRUE,"EXACT_INDEPENDENT_MATCH","TRUE","All four eligibility components, length score, and selected flag match.",FALSE
+"P8I-IV-010_STRESS_EXACT_AND_SEPARATE",TRUE,TRUE,"EXACT_INDEPENDENT_MATCH","TRUE","All 30 stress rows match and remain outside the regular gate.",FALSE
+"P8I-IV-011_SELECTED_ID",TRUE,TRUE,"P7-FS-WIDTH-RAW-G025-v1","P7-FS-WIDTH-RAW-G025-v1","Provisional selected ID matches independent selection.",FALSE
+"P8I-IV-012_SELECTION_REASON",TRUE,TRUE,"MINIMUM_EQUAL_FAMILY_EQUAL_CELL_CONDITIONAL_MEAN_LENGTH","MINIMUM_EQUAL_FAMILY_EQUAL_CELL_CONDITIONAL_MEAN_LENGTH","Provisional deterministic selection reason matches.",FALSE
+"P8I-IV-013_RELATIVE_TIE_LITERAL",TRUE,TRUE,"0.02","0.02","The frozen relative tie is the literal <=0.02 rule.",FALSE
+"P8I-IV-014_FALLBACK_NONRESCUE",TRUE,TRUE,"FALSE_AND_NOT_SELECTED","FALSE","Raw fallback remains report-only and cannot rescue.",FALSE
+"P8I-IV-015_NO_THRESHOLD_CHANGE",TRUE,TRUE,"FALSE_FALSE","FALSE FALSE","Validation access caused no rule or candidate-parameter change.",FALSE
+"P8I-IV-016_NO_PHASE9_ACCESS",TRUE,TRUE,"FALSE_FALSE","FALSE FALSE","Neither active nor engine branch accessed untouched-test outcomes.",FALSE
+"P8I-IV-017_ACTIVE_MANIFEST",TRUE,TRUE,"b37da022045fdc05c2d9a0ca94dbd4d54cc1d3ba431231292173d88871bc33fa","b37da022045fdc05c2d9a0ca94dbd4d54cc1d3ba431231292173d88871bc33fa","Active artifact manifest is byte-identical to its receipt.",FALSE
+"P8I-IV-018_CODE_LOCK",TRUE,TRUE,"82d3c39c2e8d3231c42ff0e8c0aa1ebbb9b54793ca3bbda8a72f622aacb8122b","82d3c39c2e8d3231c42ff0e8c0aa1ebbb9b54793ca3bbda8a72f622aacb8122b","Outcome-blind code lock is byte-identical to the active receipt.",FALSE

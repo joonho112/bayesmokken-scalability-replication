@@ -1,0 +1,85 @@
+# Artifact index
+
+Where everything is, and which register describes it.
+
+## Registers
+
+| File | Rows | What it records |
+|---|---:|---|
+| `provenance/ship-ledger.csv` | 284 | every upstream file, its verdict, and why |
+| `provenance/package-file-origins.csv` | 251 | every shipped file → upstream path, size, uncompressed digest |
+| `provenance/release-files.csv` | 405 | exact public file set, class, and governing licence |
+| `provenance/shared-harness-files.csv` | 14 | reviewed cross-package base set and SHA-256 |
+| `provenance/runnable-code.csv` | 38 | exact executable audit surface |
+| `provenance/reproduction-map.csv` | 16 | exhibit → generator → frozen inputs → parity method |
+| `provenance/manuscript-artifact-contract.csv` | 16 | exhibit → printed label → claim supported |
+| `provenance/chart-specs.csv` | 10 | each figure's axis mapping, band, and direction claim |
+| `provenance/excluded-digests.csv` | 29 | what was excluded, with a reason each |
+| `provenance/redactions.csv` | 3 | every file modified before shipping, with both digests |
+| `provenance/governance/DIGESTS.csv` | 67 | every governance file with its SHA-256 |
+| `reference-code/ARCHIVAL-DIGESTS.csv` | 52 | archival vs shipped digest for every reference file |
+| `verification/expected/exhibit-parity.csv` | 15 | the parity target, taken from the published build |
+
+**Digests of record are of uncompressed content.** Gzip output is not
+byte-stable across implementations, so a container-level hash would fail on
+another machine for no scientific reason.
+
+## Layout
+
+```
+├── 00_setup.R                environment check; installs nothing
+├── config.yml                the declared contract: tiers, counts, gates
+├── common/R/
+│   ├── paths.R               the only file that resolves a location
+│   └── io.R                  typed readers; assert on every read
+├── data-frozen/              36 MB, 120 files — see CODEBOOK.md
+│   ├── design/               the 32-cell design and truth lock
+│   ├── confirmatory/         11 files, the run's final output
+│   ├── worker-tiers/         648k endpoints + 324k scores + 108k seeds
+│   ├── empirical/            34 SRS artifacts + the CC-BY response mirror
+│   ├── validation/           the Phase 8 interval-validation artifacts
+│   └── receipts/             two cross-cutting locked receipts
+├── exhibits/                 the runnable layer, 10 files
+├── outputs/                  9 figures, 6 floats, the 196-key ledger
+├── reference-code/           the pipeline, annotated, NEVER sourced
+├── provenance/               boundary, seeds, governance, the registers
+├── verification/             the gates, their controls, and the oracles
+└── docs/                     this guide
+```
+
+## Two conventions carry the rest
+
+**Absolute paths live in exactly one file.** `common/R/paths.R` resolves the
+package root by walking up to a `.replication-root` marker, and contains no
+absolute path itself. Every entry point works when invoked by absolute path
+from outside the clone — including from a directory whose name contains a
+space, which is what the cold-start rehearsal deliberately tests.
+
+**`reference-code/` is never sourced or executed by the registered runnable
+layer.** Verification may read it as archival text/data for banner and digest
+checks. `verification/verify_quarantine.py` audits source, import, and
+subprocess calls, and the cold-start suite also rebuilds with the entire
+directory unavailable.
+
+## The one command that runs everything
+
+```bash
+bash verification/cold_start_rehearsal.sh
+```
+
+Copies the package to a bare temporary location, deletes the build outputs,
+rebuilds, renders the guide, audits the exact resulting release set, and runs
+the integrity checks by absolute path from outside the copy. It also rehearses
+the build with `reference-code/` unavailable.
+
+## Further reading
+
+| Document | For |
+|---|---|
+| `data-frozen/CODEBOOK.md` | every tier, every column |
+| `data-frozen/worker-tiers/SCHEMA.md` | the raw tiers, including why six methods and not seven |
+| `reference-code/PIPELINE.md` | how the snapshot was produced, including how the run failed |
+| `provenance/publication-boundary.md` | what ships, what does not, and why |
+| `provenance/seed-tree.md` | the seed layout, measured rather than described |
+| `DATA_ACCESS.md` | the SRS provenance chain and how to re-obtain it |
+| `LICENSE-SCOPE.md` | which licence covers which file |

@@ -1,0 +1,24 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-aws-raw-transfer-receipt-v1",
+  "status": "PASS",
+  "gate_id": "G-V3.0E RAW_TRANSFER_PACKAGED",
+  "cloud_provider": "AWS_EC2_ONLY",
+  "raw_output_files": 61,
+  "raw_data_files": 36,
+  "worker_receipts": 12,
+  "launch_terminal_receipts": 1,
+  "generated_replication_keys": 108000,
+  "replication_feature_rows": 108000,
+  "interval_endpoint_rows": 648000,
+  "threshold_score_rows": 324000,
+  "raw_output_bytes": 395113736,
+  "raw_manifest_sha256": "5d17de7ef839219ff0d9d30714a07278de5472f1191e69bf0d394dff01308e7f",
+  "original_authority_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "transfer_authority_sha256": "c12d5e105fd9649643ff2995b19731b7c59b71823a2dce69cb7c67fd0883095a",
+  "scientific_outcome_rows_semantically_read": 0,
+  "scientific_gate_status": "NOT_EVALUATED",
+  "v2_r02_files_read": 0,
+  "next_action": "ARCHIVE_BYTE_EXACT_FILES_DOWNLOAD_VERIFY_BEFORE_EXTRACTION"
+}
+
+

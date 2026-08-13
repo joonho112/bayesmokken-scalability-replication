@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+title: >-
+  Replication package for "A Calibrated Bayesian Bootstrap Confidence Interval
+  for Mokken's Scale-Level Scalability Coefficient"
+message: >-
+  If you use this package, please cite both it and the article it accompanies.
+type: software
+version: 1.0.0
+date-released: "2026-08-13"
+license: MIT
+repository-code: https://github.com/joonho112/bayesmokken-scalability-replication
+url: https://joonho112.github.io/bayesmokken-scalability-replication/
+authors:
+  - family-names: Lee
+    given-names: JoonHo
+    email: jlee296@ua.edu
+    orcid: https://orcid.org/0009-0006-4019-8703
+    affiliation: The University of Alabama
+abstract: >-
+  Rebuilds every number, figure and table in Lee (2026) from a frozen analysis
+  snapshot of a 32-cell, 108,000-replication confirmatory simulation and an
+  application to the Scientific Reasoning Scale. Ships the 648,000 stored
+  interval endpoints, the 324,000 threshold scores, and the per-replication seed
+  record; an annotated reference copy of the twelve-worker pipeline; the
+  hash-locked protocol and receipt files that fixed each rule before the
+  outcomes it governs existed; and an independent oracle lane that cross-checks
+  the coefficient against the mokken package.
+keywords:
+  - Mokken scale analysis
+  - scalability coefficient
+  - Bayesian bootstrap
+  - confidence interval
+  - reproducibility
+  - replication package
+references:
+  - type: article
+    title: >-
+      A Calibrated Bayesian Bootstrap Confidence Interval for Mokken's
+      Scale-Level Scalability Coefficient
+    authors:
+      - family-names: Lee
+        given-names: JoonHo
+        orcid: https://orcid.org/0009-0006-4019-8703
+    year: 2026
+    notes: arXiv preprint; identifier forthcoming
+  - type: software
+    title: "bayesmokken: Calibrated Bayesian-Bootstrap Intervals for Mokken Scalability"
+    authors:
+      - family-names: Lee
+        given-names: JoonHo
+        orcid: https://orcid.org/0009-0006-4019-8703
+    version: 0.9.0
+    repository-code: https://github.com/joonho112/bayesmokken

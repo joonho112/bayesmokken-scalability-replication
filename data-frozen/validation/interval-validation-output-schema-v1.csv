@@ -1,0 +1,12 @@
+"artifact_id","relative_path","expected_grain","phase9_output"
+"CONDITIONWISE","artifacts/conditionwise-interval-validation-metrics-v1.csv","CANDIDATE_X_CELL__96_ROWS",FALSE
+"FAMILYWISE","artifacts/familywise-interval-validation-metrics-v1.csv","CANDIDATE_X_PRIMARY_REGULAR_FAMILY__12_ROWS",FALSE
+"CANDIDATE_SUMMARY","artifacts/candidate-eligibility-and-selection-v1.csv","CANDIDATE__3_ROWS",FALSE
+"STRESS_DIAGNOSTICS","artifacts/stress-interval-diagnostics-v1.csv","CANDIDATE_X_STRESS_CELL__30_ROWS",FALSE
+"INPUT_ACCESS","artifacts/phase08-interval-validation-input-access-v1.csv","ONE_ROW_PER_OPENED_OR_LOCKED_INPUT",FALSE
+"PROVISIONAL_DECISION","artifacts/phase08-primary-interval-decision-provisional-v1.json","ONE_PROVISIONAL_DETERMINISTIC_DECISION",FALSE
+"ACTIVE_MANIFEST","artifacts/phase08-interval-validation-active-manifest-v1.csv","ONE_ACTIVE_ARTIFACT_MANIFEST",FALSE
+"ACTIVE_RECEIPT","artifacts/phase08-interval-validation-active-receipt-v1.json","ONE_ACTIVE_PENDING_INDEPENDENT_RECEIPT",FALSE
+"INDEPENDENT_CHECKS","artifacts/phase08-interval-validation-independent-checks-v1.csv","ONE_ROW_PER_INDEPENDENT_CHECK",FALSE
+"INDEPENDENT_RECEIPT","artifacts/phase08-interval-validation-independent-receipt-v1.json","ONE_INDEPENDENT_VALIDATION_RECEIPT",FALSE
+"FINAL_SIGNED_DECISION","artifacts/phase08-primary-interval-decision-v1.json","ONE_HASH_LINKED_SIGNED_DECISION_AFTER_INDEPENDENT_PASS",FALSE

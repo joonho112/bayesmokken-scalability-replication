@@ -1,0 +1,50 @@
+identity:
+  table_uid: tbl_core_947416979d42
+  table_version_id: tv_tbl_core_947416979d42_step4320260420T210618Z
+  current_version_id_root_manifest: .na.character
+  table_name_norm: ppsrs_caliciuri_2024
+  table_name_raw: PPSRS_Caliciuri_2024
+  table_slug: ppsrs_caliciuri_2024
+  branch_code: core
+build:
+  step_id: '4.3'
+  run_id: step4_3_20260420T210618Z
+  slice_id: step4_3_slice_001
+  source_mode: local_snapshot_only
+  fetch_mode_requested: snapshot_only
+  live_fetch_attempted: no
+  live_fetch_success: no
+  built_at: 2026-04-20 16:06:22 CDT
+  source_snapshot_id: core_snapshot_20260420T194526Z
+  source_snapshot_artifact_relpath: my-IRW-local-database/registry/fetch_cache/core_snapshot_20260420T194526Z/tables/ppsrs_caliciuri_2024/snapshot.csv
+  source_snapshot_metadata_relpath: my-IRW-local-database/registry/fetch_cache/core_snapshot_20260420T194526Z/tables/ppsrs_caliciuri_2024/fetch_metadata.yml
+source:
+  selected_primary_repo_name: irw-main
+  selected_primary_script_id: 724c7f03bade9a5347634b3b76087756a2ab225aac795df62770c1233d3d04dd
+  selected_primary_script_project_relpath: dev/github_repos/irw-main/data/PPSRS_Caliciuri_2024.r
+  selected_primary_confidence: high
+  local_seed_table: .na.character
+  source_presence_pattern: MBT
+  source_hint_assignment_status: direct_single_table
+  step4_2_fetch_status: success_live
+  step4_2_fetch_source_used: live_irw_download
+  step4_2_auth_mode_detected: cached_credentials
+counts:
+  expected_n_responses: 3707.0
+  expected_n_participants: 337.0
+  expected_n_items: 11.0
+  observed_n_rows: 3707
+  observed_n_cols: 3
+  observed_n_participants: 337
+  observed_n_items: 11
+  observed_density: 1.0
+paths:
+  folder_relpath: my-IRW-local-database/datasets/ppsrs_caliciuri_2024
+  data_rds_relpath: my-IRW-local-database/datasets/ppsrs_caliciuri_2024/data/ppsrs_caliciuri_2024.rds
+  data_csv_relpath: my-IRW-local-database/datasets/ppsrs_caliciuri_2024/data/ppsrs_caliciuri_2024.csv
+  data_dta_relpath: my-IRW-local-database/datasets/ppsrs_caliciuri_2024/data/ppsrs_caliciuri_2024.dta
+  variables_relpath: my-IRW-local-database/datasets/ppsrs_caliciuri_2024/meta/variables.csv
+  provenance_relpath: my-IRW-local-database/datasets/ppsrs_caliciuri_2024/meta/provenance.md
+  references_relpath: my-IRW-local-database/datasets/ppsrs_caliciuri_2024/meta/references.bib
+  qc_validation_relpath: my-IRW-local-database/datasets/ppsrs_caliciuri_2024/qc/export_validation.csv
+  qc_build_relpath: my-IRW-local-database/datasets/ppsrs_caliciuri_2024/qc/build_qc.yml

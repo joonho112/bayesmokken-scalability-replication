@@ -1,0 +1,25 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-independent-validation-receipt-v2",
+  "status": "PASS",
+  "scientific_gate_status": "PASS",
+  "scientific_gate_id": "G-V3.1 INTERVAL_POSITIVE",
+  "checks_passed": 14,
+  "checks_total": 14,
+  "endpoints_recomputed_from_worker_files": true,
+  "table_values_columns_and_order_compared_exactly": true,
+  "nonsemantic_row_name_attribute_ignored": true,
+  "existing_v2_r02_files_read": 0,
+  "threshold_metric_rows_consumed": 0,
+  "method_reselection_performed": false,
+  "acceptance_threshold_modified": false,
+  "authority_receipt_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "validation_addendum_sha256": "98b0e4b0d6753023107483ded72e075ded7702c3a42838b8764b94ba3240e35b",
+  "finalizer_repair_addendum_sha256": "d09234a0656b8745e7aa61b1895d91ca987eca59799686de86bd22cfe52255be",
+  "truth_h_canonicalization": "LAUNCH_LOCK_IN_MEMORY_AFTER_1E12_RESIDUAL_CHECK",
+  "truth_h_rows_canonicalized": 492000,
+  "maximum_absolute_truth_h_residual_before_canonicalization": 3.88578058618805e-16,
+  "primary_result_lock_sha256": "72b45be3a4946790f0eebb0f8ac59bbcb6f3f0db02c3fcbfb74d6d1d0dfa1154",
+  "checks_sha256": "d07c36eec312ee762026cffa2a4a6f7149a67fc20ab94d04f06503a46c4c3518"
+}
+
+

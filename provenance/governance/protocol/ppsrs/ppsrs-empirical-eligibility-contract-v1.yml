@@ -1,0 +1,124 @@
+schema_version: paperA-v3-ppsrs-empirical-eligibility-contract-v1
+status: FROZEN_BEFORE_RESPONSE_AUDIT
+frozen_at_utc: '2026-07-26T22:44:15Z'
+authority:
+  source: user_approved_chat_instruction
+  decision: FIX_PPSRS_AS_THE_ONLY_PRIMARY_EMPIRICAL_DATASET
+  phase_scope: PHASE_11_STEPS_11_1_TO_11_4_ONLY
+  stop_after: ELIGIBILITY_DECISION_AND_QMD_HTML_LOG
+
+selection:
+  dataset_id: ppsrs_caliciuri_2024
+  table_uid: tbl_core_947416979d42
+  table_version_id: tv_tbl_core_947416979d42_step4320260420T210618Z
+  construct: Scientific Reasoning Scale
+  expected_participants: 337
+  expected_items: 11
+  expected_rows: 3707
+  fixed_item_ids:
+    - SRS1
+    - SRS2
+    - SRS3
+    - SRS4
+    - SRS5
+    - SRS6
+    - SRS7
+    - SRS8
+    - SRS9
+    - SRS10
+    - SRS11
+  response_codes:
+    - 0
+    - 1
+  replacement_policy: FORBIDDEN_WITHOUT_NEW_USER_AUTHORITY
+  weak_or_unfavorable_result_is_not_a_replacement_reason: true
+  item_deletion_reversal_or_reselection: FORBIDDEN
+
+allowed_inputs:
+  - Item Response Warehouse Project/my-IRW-local-database/registry/irw_registry.rds
+  - Item Response Warehouse Project/my-IRW-local-database/registry/irw_biblio.rds
+  - Item Response Warehouse Project/my-IRW-local-database/registry/irw_tags.rds
+  - Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/data/ppsrs_caliciuri_2024.rds
+  - Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/data/ppsrs_caliciuri_2024.csv
+  - Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/meta/dataset_manifest.yml
+  - Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/meta/provenance.md
+  - Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/meta/references.bib
+  - Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/meta/variables.csv
+  - Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/qc/build_qc.yml
+  - Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/qc/export_validation.csv
+  - Item Response Warehouse Project/my-IRW-local-database/datasets/ppsrs_caliciuri_2024/qc/known_issues.md
+  - Item Response Warehouse Project/dev/github_repos/irw-main/data/PPSRS_Caliciuri_2024.r
+
+forbidden_inputs:
+  - Item Response Warehouse Project/analysis-warehouse/results
+  - Item Response Warehouse Project/dev/2025-11-01_First_Revision
+  - any_precomputed_reliability_or_latent_trait_output
+  - any_precomputed_mokken_H_output
+  - any_paperA_empirical_interval_output
+
+eligibility_rules:
+  provenance:
+    table_uid_and_version_match_manifest: required
+    source_transform_selects_only_prespecified_SRS_items: required
+    original_source_and_license_identified: required
+  grain_and_integrity:
+    grain: one_response_per_independent_respondent_item_pair
+    unique_key: [id, item]
+    exact_participant_count: 337
+    exact_item_count: 11
+    exact_row_count: 3707
+    exact_item_set_match: required
+    duplicate_id_item_rows: 0
+    missing_id_item_or_response: 0
+    response_domain: [0, 1]
+    complete_case_policy: require_all_11_fixed_items
+    expected_complete_cases: 337
+  simulation_support_envelope:
+    n_min: 60
+    n_max: 500
+    j_min: 3
+    j_max: 20
+    exact_design_node_match_required: false
+    interpolation_disclosure_required: true
+  frozen_regularity_rules:
+    source_contract: codebase/research/v2/evaluation-charter/dgp/registries/target-domain-regularity-strata-v1.csv
+    item_margin_min_inclusive: 0.05
+    item_margin_max_inclusive: 0.95
+    minimum_pair_maximum_covariance_denominator: 0.01
+    minimum_ordered_item_margin_gap: 0.0005
+    minimum_normalized_scale_denominator: 0.02
+  license:
+    required_registry_license: CC BY 4.0
+    original_source_verification: required
+  independence:
+    unique_response_vector_per_id: required
+    no_repeated_or_clustered_sampling_unit_in_source_description: required
+
+outcome_boundary:
+  permitted_in_this_phase:
+    - schema_and_grain_checks
+    - source_and_license_checks
+    - item_margins
+    - category_masses
+    - pair_maximum_covariance_denominators
+    - normalized_scale_denominator
+    - ordered_margin_gaps
+  forbidden_in_this_phase:
+    - pair_covariance_numerators
+    - pair_item_or_scale_H
+    - bootstrap_draws
+    - bayesian_bootstrap_draws
+    - calibrated_interval_endpoints
+    - threshold_scores
+  H_target_range_assessment: DEFERRED_UNTIL_POST_ELIGIBILITY_EMPIRICAL_ANALYSIS
+
+decision_rule:
+  all_required_checks_pass: ELIGIBLE_FOR_LOCKED_EMPIRICAL_H_AND_INTERVAL_ANALYSIS
+  any_required_check_fail: INELIGIBLE_STOP_NO_DATASET_SWITCH
+  source_evidence_unavailable: BLOCKED_STOP_NO_DATASET_SWITCH
+
+locked_source_hashes:
+  ppsrs_rds_sha256: 72ca8785e01bcc78f26ff616f7a2249161d6072676cd65e0d0eb96ba84def6fc
+  ppsrs_csv_sha256: 0f05a9bdefac02edf13d28132f4c3d6b7894125c40de8c0048cc3a8d9e07c64f
+  dataset_manifest_sha256: bcf4e0cb628f4cd18c72d1740f5d24608758adce1bf51a5cc445e3361067465b
+  source_transform_sha256: 953a01a72e331c523acb4d7822c894b6cd2b1f3f3cc41fde4789f9f183f3ba50

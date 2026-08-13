@@ -1,0 +1,86 @@
+{
+  "schema_version": "paperA-v3-restart-protocol-build-receipt-v1",
+  "status": "PASS",
+  "outcome_rows_read": 0,
+  "existing_v2_r02_files_read": 0,
+  "fresh_performance_outcomes_generated": 0,
+  "allocation_cells": 32,
+  "regular_cells": 22,
+  "stress_cells": 10,
+  "scheduled_replication_keys": 108000,
+  "maximum_absolute_truth_residual": 6.10030359560199e-11,
+  "seed_rank_minimum": 24576000,
+  "seed_rank_maximum": 32639943,
+  "v2_method_reused_without_change": true,
+  "v2_acceptance_reused_without_change": true,
+  "inputs": [
+    {
+      "project_relative_path": "codebase/research/v2/evaluation-charter/protocol/registries/cell-evidence-allocation-v1.csv",
+      "sha256": "33ac3358d8531e066d3fd645c725cb8cf170927cc8d47526aa5d056fbfc1ffa0"
+    },
+    {
+      "project_relative_path": "codebase/research/v2/evaluation-charter/dgp/registries/design-cell-registry-v1.csv",
+      "sha256": "2c8d74d7dd352c1d278388d325a146e899b915db4dd8ac42d4495656e03544ce"
+    },
+    {
+      "project_relative_path": "codebase/research/v2/evaluation-runs/phase08-validation/protocol/artifacts/phase08-public-method-semantics-lock-v1.json",
+      "sha256": "6e6dbc094d1f6767ce32e150a42dde7937224656cdc4a4991898c9a446544651"
+    },
+    {
+      "project_relative_path": "codebase/research/v2/evaluation-runs/phase08-validation/analysis/interval/artifacts/phase08-primary-interval-decision-v1.json",
+      "sha256": "cf1eb94c05479804940100b9a3e96b5f0c8e45708c687bc625843730b701c0b7"
+    },
+    {
+      "project_relative_path": "codebase/research/v2/evaluation-runs/phase08-validation/integration/repair-r03/artifacts/phase09-g4-single-consolidator-attempt-receipt-v1.json",
+      "sha256": "e9f2660e8686646ca62a523ba4ac2b7246fba9501d7b4e3b7ee9ac856ca374f0"
+    },
+    {
+      "project_relative_path": "codebase/research/v2/evaluation-runs/phase10-threshold-score-validation/artifacts/phase10-defer-terminal-receipt-v1.json",
+      "sha256": "c52310a5709530a549efa917476c8c800c947bd8dd931ae18a78cdf7adb4bd31"
+    },
+    {
+      "project_relative_path": "codebase/research/v2/evaluation-runs/phase08-validation/protocol/phase09-raw-data-contract-locked-v1.json",
+      "sha256": "aea14ffd1b351933686b3c79a4d194d930d0e58857da40bd6f6f7fa89ecc378c"
+    },
+    {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/dgp/R/dgp_truth_oracle_v3_restart_v1.R",
+      "sha256": "ca73df50a39a97ecd36cc860dcdc41ffb096513edfcef11f00f44f30c91c12c3"
+    },
+    {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/dgp/R/dgp_generators_v3_restart_v1.R",
+      "sha256": "27d38fbafeaf0b175a53d520d5227e71573c121a8ea8cc81e7fbca32632d5d15"
+    },
+    {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/R/evaluation_protocol_core_v3_restart_v1.R",
+      "sha256": "b7b026cf3ea4fd802324f7849bf72f889a5bf319b3e1ee441d2e6aa3d66fd1da"
+    }
+  ],
+  "outputs": [
+    {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/artifacts/v3-restart-cell-allocation-v1.csv",
+      "sha256": "013c553ee8e729f2b38593391e6a69f9bd6dde057ee0d8f522ca4a8fae7916a7"
+    },
+    {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/dgp/artifacts/v3-restart-sf04-truth-lock-v1.csv",
+      "sha256": "242fd62bcb0de99bd7dc0ac5f6788b13fbd5ab2dc05f4ccafb21d9bc5ac7fb8a"
+    },
+    {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/artifacts/v3-restart-test-launch-manifest-v1.csv",
+      "sha256": "e6c8c69782431b2b8fc8d8f539613ca1123be8e1573cab7f400dc6d4f7f53621"
+    },
+    {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/artifacts/v3-restart-raw-data-contract-v1.json",
+      "sha256": "922b0773347d676e912d9508f97e0cb5ac8634fbd5116301034900a70e2ba51d"
+    },
+    {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/artifacts/v3-restart-method-and-acceptance-lock-v1.json",
+      "sha256": "9c2671bafe84eec7f8270061e32802b11c526459f036590df1e4b759cf432dcc"
+    },
+    {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/artifacts/v3-restart-evidence-boundary-v1.json",
+      "sha256": "323bf214a1d780c527045e455986ea8416112aeadbd362950688bead416be865"
+    }
+  ]
+}
+
+

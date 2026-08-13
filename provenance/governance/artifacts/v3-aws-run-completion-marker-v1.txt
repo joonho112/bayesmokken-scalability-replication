@@ -1,0 +1,5 @@
+status=FAIL
+exit_status=1
+cloud_provider=AWS_EC2_ONLY
+scientific_gate=NOT_EVALUATED_OR_NOT_FINALIZED
+timestamp_utc=2026-07-26T00:36:59Z

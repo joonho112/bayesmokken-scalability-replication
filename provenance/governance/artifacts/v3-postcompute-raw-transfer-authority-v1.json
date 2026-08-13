@@ -1,0 +1,74 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-postcompute-raw-transfer-authority-v1",
+  "status": "RELEASED_POSTCOMPUTE_PREEVALUATION",
+  "gate_id": "G-V3.0D RAW_TRANSFER_AUTHORIZED",
+  "released_at_utc": "2026-07-26T02:13:54Z",
+  "user_authority": "DOWNLOAD_RAW_RESULTS_AND_POSTPROCESS_LOCALLY",
+  "cloud_provider": "AWS_EC2_ONLY",
+  "gcp_access_allowed": false,
+  "original_authority_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "aws_execution_addendum_sha256": "df5cc91b730992dfb3eb9db82dbe89e69f658fdb4c548f5103d7fbc32b36b2f3",
+  "aws_node_preflight_receipt_sha256": "f2dca71e5f5e77bdb0f942d3a0868279688a26e7f0be1123f4cbcd59cc1bf8d0",
+  "validator_addendum_sha256": "98b0e4b0d6753023107483ded72e075ded7702c3a42838b8764b94ba3240e35b",
+  "observed_postcompute_boundary": {
+    "worker_processes": 12,
+    "worker_exit_statuses_all_zero": true,
+    "worker_receipts_present": 12,
+    "worker_receipts_passed": 12,
+    "generated_replication_keys": 108000,
+    "replication_feature_rows_declared_by_receipts": 108000,
+    "interval_endpoint_rows_declared_by_receipts": 648000,
+    "threshold_score_rows_declared_by_receipts": 324000,
+    "worker_receipt_hashes_positional_match": true,
+    "worker_data_file_hash_sets_passed": 12,
+    "original_finalizer_exit_status": 1,
+    "original_finalizer_error": "[WORKER_RECEIPT_HASH] 1",
+    "original_finalizer_failure_stage": "BEFORE_WORKER_RECEIPT_OR_SCIENTIFIC_CSV_PARSE",
+    "final_directory_present": false,
+    "result_bundle_present": false,
+    "scientific_gate_status": "NOT_EVALUATED",
+    "scientific_outcome_rows_semantically_read": 0,
+    "v2_r02_files_read": 0
+  },
+  "diagnosed_defect": {
+    "class": "NONSCIENTIFIC_JSON_SERIALIZATION_LOOKUP_MISMATCH",
+    "producer_behavior": "NAMED_R_VECTOR_SERIALIZED_AS_UNNAMED_JSON_ARRAY",
+    "consumer_behavior": "FINALIZER_LOOKED_UP_ARRAY_BY_WORKER_NAME",
+    "actual_hashes_match_array_positions": true,
+    "scientific_method_affected": false,
+    "acceptance_criteria_affected": false,
+    "random_seeds_affected": false,
+    "raw_data_affected": false
+  },
+  "authorized_operations": [
+    "BYTEWISE_SHA256",
+    "FILE_SIZE_INVENTORY",
+    "METADATA_RECEIPT_VALIDATION",
+    "IMMUTABLE_TAR_ARCHIVE",
+    "AWS_TO_LOCAL_DOWNLOAD",
+    "PREEXTRACTION_BUNDLE_SHA256_VALIDATION",
+    "POSTEXTRACTION_FILE_SHA256_VALIDATION"
+  ],
+  "prohibited_before_repair_addendum": [
+    "SEMANTIC_PARSE_OF_SCIENTIFIC_CSV_ROWS",
+    "SCIENTIFIC_GATE_EVALUATION",
+    "METHOD_RESELECTION",
+    "ACCEPTANCE_CRITERION_CHANGE",
+    "RAW_FILE_MUTATION",
+    "AWS_EBS_ORIGINAL_DELETION",
+    "GCP_ACCESS"
+  ],
+  "packager": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/aws/package_completed_raw_aws_v3_restart_v1.sh",
+    "sha256": "5d94367ae60260531c699ea15e6102a52aef1c1a4429ae2b05608ccef9511847"
+  },
+  "transfer_contract": {
+    "remote_project_root": "/home/ubuntu/paper-a-v3-aws-r02",
+    "raw_output_root_project_relative_path": "codebase/research/v3/confirmatory-restart/evaluation-runs/fresh-untouched-test-v1",
+    "local_import_requires_absent_output_root": true,
+    "bundle_must_be_verified_before_extraction": true,
+    "manifest_must_be_verified_after_extraction": true,
+    "aws_ebs_original_retained": true
+  },
+  "next_action": "DEPLOY_LOCKED_PACKAGER_CREATE_RAW_BUNDLE_DOWNLOAD_AND_VERIFY"
+}

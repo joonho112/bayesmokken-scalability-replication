@@ -1,0 +1,61 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-aws-execution-redeclaration-v1",
+  "status": "RELEASED_PRE_OUTCOME",
+  "gate_id": "G-V3.0B AWS_PREOUTCOME_EXECUTION_REDECLARED",
+  "user_authority": "RESUME_ON_AWS_ONLY_DO_NOT_USE_GCP",
+  "cloud_provider": "AWS_EC2_ONLY",
+  "gcp_access_allowed": false,
+  "original_authority_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "validator_addendum_sha256": "98b0e4b0d6753023107483ded72e075ded7702c3a42838b8764b94ba3240e35b",
+  "interruption_receipt": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/governance/artifacts/v3-local-preoutput-interruption-receipt-v1.json",
+    "sha256": "763057cd530e1d7604b49a47604fdcfdda1f3bb64ec2d5278d7906cae12ef6c1"
+  },
+  "aws_instance": {
+    "instance_id": "i-0ad4ffafc8bb19ff0",
+    "instance_type": "c6a.8xlarge",
+    "region": "us-east-1",
+    "availability_zone": "us-east-1d",
+    "operating_system": "Ubuntu",
+    "expected_logical_cores": 32,
+    "execution_shell": "TMUX_DETACHED"
+  },
+  "execution_contract": {
+    "output_root_project_relative_path": "codebase/research/v3/confirmatory-restart/evaluation-runs/fresh-untouched-test-v1",
+    "output_root_absent_after_quarantine": true,
+    "original_hash_bound_launcher_reused": true,
+    "original_hash_bound_worker_reused": true,
+    "original_hash_bound_finalizer_reused": true,
+    "independent_validator_v2_reused": true,
+    "remote_disconnect_survival": "TMUX",
+    "auto_stop_after_completion_seconds": 1800
+  },
+  "scientific_contract": {
+    "sf04_families_changed": false,
+    "seed_namespace_changed": false,
+    "selected_interval_changed": false,
+    "acceptance_criteria_changed": false,
+    "comparator_set_changed": false,
+    "test_reselection_allowed": false,
+    "threshold_score_used_in_interval_gate": false
+  },
+  "outcome_boundary": {
+    "prior_attempt_scientific_rows_persisted": 0,
+    "prior_attempt_scientific_rows_read": 0,
+    "v2_r02_files_read": 0,
+    "aws_test_outcomes_generated_before_redeclaration": 0
+  },
+  "locks": {
+    "aws_preflight": {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/aws/preflight_fresh_test_aws_v3_restart_v1.R",
+      "sha256": "e8f8f0802ca07e63a9295e8f409b54647648ae9d7ed9b3b532ded60e0f6ff045"
+    },
+    "aws_runner": {
+      "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/aws/run_fresh_test_aws_v3_restart_v1.sh",
+      "sha256": "4cddf31eb8b0b7dce64d0d97aa5ec1af0560fa597b28ab1118b9d476d42bcca3"
+    }
+  },
+  "next_action": "DEPLOY_EXACT_TARBALL_RUN_AWS_PREFLIGHT_THEN_LAUNCH_IN_TMUX"
+}
+
+

@@ -1,0 +1,37 @@
+{
+  "schema_version": "paperA-v3-confirmatory-restart-validator-preoutcome-addendum-v1",
+  "status": "RELEASED_PRE_OUTCOME",
+  "gate_id": "G-V3.0A INDEPENDENT_VALIDATOR_ROWNAME_REPAIR",
+  "original_authority_sha256": "5f9bd68522f4ccdd9f584331c20fc1e5c79850db01f242a4a386dcb14f551028",
+  "defect": {
+    "affected_script": "codebase/research/v3/confirmatory-restart/protocol/analysis/independently_validate_fresh_test_v3_restart_v1.R",
+    "affected_script_sha256": "35d45c8fc31f2ab75bf7cb35e1a482c01dfaaba9a1e5f441f3f3355d48b03c2c",
+    "scientific_computation_affected": false,
+    "detail": "Validator v1 compared data.frame row.names attributes after CSV round-trip even though the frozen writer intentionally omitted row names. Validator v2 compares columns, types, row order, and values exactly while ignoring only the nonsemantic row.names attribute."
+  },
+  "replacement_validator": {
+    "project_relative_path": "codebase/research/v3/confirmatory-restart/protocol/analysis/independently_validate_fresh_test_v3_restart_v2.R",
+    "sha256": "a548ed7f2856f1f5163cfe111be6c4c7ebcac4a2169f41fd716fbb62928b4267"
+  },
+  "outcome_boundary": {
+    "worker_output_files_present": 0,
+    "scientific_outcome_rows_read": 0,
+    "threshold_score_rows_read": 0,
+    "v2_r02_files_read": 0
+  },
+  "scientific_contract": {
+    "summarizer_sha256": "80bf6f006a182ac19b4a816501cbd9951010393b0226454c111fbe051f97f29a",
+    "evaluator_sha256": "e01022f3686bda32880f325dccea588955969454ff21104476c7d403e501e4e6",
+    "finalizer_sha256": "75d09e73595328179250a1941562211d830bbc1f5f3859c543c233521d2e31fd",
+    "method_changed": false,
+    "acceptance_criteria_changed": false,
+    "test_reselection_allowed": false
+  },
+  "execution_policy": {
+    "validator_v1_execution_required": false,
+    "validator_v2_execution_required": true,
+    "result_recomputation_from_worker_endpoints_required": true
+  }
+}
+
+

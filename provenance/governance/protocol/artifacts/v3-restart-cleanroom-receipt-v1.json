@@ -1,0 +1,15 @@
+{
+  "schema_version": "paperA-v3-restart-cleanroom-receipt-v1",
+  "status": "PASS",
+  "checks_passed": 17,
+  "checks_total": 17,
+  "synthetic_replication_keys": 108000,
+  "synthetic_interval_rows": 648000,
+  "actual_fresh_test_outcomes_generated": 0,
+  "existing_v2_r02_files_read": 0,
+  "selected_method_changed": false,
+  "acceptance_criteria_changed": false,
+  "checks_sha256": "5cbdef5443fcf4c68dba2d802d0c02d40abd9d877fad49f310fb94d1ae7b9e07"
+}
+
+
