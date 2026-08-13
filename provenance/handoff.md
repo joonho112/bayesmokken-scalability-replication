@@ -4,8 +4,10 @@ Both replication packages are complete and verified. Everything left is version
 control and the arXiv posting, which decision **D-9** put outside the build
 scope. This document is the procedure.
 
-Nothing here has been run. No repository was created, no commit made, no push
-attempted.
+**Paper A is published.** Its `main` carries the 405-file package, the guide is
+live, and the three URLs the manuscript prints all resolve. **Paper B has not
+been pushed**, and neither paper is on arXiv. The procedure below is what was
+actually run for Paper A, so it can be followed as-is for Paper B.
 
 ---
 
@@ -61,12 +63,25 @@ Suggested topics: `reproducibility`, `replication-package`,
 From each package root:
 
 ```bash
-git init
+git init -b main
+git config user.name  "joonho112"          # repo-local, so a global change cannot
+git config user.email "jlee296@ua.edu"     # silently reattribute the commit
+git remote add origin https://github.com/joonho112/<repo-name>.git
+
+# If the repository was created on the web it already has an "Initial commit"
+# holding a stub README. Build on it rather than force-pushing over it:
+git fetch origin main
+git reset origin/main        # HEAD moves to that commit; the working tree is untouched
+
 git add -A
 git commit -m "Replication package v1.0.0"
-git branch -M main
-git remote add origin https://github.com/joonho112/<repo-name>.git
 git push -u origin main
+```
+
+Check the identity actually recorded, before pushing:
+
+```bash
+git log -1 --format='%an <%ae> / %cn <%ce>'
 ```
 
 Before committing, check what `git add -A` will take:
@@ -90,9 +105,36 @@ serves. It is about 4 MB per package.
 `.csv`, `.tsv` as `-text`. **Do not remove those lines.** A CRLF rewrite would
 silently break every byte-parity gate, and the floats are compared with `cmp`.
 
-## 3. Enable GitHub Pages
+## 3. GitHub Pages
 
-Settings → Pages → Deploy from a branch → `main` / `/docs`.
+Quarto writes the site to `docs/_book/`, and Pages can serve only a branch root
+or `/docs` — never a nested subdirectory. Pointing it at `main` / `/docs` would
+publish the `.qmd` sources instead of the site.
+
+So the built site goes to its own **`gh-pages`** branch. That leaves `main`
+exactly as verified: no re-render, no `output-dir` change, no file moved, and
+`release-files.csv` still describes `main` exactly.
+
+```bash
+TMP=$(mktemp -d)/ghp
+git worktree add -q --detach "$TMP"
+cd "$TMP"
+git checkout -q --orphan gh-pages
+git rm -rq --cached .
+find . -mindepth 1 -maxdepth 1 -not -name '.git' -exec rm -rf {} +
+cp -a <package-root>/docs/_book/. .
+touch .nojekyll                 # without it Jekyll drops any _-prefixed path
+git add -A
+git commit -m "Publish the replication guide"
+git push -u origin gh-pages
+cd - && git worktree remove --force "$TMP"
+```
+
+Pushing a `gh-pages` branch enables Pages automatically. Confirm the source:
+
+```bash
+gh api repos/joonho112/<repo-name>/pages --jq '.html_url, .status, .source'
+```
 
 The published URLs are already declared in `config.yml` and linked from both
 READMEs:
@@ -101,11 +143,9 @@ READMEs:
 - <https://joonho112.github.io/bayesmokken-clustered-polytomous-replication/>
 
 ::: note
-Quarto writes the site to `docs/_book/`, not `docs/`. If Pages serves the raw
-`docs/` directory you will see the `.qmd` sources rather than the site. Two
-options: point Pages at `docs/_book` if your Pages configuration allows a
-subdirectory, or set `output-dir: .` in `docs/_quarto.yml` and re-render so the
-HTML lands directly in `docs/`. The second is the more common arrangement.
+To update the site later, re-render `docs/` on `main` and repeat the block
+above. The orphan checkout replaces the branch contents wholesale, so a deleted
+page never lingers.
 :::
 
 ## 4. Verify after pushing
