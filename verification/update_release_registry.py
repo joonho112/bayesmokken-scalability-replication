@@ -25,6 +25,20 @@ def licence(rel):
     ext = p.suffix.lower()
     if ext in {".r", ".py", ".sh"} or rel == "00_setup.R":
         return "code", "MIT"
+    if rel.startswith("paired-comparison/"):
+        # The article's paired comparison (revision stage): one self-contained
+        # directory with its own README. Executables are MIT by the rule above.
+        if rel == "paired-comparison/Makefile":
+            return "code", "MIT"
+        if rel == "paired-comparison/engine/inventory/empirical-X.rds":
+            return "third-party-responses", "CC-BY-4.0-upstream-Caliciuri-et-al"
+        if rel.startswith(("paired-comparison/data/", "paired-comparison/protocol/",
+                           "paired-comparison/engine/")):
+            return "frozen-evidence", "CC-BY-4.0"
+        if rel.startswith(("paired-comparison/floats/", "paired-comparison/figures/")) \
+                or rel == "paired-comparison/tools/key_numbers_v5.csv":
+            return "generated-exhibit", "CC-BY-4.0"
+        return "documentation-or-metadata", "CC-BY-4.0"
     if rel.startswith(("common/", "exhibits/", "verification/", "reference-code/")):
         return "code-or-code-documentation", "MIT"
     if rel.startswith("data-frozen/empirical/responses/"):

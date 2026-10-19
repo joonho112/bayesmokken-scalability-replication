@@ -1,0 +1,123 @@
+schema_version: paperA-v4-core-comparison-1
+step_id: '5.1'
+status: FIXED_DESIGN_SEED_NAMESPACE_DEFERRED_TO_STEP_5_5
+study_id: PAPERA-V4-CORE-FRESH-PAIRED-v1
+module: A
+client_date: '2026-10-06'
+branch: FRESH_PAIRED_ORIGINAL_RESPONSE_MATRIX_IDENTITY_UNPROVEN
+decision_evidence: inventory/replay-feasibility.md
+evidence_label: NEW_REVISION_STAGE_FRESH_PAIRED_STUDY
+internal_lock_is_external_preregistration: false
+original_results:
+  immutable: true
+  original_sample_identity_proven: false
+  merge_original_endpoints_with_new_comparator_rows: false
+  same_matrix_claim_based_on_matching_summaries: false
+allocation:
+  conditions: 32
+  original_subfamily: SF04
+  original_cell_ordinals: [96, 127]
+  regular_conditions: 22
+  regular_replications_per_condition: 4000
+  stress_conditions: 10
+  stress_replications_per_condition: 2000
+  total_replications: 108000
+  condition_table: protocol/core-design.csv
+  fixed_specs: protocol/core-specs.rds
+  fixed_specs_structure: R_list_named_by_condition_id
+  condition_id_rule: V4-CORE__plus_original_cell_id
+  family_condition_counts: {DGP-LMCI-v1: 8, DGP-HMTC-v1: 8, DGP-AQNE-v1: 8, DGP-CLDM-v1: 8}
+  all_original_target_H_N_J_domain_stratum_and_local_strength_preserved: true
+  excluded_conditions: 0
+  exclusion_reason: NONE_ALL_32_CONSTRUCTORS_FEASIBLE
+  performance_based_selection_or_replication_changes: FORBIDDEN
+sampling:
+  respondents: iid_complete_binary_response_vectors
+  item_set: fixed_before_generation_no_selection
+  one_X_per_condition_and_replicate: true
+  all_eight_methods_share_X: true
+  BB_raw_and_calibrated_share_draw_vector: true
+  NPB_percentile_and_BCa_share_draw_vector: true
+  B_draws: 2000
+  gamma: 0.25
+  sample_generation_location: GCP_ONLY
+  local_stochastic_construction: FORBIDDEN
+  runtime_constructs_new_parameters: false
+  runtime_reads_fixed_parameter_specs: true
+  spec_hash: SHA256_OF_R_SERIALIZE_VERSION3_UNCOMPRESSED_BYTES
+  sample_fingerprint: SHA256_OF_RUNNER_CANONICAL_RESPONSE_MATRIX_JSON
+seed_policy:
+  status: DEFERRED_TO_STEP_5_5
+  use_original_SF04_scalar_seeds: false
+  allocate_fresh_namespace_before_production: true
+  allocator: SORTED_FULL_FINITE_DOMAIN_KEY_CONTIGUOUS_V1
+  domains: [SAMPLE, BB, NPB]
+  worker_number_in_seed_key: false
+  historical_namespace_and_empirical_seed_exclusions: ROOT_TO_FINALIZE_IN_STEP_5_5
+  retry: SAME_JOB_SAME_SEEDS_NO_REPLACEMENT
+methods:
+  contract: protocol/method-contract.yaml
+  primary:
+    - V4-BB-ET-T8-v1
+    - V4-BB-CAL-G025-T8-v1
+    - V4-NPB-ET-T8-v1
+    - V4-NPB-BCA-BOOT-v1
+    - V4-MOKKEN-WALD-v1
+    - V4-MOKKEN-RP-v1
+  diagnostic:
+    - V4-DIAG-SCREENED-IF-WALD-v1
+    - V4-DIAG-SCREENED-BB-BCA-v1
+  primary_methods_per_replication: 6
+  diagnostic_methods_per_replication: 2
+  expected_endpoint_rows_at_main_B: 864000
+  method_switching_by_sample: FORBIDDEN
+truth_validation:
+  builder: R/core-design.R
+  receipt: tests/core-design-validation.json
+  canonical_SF04_H_absolute_tolerance: 1.0e-12
+  canonical_SF04_residual_absolute_tolerance: 1.0e-12
+  parameter_moment_absolute_tolerance: 1.0e-12
+  independent_pair_loop_absolute_tolerance: 1.0e-12
+  target_H_root_absolute_residual_tolerance: 2.0e-8
+  target_root_residual_and_canonical_truth_difference_are_distinct: true
+  checks: [interior_margins, positive_scale_denominator, positive_pair_denominators, distinct_population_margins, domain_variants, CLDM_local_dependence, CLDM_enumerated_latent_moments, fixed_condition_metadata, repeated_constructor_spec_hashes, serialized_spec_roundtrip, stochastic_entrypoint_guards, checksum_negative_control, RNG_state_unchanged]
+  duplicate_truth_lock_headers:
+    parsing: EXACT_POSITIONAL_SCHEMA_NO_NAME_OVERWRITE
+    schema_version_positions: [1, 2]
+    schema_version_meaning: DISTINCT_TRUTH_LOCK_AND_ALLOCATION_VERSIONS
+    outcome_information_used_positions: [21, 27]
+    performance_outcomes_present_positions: [22, 28]
+    duplicate_outcome_flags_required_equal: true
+  source_inputs:
+    - role: generator
+      path: codebase/research/v3/confirmatory-restart/dgp/R/dgp_generators_v3_restart_v1.R
+      sha256: 27d38fbafeaf0b175a53d520d5227e71573c121a8ea8cc81e7fbca32632d5d15
+    - role: truth_oracle
+      path: codebase/research/v3/confirmatory-restart/dgp/R/dgp_truth_oracle_v3_restart_v1.R
+      sha256: ca73df50a39a97ecd36cc860dcdc41ffb096513edfcef11f00f44f30c91c12c3
+    - role: launch_manifest
+      path: codebase/research/v3/confirmatory-restart/protocol/artifacts/v3-restart-test-launch-manifest-v1.csv
+      sha256: e6c8c69782431b2b8fc8d8f539613ca1123be8e1573cab7f400dc6d4f7f53621
+    - role: truth_lock
+      path: codebase/research/v3/confirmatory-restart/dgp/artifacts/v3-restart-sf04-truth-lock-v1.csv
+      sha256: 242fd62bcb0de99bd7dc0ac5f6788b13fbd5ab2dc05f4ccafb21d9bc5ac7fb8a
+    - role: original_constructor_dispatcher_provenance_only
+      path: codebase/research/v2/evaluation-runs/phase07-training/engine/phase07_engine_core_v1.R
+      sha256: 05ff33b43475945336b73341111822db6db3abcb8aa8ecf789606ba4fd20bcf5
+    - role: method_contract
+      path: codebase/research/v4/revision-study/protocol/method-contract.yaml
+      sha256: d06d2780beb4d4fdafbbef74dcd4eb7e989943c9fe1af8bbf270a553cd4c9a21
+reporting:
+  unconditional_coverage_denominator: ALL_SCHEDULED_REPLICATIONS
+  undefined_interval: RETAIN_AND_COUNT_AS_UNCOVERED
+  yield_and_conditional_coverage: BOTH_REPORT
+  paired_differences: WITHIN_NEW_SHARED_SAMPLES_ONLY
+  original_regular_and_stress_labels: PRESERVE_AND_REPORT_SEPARATELY
+  paired_length_selection: COMMON_DEFINED_SAMPLES_AND_METHOD_SPECIFIC_DEFINED_SAMPLES
+  final_analysis_plan: protocol/analysis-plan.yaml_STEP_5_4
+limitations:
+  - Fresh results are revision-stage evidence and are reported separately from historical SF04 confirmatory results.
+  - Numeric agreement with the canonical population truth does not certify original response-matrix identity.
+  - The 32 conditions retain jointly changing N J H and family geometry; they do not isolate single-factor effects.
+  - Population denominator and margin regularity do not guarantee finite-sample interval validity or computational success.
+  - Original CLDM ordinal 122 has eta .03 but zero effective local pair numerator contribution after the J3 boundary-item modification; its original stress metadata is retained without treating it as evidence of positive observed pair local dependence.

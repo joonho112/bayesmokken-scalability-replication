@@ -1,0 +1,262 @@
+{
+  "version": "0.9.0",
+  "commit": "2cfcf40ab77079cd01ae3c9df1dd528ed611473d",
+  "retrieved_utc": "2026-10-06T10:26:12.631519+00:00",
+  "files": [
+    {
+      "path": "DESCRIPTION",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/DESCRIPTION",
+      "sha256": "5fbe5d0e1de37b98d3b78b433c254b03a21d6f6795181429083e1d4bfbdfe54d"
+    },
+    {
+      "path": "R/api-contract.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/api-contract.R",
+      "sha256": "dbdada03dd2057e285fc406ef637c82191d64e8701ddcce84c171dc09c1fb485"
+    },
+    {
+      "path": "R/bb-cluster-ordinal.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/bb-cluster-ordinal.R",
+      "sha256": "109edaf70c4e5d14eea3be59280318aff2ed0c3ff941d197df9c81d051d9a72c"
+    },
+    {
+      "path": "R/bb-interval.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/bb-interval.R",
+      "sha256": "2a23b1a679adf6a9cf75e958c1c13f8eacad32e669ea35a2319f64d524f2a824"
+    },
+    {
+      "path": "R/bb-mokken-h.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/bb-mokken-h.R",
+      "sha256": "97b2269ae5f78c31ac4a78c9e2b5f9765334db85d86a3cd1502961f1af94ec1e"
+    },
+    {
+      "path": "R/bb-mokken-ordinal.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/bb-mokken-ordinal.R",
+      "sha256": "cb48e7138383545cb28f4417562897ce259697bbd9ca36eacb81864825a43057"
+    },
+    {
+      "path": "R/bb-respondent.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/bb-respondent.R",
+      "sha256": "625dd16b229a4a31071024eb9505460799f11885c8aff392f95e7f144dd64168"
+    },
+    {
+      "path": "R/bb-summary.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/bb-summary.R",
+      "sha256": "3a4c86d12682ccbc91db256bc86c876b6e942c7d1500bd6420f2ba7eadae2e24"
+    },
+    {
+      "path": "R/bb-weights.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/bb-weights.R",
+      "sha256": "df26bd6797f133ba82eec567ce74d03a873e6a8f347a9a9749fd6422379f5b75"
+    },
+    {
+      "path": "R/class-bb-h.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/class-bb-h.R",
+      "sha256": "9fb8216e5c5111d40ed322e4038149c4ddf20db6eb389cc47733c31562ef3536"
+    },
+    {
+      "path": "R/class-cluster-bb-h.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/class-cluster-bb-h.R",
+      "sha256": "a28506d0f8d6f85e03e8da06163e41ba61a67ffb583de312b99891cea160d5a8"
+    },
+    {
+      "path": "R/class-empirical-h.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/class-empirical-h.R",
+      "sha256": "ad04eb9213bc82b7ad7abc66318e6bd2b47d2f54ef264cd54c59482c5d80ea7e"
+    },
+    {
+      "path": "R/class-ordinal-empirical-h.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/class-ordinal-empirical-h.R",
+      "sha256": "be4c71b910f47a95fab604b090c5b6fdeb338417942cec6da1556dda385bfb69"
+    },
+    {
+      "path": "R/cluster-interval.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/cluster-interval.R",
+      "sha256": "1247a9ddda96051cfe89dfa08f125f62bf8459c1bdbea70b4a85f8e210646356"
+    },
+    {
+      "path": "R/cluster-weights.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/cluster-weights.R",
+      "sha256": "cbb5affdcedd2c988045b3e7bc300f8e693104a0e035cd64be1a79168412ab91"
+    },
+    {
+      "path": "R/complete-scale.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/complete-scale.R",
+      "sha256": "f804626f3d5c412fd946e8a95cf5b20dd9c4a23a3e77b54aa6ac2f2dd77e5b01"
+    },
+    {
+      "path": "R/conditions.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/conditions.R",
+      "sha256": "b44be16c0290ff6b68597bf3e80d98e48b3123dca5625ff9912f2f24bf3ca2eb"
+    },
+    {
+      "path": "R/data.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/data.R",
+      "sha256": "884dd22db94da6ac644ec037c61dd4847b887fd13cd363a3b860fb7fe6f3d6aa"
+    },
+    {
+      "path": "R/diagnostics.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/diagnostics.R",
+      "sha256": "36b9fae9d740eb544e004dd49d1da0fec4a6650729ed1d613750c02e4f5d7445"
+    },
+    {
+      "path": "R/extract.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/extract.R",
+      "sha256": "74554a8407f5246448cfd71906fbaa0e6668b8dd28c18fec8b60e204b98e4aa9"
+    },
+    {
+      "path": "R/format-cli.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/format-cli.R",
+      "sha256": "7c624e40d91b221838a222d67f931493c4e1f77ccc9558fcaa7ff4f3a10ff4f5"
+    },
+    {
+      "path": "R/group-patterns.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/group-patterns.R",
+      "sha256": "e7a299a3d0116a6a4196c79b74a3134db69c021466e293aab470c85de384860e"
+    },
+    {
+      "path": "R/h-aggregate.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/h-aggregate.R",
+      "sha256": "cc4c0f5e24db9a32bcdad472823f47df6f6394daed3be60d0d34b8318a97e703"
+    },
+    {
+      "path": "R/h-pair.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/h-pair.R",
+      "sha256": "dfeeffde11942bbb9f792d2d6446266fcdc6e12f703b8ac658ae618b57d0af0b"
+    },
+    {
+      "path": "R/max-covariance-binary.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/max-covariance-binary.R",
+      "sha256": "665624b23a6f1d2757735e4890f4d75dce0368a3d16afb1c9719b6b96a4d20cf"
+    },
+    {
+      "path": "R/mc-diagnostics.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/mc-diagnostics.R",
+      "sha256": "e46fd716ef3ac4e56984fbca9d2bd5a83e3ad9ecda6552c6d694a37db828e121"
+    },
+    {
+      "path": "R/mokken-h.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/mokken-h.R",
+      "sha256": "d9b4f2fcf3114daf130458e03b33f3ccd49d155f463f5b33e1195b9dba7db419"
+    },
+    {
+      "path": "R/mokken-ordinal.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/mokken-ordinal.R",
+      "sha256": "ed621edcd23b6f24b79e2c0f1b62fac4732f0b008fd6d2322142c840dff8a0f9"
+    },
+    {
+      "path": "R/ordinal-knot-diagnostics.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/ordinal-knot-diagnostics.R",
+      "sha256": "2e2a3a4e21b1d4fb2ac6e7f1fc35bfd75cbad5229efe07020f683be4a723899a"
+    },
+    {
+      "path": "R/ordinal-transport.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/ordinal-transport.R",
+      "sha256": "b7e35deb12424cf6161f69d8b30e709c4cb33f896e439b10c803dfd098a9942b"
+    },
+    {
+      "path": "R/ordinal-validation.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/ordinal-validation.R",
+      "sha256": "cc3fc41a3e0b0591d2ee0add69d0e2f2ec8827b3d7f2da4be5c686e065b270ad"
+    },
+    {
+      "path": "R/package-doc.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/package-doc.R",
+      "sha256": "4bed25a9c7d46991818bd890d4c8b2242ba2aafe42659109a783fef5f91811c6"
+    },
+    {
+      "path": "R/pair-key.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/pair-key.R",
+      "sha256": "a5206d0fc690cdf8a9bf7ed9e081d305c851e9bbfc708dcb44fed7c03efbbad1"
+    },
+    {
+      "path": "R/pair-state.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/pair-state.R",
+      "sha256": "1cfc3e6bacbd76a96c7e04806407b37b0a5a2d0c7091f80bcf8403bb9ef8a08e"
+    },
+    {
+      "path": "R/plots-diagnostic.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/plots-diagnostic.R",
+      "sha256": "9495ebba8394143a1f2ebfab466ab45140261e704c54e174ddd7e69253f31e71"
+    },
+    {
+      "path": "R/plots-dispatch.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/plots-dispatch.R",
+      "sha256": "8a8d1885e316bad4d608b8f759d68762e72f37c2c5d24dd008b4542c66f26d07"
+    },
+    {
+      "path": "R/plots-interval.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/plots-interval.R",
+      "sha256": "6ab5e5f2ec7500dabc84e222978fa9a27391862f1860ab9b022d7907dcdc65ea"
+    },
+    {
+      "path": "R/plots-method.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/plots-method.R",
+      "sha256": "af64ace397c2991a42490bc32dd7aa17f6a48fb34da0f82a62844ee7c805e851"
+    },
+    {
+      "path": "R/plots-structure.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/plots-structure.R",
+      "sha256": "9e086e70531576dd653a69d8b03dcc3fca5d17d12a95c3ed53ed9ced1d76ce78"
+    },
+    {
+      "path": "R/prepare.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/prepare.R",
+      "sha256": "80e64b5118494b3d7e06c9056373d674947094d3f7df886bba7b7868dc8c8992"
+    },
+    {
+      "path": "R/print-bb-h.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/print-bb-h.R",
+      "sha256": "1bcb36f2aead3491fc0bc7d560bb128fc64f2825f352f7923a8fdadb06b8aeb8"
+    },
+    {
+      "path": "R/print-empirical-h.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/print-empirical-h.R",
+      "sha256": "0df74f75211dd203a9c10d0ce74d22bdf8ba7b6e94981603a9fa7a9f79ff0630"
+    },
+    {
+      "path": "R/print-helpers.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/print-helpers.R",
+      "sha256": "b8efb008fe64aabb0f7871e55bd8e5a659028363cf9a061b8c1497b9495fe4df"
+    },
+    {
+      "path": "R/print-methods.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/print-methods.R",
+      "sha256": "d8413db6661689f59a44af23c97c8528cac2e6752970ea9c00cc2035c6a7abac"
+    },
+    {
+      "path": "R/report.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/report.R",
+      "sha256": "2315c735f1674ad87dd3bfd0db5aa0d001a09b1e712fd942f65428a2e634ab90"
+    },
+    {
+      "path": "R/rng-streams.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/rng-streams.R",
+      "sha256": "1b53355136adf5f20004c40e1c278db6b2a1c714312897f897e008193329c0b8"
+    },
+    {
+      "path": "R/simulate.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/simulate.R",
+      "sha256": "7597915d42507fabdffc6aeebb0c8b3d0bd6acd2b482f187df1c40f5d85a9d82"
+    },
+    {
+      "path": "R/theme.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/theme.R",
+      "sha256": "279df2ef3eb39374c71279fdd31b7b61d44ef01a592c6207d77463853e82dbbc"
+    },
+    {
+      "path": "R/validate-data.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/validate-data.R",
+      "sha256": "3355ac48b6a1bbb175120282a58dd26696ce3454edf00fd2c3bc007a4bfacaf6"
+    },
+    {
+      "path": "R/weighted-covariance.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/weighted-covariance.R",
+      "sha256": "b66778228c3d933363b8fc6b8f1642e2e8d6250e0474326d1bad55acb8084a7f"
+    },
+    {
+      "path": "R/weighted-masses.R",
+      "source": "https://raw.githubusercontent.com/joonho112/bayesmokken/2cfcf40ab77079cd01ae3c9df1dd528ed611473d/R/weighted-masses.R",
+      "sha256": "6c92d85cccc66d881532c06cf287b87456f8e6c487b0c77b686877cdbed2d18e"
+    }
+  ]
+}

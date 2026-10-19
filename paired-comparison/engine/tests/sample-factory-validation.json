@@ -1,0 +1,567 @@
+{
+  "schema_version": "paperA-v4-sample-factory-validation-1",
+  "step_id": "5.5",
+  "status": "PASS_DETERMINISTIC_GCP_RANDOM_PARITY_PENDING_PHASE6",
+  "local_R": "4.6.0",
+  "tested_descriptors": 54,
+  "core_conditions": 32,
+  "matched_conditions": 10,
+  "sensitivity_conditions": 12,
+  "source_hashes": [
+    {
+      "role": "truth_oracle",
+      "path": "codebase/research/v3/confirmatory-restart/dgp/R/dgp_truth_oracle_v3_restart_v1.R",
+      "sha256": "ca73df50a39a97ecd36cc860dcdc41ffb096513edfcef11f00f44f30c91c12c3"
+    },
+    {
+      "role": "generator",
+      "path": "codebase/research/v3/confirmatory-restart/dgp/R/dgp_generators_v3_restart_v1.R",
+      "sha256": "27d38fbafeaf0b175a53d520d5227e71573c121a8ea8cc81e7fbca32632d5d15"
+    }
+  ],
+  "checks": {
+    "source_does_not_create_RNG_state": true,
+    "all_core_32_and_matched_10_descriptors": true,
+    "all_sensitivity_12_descriptors": true,
+    "all_four_family_dispatches": true,
+    "actual_hashes_match_locked_matched_bundle": true,
+    "cached_files_read_once": true,
+    "cached_descriptors_reused": true,
+    "new_condition_can_reference_existing_fixed_spec": true,
+    "bad_spec_hash_rejected": true,
+    "bad_RDS_hash_rejected": true,
+    "missing_spec_key_rejected": true,
+    "wrong_spec_ID_rejected": true,
+    "wrong_dimensions_rejected": true,
+    "path_traversal_rejected": true,
+    "absolute_path_rejected": true,
+    "duplicate_conditions_rejected": true,
+    "explicit_seed_context_validates": true,
+    "wrong_explicit_RNG_contract_rejected": true,
+    "missing_seed_context_rejected": true,
+    "local_sample_factory_guard": true,
+    "local_seed_delegate_guard": true,
+    "delegate_code_not_forced_locally": true,
+    "cloud_recalibration_guard": true,
+    "original_sampler_bodies_and_formals_identical": true,
+    "delegating_wrapper_is_bound": true,
+    "original_source_hashes_unchanged": true,
+    "RNGkind_and_Random_seed_unchanged": true,
+    "zero_sampler_delegations": true
+  },
+  "cache": {
+    "schema_version": "paperA-v4-locked-sample-factory-1",
+    "RDS_reads": 3,
+    "source_reads": 2,
+    "cached_RDS_files": 3,
+    "cached_descriptors": 55,
+    "descriptor_cache_hits": 54,
+    "stochastic_sampler_delegations": 0,
+    "verified_GCP_runtime_cached": false,
+    "source_receipt": [
+      {
+        "role": "truth_oracle",
+        "path": "codebase/research/v3/confirmatory-restart/dgp/R/dgp_truth_oracle_v3_restart_v1.R",
+        "sha256": "ca73df50a39a97ecd36cc860dcdc41ffb096513edfcef11f00f44f30c91c12c3",
+        "actual_sha256": "ca73df50a39a97ecd36cc860dcdc41ffb096513edfcef11f00f44f30c91c12c3"
+      },
+      {
+        "role": "generator",
+        "path": "codebase/research/v3/confirmatory-restart/dgp/R/dgp_generators_v3_restart_v1.R",
+        "sha256": "27d38fbafeaf0b175a53d520d5227e71573c121a8ea8cc81e7fbca32632d5d15",
+        "actual_sha256": "27d38fbafeaf0b175a53d520d5227e71573c121a8ea8cc81e7fbca32632d5d15"
+      }
+    ]
+  },
+  "actual_spec_checks": [
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0060__J03__H1500",
+      "family_id": "DGP-LMCI-v1",
+      "n": 60,
+      "J": 3,
+      "actual_spec_hash": "f97afc8b6e126a914456b604f6c3ec15105dcecf715b63c6b210c4aaa05bdb19",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-LMCI-v1-SF04__N0060__J03__H1500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0060__J20__H3000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 60,
+      "J": 20,
+      "actual_spec_hash": "042354458e7a64ab3a483a2842c4f6709158c6f6b2394311876124836120ce12",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-LMCI-v1-SF04__N0060__J20__H3000"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0120__J03__H3200",
+      "family_id": "DGP-LMCI-v1",
+      "n": 120,
+      "J": 3,
+      "actual_spec_hash": "eb03b293731c9965cdebfbd5ca222738980422e21e47a63f4161fb87f7b6fd92",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-LMCI-v1-SF04__N0120__J03__H3200"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0120__J05__H2500",
+      "family_id": "DGP-LMCI-v1",
+      "n": 120,
+      "J": 5,
+      "actual_spec_hash": "e1f83c74b548fdbf480a63647d5d0d1f94be0c7b3c3708f38e60a4cea6749d6a",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-LMCI-v1-SF04__N0120__J05__H2500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0250__J05__H2950",
+      "family_id": "DGP-LMCI-v1",
+      "n": 250,
+      "J": 5,
+      "actual_spec_hash": "73795debf40868583bb881c8748fd1f351fb30219be09b4f134a27399dd6ccaa",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-LMCI-v1-SF04__N0250__J05__H2950"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0250__J10__H2800",
+      "family_id": "DGP-LMCI-v1",
+      "n": 250,
+      "J": 10,
+      "actual_spec_hash": "0136a3f36cdf5d3093a44e898ec8385a0e1de8735d63f21604a15b7b33b6adc5",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-LMCI-v1-SF04__N0250__J10__H2800"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0500__J10__H3050",
+      "family_id": "DGP-LMCI-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "3d36a653fc5ea15d2a582939dd83c88bc72096299468149b3a6b8d9ca51f44b1",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-LMCI-v1-SF04__N0500__J10__H3050"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0500__J20__H4500",
+      "family_id": "DGP-LMCI-v1",
+      "n": 500,
+      "J": 20,
+      "actual_spec_hash": "f0bb567b55900592fd7ffc8be41a3ac686b87957ab037792f5a18f677318c68f",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-LMCI-v1-SF04__N0500__J20__H4500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0060__J03__H1500",
+      "family_id": "DGP-HMTC-v1",
+      "n": 60,
+      "J": 3,
+      "actual_spec_hash": "a3e99e231c099070eed8d44d734f265a9bcc48a33fdcbf8251df2b0bb8f5e609",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-HMTC-v1-SF04__N0060__J03__H1500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0060__J20__H3000",
+      "family_id": "DGP-HMTC-v1",
+      "n": 60,
+      "J": 20,
+      "actual_spec_hash": "d7169971dbed864c6d02a1e80601fb610f3ccb0fbb83753ff70ff7875dc74df3",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-HMTC-v1-SF04__N0060__J20__H3000"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0120__J03__H3200",
+      "family_id": "DGP-HMTC-v1",
+      "n": 120,
+      "J": 3,
+      "actual_spec_hash": "e4ff13cfb9ed6b72b0c00537c5dc710d3ef68e237f07c566ab5d4082858ffeb3",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-HMTC-v1-SF04__N0120__J03__H3200"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0120__J05__H2500",
+      "family_id": "DGP-HMTC-v1",
+      "n": 120,
+      "J": 5,
+      "actual_spec_hash": "09f689f7c960c7d07e33844ab862eb871a2848ecb057bb6ba5892e0d6e89bca2",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-HMTC-v1-SF04__N0120__J05__H2500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0250__J05__H2950",
+      "family_id": "DGP-HMTC-v1",
+      "n": 250,
+      "J": 5,
+      "actual_spec_hash": "d5e8bd7aa4ea78e640d5341f36a85b434083ec030135e45f9cae7c6090da138d",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-HMTC-v1-SF04__N0250__J05__H2950"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0250__J10__H2800",
+      "family_id": "DGP-HMTC-v1",
+      "n": 250,
+      "J": 10,
+      "actual_spec_hash": "5341480b2e2f6707c6c49030ae24368a8846dd4cb7f14e184a3e14eda4fc0f34",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-HMTC-v1-SF04__N0250__J10__H2800"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0500__J10__H3050",
+      "family_id": "DGP-HMTC-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "3194a57281d4c477b7619d2069c87339d639e476a7945deb71167a562e72271b",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-HMTC-v1-SF04__N0500__J10__H3050"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0500__J20__H4500",
+      "family_id": "DGP-HMTC-v1",
+      "n": 500,
+      "J": 20,
+      "actual_spec_hash": "bcb8693700fcfffdc72c848c4c340d0db0d274aa46be3dd26a3d6f44e321e709",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-HMTC-v1-SF04__N0500__J20__H4500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0060__J03__H1500",
+      "family_id": "DGP-AQNE-v1",
+      "n": 60,
+      "J": 3,
+      "actual_spec_hash": "ff29f925a1ae88e967833c1191f9021d390e75f3051c3c71cc2691a3919ac18e",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-AQNE-v1-SF04__N0060__J03__H1500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0060__J20__H3000",
+      "family_id": "DGP-AQNE-v1",
+      "n": 60,
+      "J": 20,
+      "actual_spec_hash": "b9236a8eaf5a5ada38ee770231b44be9881fddcbea706bca65169a9700665dba",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-AQNE-v1-SF04__N0060__J20__H3000"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0120__J03__H3200",
+      "family_id": "DGP-AQNE-v1",
+      "n": 120,
+      "J": 3,
+      "actual_spec_hash": "9f06ed24d196d21e521b0c3ab6764ac1fe2c2283fd7e8c0175104af4e160dfd6",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-AQNE-v1-SF04__N0120__J03__H3200"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0120__J05__H2500",
+      "family_id": "DGP-AQNE-v1",
+      "n": 120,
+      "J": 5,
+      "actual_spec_hash": "d71df56ad76c84e880af044c7b410d32282387a6b39015b21571c1b752303f58",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-AQNE-v1-SF04__N0120__J05__H2500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0250__J05__H2950",
+      "family_id": "DGP-AQNE-v1",
+      "n": 250,
+      "J": 5,
+      "actual_spec_hash": "bf7b9cf6abd691c7994e29a250687015d1216cb0e3965fa36cfc0a21d7176cec",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-AQNE-v1-SF04__N0250__J05__H2950"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0250__J10__H2800",
+      "family_id": "DGP-AQNE-v1",
+      "n": 250,
+      "J": 10,
+      "actual_spec_hash": "b3ad75ea750295d33d26102d91d2a31b46bf2023ac4f9fa1e9e47c6940559c24",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-AQNE-v1-SF04__N0250__J10__H2800"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0500__J10__H3050",
+      "family_id": "DGP-AQNE-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "95c3aee56585cc9139c01131eec0b95f3b40a7807e66cb26838ac0c6b9fe8ebc",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-AQNE-v1-SF04__N0500__J10__H3050"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0500__J20__H4500",
+      "family_id": "DGP-AQNE-v1",
+      "n": 500,
+      "J": 20,
+      "actual_spec_hash": "ec0ba3672e9d1970eab65f1a5e45dd0dce23d85b156f0c803cebf0ffae4f9fc4",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-AQNE-v1-SF04__N0500__J20__H4500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0060__J03__H1500",
+      "family_id": "DGP-CLDM-v1",
+      "n": 60,
+      "J": 3,
+      "actual_spec_hash": "cc8fd2a2e47a8e4a2ee5bba04e825ca5838b724dc9c718daaec9bd30a0abb884",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-CLDM-v1-SF04__N0060__J03__H1500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0060__J20__H3000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 60,
+      "J": 20,
+      "actual_spec_hash": "4f5c9b964a085d170d7b0ded0c3e3747fd1f95d96a83efcfb7d8839df77813ac",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-CLDM-v1-SF04__N0060__J20__H3000"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0120__J03__H3200",
+      "family_id": "DGP-CLDM-v1",
+      "n": 120,
+      "J": 3,
+      "actual_spec_hash": "52aab65d9e43c1e5723862661b55a7698b1759fb21de02e3fab6b0cbaab8d7b7",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-CLDM-v1-SF04__N0120__J03__H3200"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0120__J05__H2500",
+      "family_id": "DGP-CLDM-v1",
+      "n": 120,
+      "J": 5,
+      "actual_spec_hash": "a5f787e661ffc95fe391cafb83e953f2f24da58609d50ee0b4408f13b046c3a3",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-CLDM-v1-SF04__N0120__J05__H2500"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0250__J05__H2950",
+      "family_id": "DGP-CLDM-v1",
+      "n": 250,
+      "J": 5,
+      "actual_spec_hash": "c83fc3ca1dac2bf88dcaed9599644db41984a46ddabf1a2d9b27f652d23a4a48",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-CLDM-v1-SF04__N0250__J05__H2950"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0250__J10__H2800",
+      "family_id": "DGP-CLDM-v1",
+      "n": 250,
+      "J": 10,
+      "actual_spec_hash": "c656f850ec755e12ec30399e76c4eb56ce7b4edff6e75b9e7a413596a8f336bd",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-CLDM-v1-SF04__N0250__J10__H2800"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0500__J10__H3050",
+      "family_id": "DGP-CLDM-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "8828786e5ed5534a5f8d510eed304c9f95b1c3361f27231f13b371c4fa55c829",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-CLDM-v1-SF04__N0500__J10__H3050"
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0500__J20__H4500",
+      "family_id": "DGP-CLDM-v1",
+      "n": 500,
+      "J": 20,
+      "actual_spec_hash": "2f707ee3e14fe403a766c6e3b471c463512b898436436d52b733bb4b6f796e5e",
+      "actual_file_sha256": "4d8cb010c3f2694a6dca63d4fc7509e9438eec1c07d311504982fa9c14fe9a7d",
+      "_row": "V4-CORE__DGP-CLDM-v1-SF04__N0500__J20__H4500"
+    },
+    {
+      "condition_id": "V4B-LMCI-N0060-J10-H3000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 60,
+      "J": 10,
+      "actual_spec_hash": "89770d816e507e298d0dc1267b74c1bd87ada6be3ef8092d8b3b5af53faf5663",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-LMCI-N0060-J10-H3000"
+    },
+    {
+      "condition_id": "V4B-LMCI-N0200-J10-H3000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 200,
+      "J": 10,
+      "actual_spec_hash": "89770d816e507e298d0dc1267b74c1bd87ada6be3ef8092d8b3b5af53faf5663",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-LMCI-N0200-J10-H3000"
+    },
+    {
+      "condition_id": "V4B-LMCI-N0500-J10-H3000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "89770d816e507e298d0dc1267b74c1bd87ada6be3ef8092d8b3b5af53faf5663",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-LMCI-N0500-J10-H3000"
+    },
+    {
+      "condition_id": "V4B-LMCI-N0200-J03-H3000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 200,
+      "J": 3,
+      "actual_spec_hash": "a43b0d72bc64decc64906ef7edbffc154552ccb01ea48b3663323305891eb156",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-LMCI-N0200-J03-H3000"
+    },
+    {
+      "condition_id": "V4B-LMCI-N0200-J20-H3000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 200,
+      "J": 20,
+      "actual_spec_hash": "3d2b20f7d0afbc424335d4717f24324707d81d827e8ed86178bf275a80933051",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-LMCI-N0200-J20-H3000"
+    },
+    {
+      "condition_id": "V4B-CLDM-N0060-J10-H3000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 60,
+      "J": 10,
+      "actual_spec_hash": "e66a26004e6432437207b08357290600b540072a3350a59a9add0c6decce6a49",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-CLDM-N0060-J10-H3000"
+    },
+    {
+      "condition_id": "V4B-CLDM-N0200-J10-H3000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 200,
+      "J": 10,
+      "actual_spec_hash": "e66a26004e6432437207b08357290600b540072a3350a59a9add0c6decce6a49",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-CLDM-N0200-J10-H3000"
+    },
+    {
+      "condition_id": "V4B-CLDM-N0500-J10-H3000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "e66a26004e6432437207b08357290600b540072a3350a59a9add0c6decce6a49",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-CLDM-N0500-J10-H3000"
+    },
+    {
+      "condition_id": "V4B-CLDM-N0200-J03-H3000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 200,
+      "J": 3,
+      "actual_spec_hash": "ff5fa47d5a0566b96351cb5f65cfaae6a059924119612fb2419250e8a9fa105f",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-CLDM-N0200-J03-H3000"
+    },
+    {
+      "condition_id": "V4B-CLDM-N0200-J20-H3000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 200,
+      "J": 20,
+      "actual_spec_hash": "be008bd34d32ee8e979e263379c3d1acfe4265e8fa2af7b04ebef057a94d58d1",
+      "actual_file_sha256": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+      "_row": "V4B-CLDM-N0200-J20-H3000"
+    },
+    {
+      "condition_id": "V4C-LMCI-N0100-J10-H3000-G0000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 100,
+      "J": 10,
+      "actual_spec_hash": "9c9e0531a9c90163650e8e53c226f9fe89b62b6ca3dd14eefa6cea1dd2156241",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-LMCI-N0100-J10-H3000-G0000"
+    },
+    {
+      "condition_id": "V4C-LMCI-N0100-J10-H3000-G0500",
+      "family_id": "DGP-LMCI-v1",
+      "n": 100,
+      "J": 10,
+      "actual_spec_hash": "4a0832e719b00c2516cd21a211936aef33f73fe0a553ce0a22728a09e6795adf",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-LMCI-N0100-J10-H3000-G0500"
+    },
+    {
+      "condition_id": "V4C-LMCI-N0100-J10-H3000-G2000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 100,
+      "J": 10,
+      "actual_spec_hash": "0ac453afae56af97eafa2fa58fa6adf0708d781f038a301098245d37996a67e6",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-LMCI-N0100-J10-H3000-G2000"
+    },
+    {
+      "condition_id": "V4C-LMCI-N0500-J10-H3000-G0000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "9b4959451dfaa9e8d0f4db73cd63bbb0aaacfedd19580a0f51eccb7140262f49",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-LMCI-N0500-J10-H3000-G0000"
+    },
+    {
+      "condition_id": "V4C-LMCI-N0500-J10-H3000-G0500",
+      "family_id": "DGP-LMCI-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "95cae6f6d1c3602a0404f0c42d06ee13181c1fc4f623e3e6221269a968efa7ae",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-LMCI-N0500-J10-H3000-G0500"
+    },
+    {
+      "condition_id": "V4C-LMCI-N0500-J10-H3000-G2000",
+      "family_id": "DGP-LMCI-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "efb5af1e20b5fe196e377ad3b9d65fb19fa2c6ac1a254c1dd64fc2702a1a39d3",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-LMCI-N0500-J10-H3000-G2000"
+    },
+    {
+      "condition_id": "V4C-CLDM-N0100-J10-H3000-G0000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 100,
+      "J": 10,
+      "actual_spec_hash": "7ca1a02d3aca0644466897f50baa6930730bf6045188bbcbfab6cdf2eea674cd",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-CLDM-N0100-J10-H3000-G0000"
+    },
+    {
+      "condition_id": "V4C-CLDM-N0100-J10-H3000-G0500",
+      "family_id": "DGP-CLDM-v1",
+      "n": 100,
+      "J": 10,
+      "actual_spec_hash": "3f2fd6840532a8ebe3df6154273549635b1ee3a7f31bf09c37054d53808650f9",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-CLDM-N0100-J10-H3000-G0500"
+    },
+    {
+      "condition_id": "V4C-CLDM-N0100-J10-H3000-G2000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 100,
+      "J": 10,
+      "actual_spec_hash": "8379309aacca0c1876a5120b67f909e1adbdee94fae0269005b90307c13447af",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-CLDM-N0100-J10-H3000-G2000"
+    },
+    {
+      "condition_id": "V4C-CLDM-N0500-J10-H3000-G0000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "0282faee63d2b1902d21455919703964579e4f02b37e0dc0911ab8b44744248d",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-CLDM-N0500-J10-H3000-G0000"
+    },
+    {
+      "condition_id": "V4C-CLDM-N0500-J10-H3000-G0500",
+      "family_id": "DGP-CLDM-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "20975ee39a0a475e9b3f037532b872d111c2226bec46d1dc76e3cf1181790881",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-CLDM-N0500-J10-H3000-G0500"
+    },
+    {
+      "condition_id": "V4C-CLDM-N0500-J10-H3000-G2000",
+      "family_id": "DGP-CLDM-v1",
+      "n": 500,
+      "J": 10,
+      "actual_spec_hash": "f8daa5d45a8bc94f72085fb24dd603b137b020d78bd61f82059079dae65cefb0",
+      "actual_file_sha256": "08fb1dc0c6b2de0b1999038fadf6803ee123ba50c6092862f589fd3bce332bed",
+      "_row": "V4C-CLDM-N0500-J10-H3000-G2000"
+    }
+  ],
+  "factory_sha256": "91ee576a34b259d13e462cc195ddcea4eca8f4bd87a4bfdebbf8d6aaf845724e",
+  "test_sha256": "56184a9bff2d2d4c2938cabf4c5c0f961980dd82b6cca0d02139002b87a23d8a",
+  "limitations": "No local sampler invocation or draw parity. All4 original sampler bodies/formals are unchanged; only scalar-seed wrapper delegates to verified initialized runner context. Actual sampled-matrix parity and post-generation state hash must be checked in GCP Phase6."
+}

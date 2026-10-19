@@ -123,7 +123,9 @@ and [`LICENSE-SCOPE.md`](LICENSE-SCOPE.md) for artifact-class routing.
 ├── reference-code/         the pipeline, annotated, NEVER sourced
 ├── provenance/             boundary, seeds, governance, the registers
 ├── verification/           the gates, their controls, and the oracles
-└── docs/                   the replication guide
+├── docs/                   the replication guide
+└── paired-comparison/      the article's paired comparison with standard intervals:
+                            saved results, protocol and lock, engine, reconstruction scripts
 ```
 
 Two conventions carry the rest. **Absolute paths live in exactly one file**
@@ -164,6 +166,31 @@ from the shipped responses and agreeing to 8.33e-17 at scale level.
 Known limits are in the guide's
 [reproducibility chapter](https://joonho112.github.io/bayesmokken-scalability-replication/09-reproducibility.html) —
 principally cross-platform Poppler raster identity for figure parity.
+
+---
+
+## The paired comparison with standard intervals
+
+The published article adds a second simulation stage to the confirmatory run
+described above. On fresh common samples from the same 32 population laws, the
+calibrated interval was evaluated side by side with six standard intervals
+(raw equal-tail Bayesian bootstrap, nonparametric-bootstrap percentile and BCa,
+and the Wald and range-preserving intervals of `mokken`) in five modules —
+198,001 scheduled samples and 1,596,820 interval endpoints, under a separate
+internal protocol lock. That stage is the article's main simulation evidence,
+and it lives in one self-contained directory:
+
+[**`paired-comparison/`**](paired-comparison/README.md) — the 32 saved-result
+files from which every table and figure of the article is reconstructed, the
+scripts that reconstruct them (ledger, 13 table floats, all figures), the
+protocol, method contracts, designs and lock, the engine sources and cloud
+execution record, and a SHA-256 manifest of every file. Its README states the
+two levels of reproduction the article distinguishes and lists, with sizes and
+digests, what is deposited and what is not (the three large production job
+manifests and the 8.9 GB per-replication exports).
+
+Nothing in that directory is read by the exhibit layer or the gates above, and
+nothing there reads them; the two stages are verified independently.
 
 ---
 

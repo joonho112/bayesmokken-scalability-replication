@@ -18,14 +18,19 @@ per public file. **Executable type takes precedence over directory:** every
 | `provenance/` | protocol, receipts, registers (except executable code) | [CC BY 4.0](LICENSE-DATA) |
 | `docs/` | the replication guide | [CC BY 4.0](LICENSE-DATA) |
 | `verification/oracles/` | code | [MIT](LICENSE) |
+| `paired-comparison/tools/`, `paired-comparison/engine/` executables, `paired-comparison/Makefile` | code | [MIT](LICENSE) |
+| `paired-comparison/data/`, `paired-comparison/protocol/`, `paired-comparison/engine/` non-executable files (specifications, locks, manifests, receipts) | revision-stage saved results and protocol record | [CC BY 4.0](LICENSE-DATA) |
+| `paired-comparison/floats/`, `paired-comparison/figures/`, `paired-comparison/tools/key_numbers_v5.csv` | the article's rebuilt tables, figures and ledger | [CC BY 4.0](LICENSE-DATA) |
+| `paired-comparison/engine/inventory/empirical-X.rds` | **third-party responses** (the SRS matrix as the engine consumed it) | CC BY 4.0 **upstream** — Caliciuri et al. (2024), OSF `jk9dp`; see [LICENSE-DATA](LICENSE-DATA) |
 
 The release-boundary audit rejects an executable whose per-file register does
 not resolve to MIT and rejects any public file missing a classification.
 
 ## The one case that is not ours to grant
 
-`data-frozen/empirical/responses/` is redistributed under the depositors' own
-CC BY 4.0 terms. This package adds no restriction and removes none. A user who
+`data-frozen/empirical/responses/`, and the same response matrix as the
+paired-comparison engine consumed it (`paired-comparison/engine/inventory/empirical-X.rds`),
+are redistributed under the depositors' own CC BY 4.0 terms. This package adds no restriction and removes none. A user who
 redistributes those files inherits the obligation to attribute Caliciuri et al.
 (2024), independently of anything this package says.
 

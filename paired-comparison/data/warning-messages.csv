@@ -1,0 +1,78 @@
+module,condition_id,method_id,B_draws,inner_id,warning_message,message_row_count,message_occurrence_count
+A,V4-CORE__DGP-AQNE-v1-SF04__N0060__J03__H1500,V4-DIAG-SCREENED-BB-BCA-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,1,1
+A,V4-CORE__DGP-AQNE-v1-SF04__N0120__J03__H3200,V4-DIAG-SCREENED-BB-BCA-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,2000,2000
+A,V4-CORE__DGP-AQNE-v1-SF04__N0120__J03__H3200,V4-DIAG-SCREENED-IF-WALD-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,2000,2000
+A,V4-CORE__DGP-AQNE-v1-SF04__N0120__J03__H3200,V4-MOKKEN-RP-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",2000,2000
+A,V4-CORE__DGP-AQNE-v1-SF04__N0120__J03__H3200,V4-MOKKEN-WALD-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",2000,2000
+A,V4-CORE__DGP-CLDM-v1-SF04__N0060__J03__H1500,V4-DIAG-SCREENED-BB-BCA-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,3,3
+A,V4-CORE__DGP-CLDM-v1-SF04__N0120__J03__H3200,V4-DIAG-SCREENED-BB-BCA-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,2000,2000
+A,V4-CORE__DGP-CLDM-v1-SF04__N0120__J03__H3200,V4-DIAG-SCREENED-IF-WALD-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,2000,2000
+A,V4-CORE__DGP-CLDM-v1-SF04__N0120__J03__H3200,V4-MOKKEN-RP-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",2000,2000
+A,V4-CORE__DGP-CLDM-v1-SF04__N0120__J03__H3200,V4-MOKKEN-WALD-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",2000,2000
+A,V4-CORE__DGP-CLDM-v1-SF04__N0120__J03__H3200,V4-NPB-BCA-BOOT-v1,2000,1,extreme order statistics used as endpoints,1,1
+A,V4-CORE__DGP-HMTC-v1-SF04__N0060__J03__H1500,V4-DIAG-SCREENED-BB-BCA-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,62,62
+A,V4-CORE__DGP-HMTC-v1-SF04__N0060__J03__H1500,V4-DIAG-SCREENED-IF-WALD-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,5,5
+A,V4-CORE__DGP-HMTC-v1-SF04__N0060__J03__H1500,V4-MOKKEN-RP-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",5,5
+A,V4-CORE__DGP-HMTC-v1-SF04__N0060__J03__H1500,V4-MOKKEN-WALD-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",5,5
+A,V4-CORE__DGP-HMTC-v1-SF04__N0060__J20__H3000,V4-DIAG-SCREENED-BB-BCA-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,4,4
+A,V4-CORE__DGP-HMTC-v1-SF04__N0060__J20__H3000,V4-DIAG-SCREENED-IF-WALD-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,3,3
+A,V4-CORE__DGP-HMTC-v1-SF04__N0060__J20__H3000,V4-MOKKEN-RP-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",3,3
+A,V4-CORE__DGP-HMTC-v1-SF04__N0060__J20__H3000,V4-MOKKEN-WALD-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",3,3
+A,V4-CORE__DGP-HMTC-v1-SF04__N0120__J03__H3200,V4-DIAG-SCREENED-BB-BCA-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,2000,2000
+A,V4-CORE__DGP-HMTC-v1-SF04__N0120__J03__H3200,V4-DIAG-SCREENED-IF-WALD-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,2000,2000
+A,V4-CORE__DGP-HMTC-v1-SF04__N0120__J03__H3200,V4-MOKKEN-RP-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",5,5
+A,V4-CORE__DGP-HMTC-v1-SF04__N0120__J03__H3200,V4-MOKKEN-WALD-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",5,5
+A,V4-CORE__DGP-HMTC-v1-SF04__N0120__J05__H2500,V4-DIAG-SCREENED-BB-BCA-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,1,1
+A,V4-CORE__DGP-LMCI-v1-SF04__N0120__J03__H3200,V4-DIAG-SCREENED-BB-BCA-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,2000,2000
+A,V4-CORE__DGP-LMCI-v1-SF04__N0120__J03__H3200,V4-DIAG-SCREENED-IF-WALD-v1,2000,1,PAIR_DENOMINATOR_ZERO_PRESENT,2000,2000
+A,V4-CORE__DGP-LMCI-v1-SF04__N0120__J03__H3200,V4-MOKKEN-RP-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",2000,2000
+A,V4-CORE__DGP-LMCI-v1-SF04__N0120__J03__H3200,V4-MOKKEN-WALD-v1,0,0,"Varying numbers of item scores were observed across the items.
+  Either the items have the same number of response categories but some item categories were not endorsed;
+  or the items have
+      different numbers of categories by design. 
+  In the latter case, the sum score cannot be used for (ordinal) measurement.",2000,2000
+D,V4D-CORE-CLDM-N0120-J03-H3200,V4-NPB-BCA-BOOT-v1,2000,1,extreme order statistics used as endpoints,1,1

@@ -1,0 +1,1255 @@
+{
+  "schema_version": "paperA-v4-npb-bca-parity-1",
+  "phase": "4",
+  "step": "4.3",
+  "method_id": "V4-NPB-BCA-BOOT-v1",
+  "status": "PASS",
+  "checked_at_UTC": "2026-10-06 11:01:13 UTC",
+  "package_versions": {
+    "R": "4.6.0",
+    "boot": "1.3.32"
+  },
+  "implementation_file": "codebase/research/v4/revision-study/R/npb-bca.R",
+  "implementation_md5": "3482d4b6d3e0cdceff0af3eef071b38b",
+  "interface_md5": "389a727d35d5f47898dbc7f2bbac962c",
+  "numeric_tolerance": 9.9999999999999998e-13,
+  "endpoint_backend": "Actual installed boot::boot.ci(type=\"bca\", conf=0.95, L=supplied centered delete-one influence)",
+  "verification_scope": "Explicit fixed binary fixtures, explicitly constructed frequency counts, deterministic synthetic draw vectors, and direct-delete-one package comparisons only",
+  "execution_limits": {
+    "RNG_calls": 0,
+    "random_bootstrap_generation": 0,
+    "DGP_sample_execution": 0,
+    "cloud_jobs": 0,
+    "GCP_calls": 0,
+    "SF03_calls": 0,
+    "executed_boot_generator": false
+  },
+  "check_count": 24,
+  "passed_check_count": 24,
+  "checks": {
+    "fixed_weight_functional_parity": {
+      "passed": true,
+      "fixtures": {
+        "regular": {
+          "n": 50,
+          "J": 3,
+          "weight_rows": 4,
+          "finite_direct": 4,
+          "finite_fast": 4,
+          "max_abs_difference": 3.5527136788005009e-15,
+          "passed": true
+        },
+        "tied": {
+          "n": 8,
+          "J": 3,
+          "weight_rows": 4,
+          "finite_direct": 4,
+          "finite_fast": 4,
+          "max_abs_difference": 3.3306690738754696e-16,
+          "passed": true
+        },
+        "constant_item": {
+          "n": 50,
+          "J": 4,
+          "weight_rows": 4,
+          "finite_direct": 4,
+          "finite_fast": 4,
+          "max_abs_difference": 3.5527136788005009e-15,
+          "passed": true
+        },
+        "zero_denominator": {
+          "n": 6,
+          "J": 3,
+          "weight_rows": 4,
+          "finite_direct": 0,
+          "finite_fast": 0,
+          "max_abs_difference": 0,
+          "passed": true
+        },
+        "one_varying": {
+          "n": 6,
+          "J": 3,
+          "weight_rows": 4,
+          "finite_direct": 0,
+          "finite_fast": 0,
+          "max_abs_difference": 0,
+          "passed": true
+        },
+        "negative": {
+          "n": 4,
+          "J": 2,
+          "weight_rows": 4,
+          "finite_direct": 3,
+          "finite_fast": 3,
+          "max_abs_difference": 4.0856207306205761e-14,
+          "passed": true
+        },
+        "perfect": {
+          "n": 16,
+          "J": 3,
+          "weight_rows": 4,
+          "finite_direct": 4,
+          "finite_fast": 4,
+          "max_abs_difference": 8.8817841970012523e-16,
+          "passed": true
+        }
+      }
+    },
+    "direct_vs_fast_delete_one_numeric_parity": {
+      "passed": true,
+      "fixtures": {
+        "regular": {
+          "n": 50,
+          "finite_direct": 50,
+          "finite_fast": 50,
+          "max_abs_difference": 1.3877787807814457e-15,
+          "exact_equal": false,
+          "passed": true,
+          "direct_constant": false,
+          "fast_constant": false,
+          "direct_recheck": false
+        },
+        "tied": {
+          "n": 8,
+          "finite_direct": 8,
+          "finite_fast": 8,
+          "max_abs_difference": 4.9960036108132044e-16,
+          "exact_equal": false,
+          "passed": true,
+          "direct_constant": false,
+          "fast_constant": false,
+          "direct_recheck": false
+        },
+        "constant_item": {
+          "n": 50,
+          "finite_direct": 50,
+          "finite_fast": 50,
+          "max_abs_difference": 1.3877787807814457e-15,
+          "exact_equal": false,
+          "passed": true,
+          "direct_constant": false,
+          "fast_constant": false,
+          "direct_recheck": false
+        },
+        "zero_denominator": {
+          "n": 6,
+          "finite_direct": 0,
+          "finite_fast": 0,
+          "max_abs_difference": 0,
+          "exact_equal": false,
+          "passed": true,
+          "direct_constant": false,
+          "fast_constant": false,
+          "direct_recheck": false
+        },
+        "one_varying": {
+          "n": 6,
+          "finite_direct": 0,
+          "finite_fast": 0,
+          "max_abs_difference": 0,
+          "exact_equal": false,
+          "passed": true,
+          "direct_constant": false,
+          "fast_constant": false,
+          "direct_recheck": false
+        },
+        "negative": {
+          "n": 4,
+          "finite_direct": 3,
+          "finite_fast": 3,
+          "max_abs_difference": 0,
+          "exact_equal": false,
+          "passed": true,
+          "direct_constant": true,
+          "fast_constant": true,
+          "direct_recheck": false
+        },
+        "perfect": {
+          "n": 16,
+          "finite_direct": 16,
+          "finite_fast": 16,
+          "max_abs_difference": 0,
+          "exact_equal": false,
+          "passed": true,
+          "direct_constant": true,
+          "fast_constant": true,
+          "direct_recheck": true
+        }
+      }
+    },
+    "synthetic_endpoint_parity_regular": {
+      "passed": true,
+      "draw_recipe": "seq(-0.4,0.7,length.out=2000); algebra fixture, not random bootstrap draws",
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.24578943026530861,
+        "upper": 0.6978432456336936,
+        "interval_defined": true,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": 0.45098549943237076,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          0.14055094508365681,
+          0.99754535765553509
+        ],
+        "order_statistics": [
+          281.24000000000001,
+          1996.0899999999999
+        ],
+        "unrounded_order_statistics": [
+          281.24244111239727,
+          1996.0882606687258
+        ],
+        "extreme_order_statistic_flags": [
+          false,
+          false
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": [
+          [
+            0.94999999999999996,
+            281.24000000000001,
+            1996.0899999999999,
+            -0.24578943026530878,
+            0.6978432456336936
+          ]
+        ],
+        "warning_messages": [],
+        "error_message": "",
+        "backend_output": []
+      },
+      "max_endpoint_difference": 1.6653345369377348e-16
+    },
+    "synthetic_endpoint_parity_tied": {
+      "passed": true,
+      "draw_recipe": "seq(-0.4,0.7,length.out=2000); algebra fixture, not random bootstrap draws",
+      "wrapper": {
+        "point_estimate": 0,
+        "lower": -0.39006511508093855,
+        "upper": 0.62111320020901428,
+        "interval_defined": true,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": -0.34911896403597675,
+        "acceleration": 0.068041381743977156,
+        "adjusted_alpha": [
+          0.0095218636917268375,
+          0.92785696165068277
+        ],
+        "order_statistics": [
+          19.050000000000001,
+          1856.6400000000001
+        ],
+        "unrounded_order_statistics": [
+          19.053249247145402,
+          1856.6417802630162
+        ],
+        "extreme_order_statistic_flags": [
+          false,
+          false
+        ],
+        "defined_delete_one": 8,
+        "total_delete_one": 8,
+        "influence_sum_squares": 4.0016666666666607,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": [
+          [
+            0.94999999999999996,
+            19.050000000000001,
+            1856.6400000000001,
+            -0.39006511508093855,
+            0.62111320020901428
+          ]
+        ],
+        "warning_messages": [],
+        "error_message": "",
+        "backend_output": []
+      },
+      "max_endpoint_difference": 0
+    },
+    "synthetic_endpoint_parity_constant_item": {
+      "passed": true,
+      "draw_recipe": "seq(-0.4,0.7,length.out=2000); algebra fixture, not random bootstrap draws",
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.24578943026530861,
+        "upper": 0.6978432456336936,
+        "interval_defined": true,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": 0.45098549943237076,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          0.14055094508365681,
+          0.99754535765553509
+        ],
+        "order_statistics": [
+          281.24000000000001,
+          1996.0899999999999
+        ],
+        "unrounded_order_statistics": [
+          281.24244111239727,
+          1996.0882606687258
+        ],
+        "extreme_order_statistic_flags": [
+          false,
+          false
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": [
+          [
+            0.94999999999999996,
+            281.24000000000001,
+            1996.0899999999999,
+            -0.24578943026530878,
+            0.6978432456336936
+          ]
+        ],
+        "warning_messages": [],
+        "error_message": "",
+        "backend_output": []
+      },
+      "max_endpoint_difference": 1.6653345369377348e-16
+    },
+    "ordinary_frequency_endpoint_parity_regular": {
+      "passed": true,
+      "frequency_recipe": "One all-one count row; for each ordered pair i!=j replace count_i=0,count_j=2; then n*diag(n). Each row is an explicitly specified possible ordinary multinomial resample; no random draw or Monte Carlo sample was generated.",
+      "frequency_dimensions": [
+        2501,
+        50
+      ],
+      "all_row_totals": 50,
+      "finite_draws": 2451,
+      "max_weighted_H_difference": 1.0547118733938987e-15,
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": 0.28668478260869501,
+        "upper": 0.38271604938271542,
+        "interval_defined": true,
+        "status": "OK_WITH_UNDEFINED_DRAWS",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2451,
+        "total_draws": 2501,
+        "defined_fraction": 0.98000799680127948,
+        "z0": -0.18461735608463151,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          0.0089054757711692235,
+          0.94109261433142655
+        ],
+        "order_statistics": [
+          21.84,
+          2307.5599999999999
+        ],
+        "unrounded_order_statistics": [
+          21.836226590906936,
+          2307.5590903406578
+        ],
+        "extreme_order_statistic_flags": [
+          false,
+          false
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": [
+          [
+            0.94999999999999996,
+            21.84,
+            2307.5599999999999,
+            0.28668478260869501,
+            0.38271604938271542
+          ]
+        ],
+        "warning_messages": [],
+        "error_message": "",
+        "backend_output": []
+      },
+      "max_endpoint_difference": 0
+    },
+    "ordinary_frequency_endpoint_parity_tied": {
+      "passed": true,
+      "frequency_recipe": "One all-one count row; for each ordered pair i!=j replace count_i=0,count_j=2; then n*diag(n). Each row is an explicitly specified possible ordinary multinomial resample; no random draw or Monte Carlo sample was generated.",
+      "frequency_dimensions": [
+        65,
+        8
+      ],
+      "all_row_totals": 8,
+      "finite_draws": 57,
+      "max_weighted_H_difference": 0,
+      "wrapper": {
+        "point_estimate": 0,
+        "lower": -0.23076923076923078,
+        "upper": 0.030303030303030304,
+        "interval_defined": true,
+        "status": "OK_WITH_UNDEFINED_DRAWS",
+        "warning_messages": "extreme order statistics used as endpoints",
+        "error_message": "",
+        "defined_draws": 57,
+        "total_draws": 65,
+        "defined_fraction": 0.87692307692307692,
+        "z0": -0.68835688090542579,
+        "acceleration": 0.068041381743977156,
+        "adjusted_alpha": [
+          0.0016821724045949127,
+          0.75918801973471506
+        ],
+        "order_statistics": [
+          0.10000000000000001,
+          44.030000000000001
+        ],
+        "unrounded_order_statistics": [
+          0.097565999466504932,
+          44.032905144613473
+        ],
+        "extreme_order_statistic_flags": [
+          true,
+          false
+        ],
+        "defined_delete_one": 8,
+        "total_delete_one": 8,
+        "influence_sum_squares": 4.0016666666666607,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": [
+          [
+            0.94999999999999996,
+            0.10000000000000001,
+            44.030000000000001,
+            -0.23076923076923078,
+            0.030303030303030304
+          ]
+        ],
+        "warning_messages": "extreme order statistics used as endpoints",
+        "error_message": "",
+        "backend_output": []
+      },
+      "max_endpoint_difference": 0
+    },
+    "tied_margin_fixture_no_refusal_below_90_percent": {
+      "passed": true,
+      "equal_margins": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "wrapper": {
+        "point_estimate": 0,
+        "lower": -0.23076923076923078,
+        "upper": 0.030303030303030304,
+        "interval_defined": true,
+        "status": "OK_WITH_UNDEFINED_DRAWS",
+        "warning_messages": "extreme order statistics used as endpoints",
+        "error_message": "",
+        "defined_draws": 57,
+        "total_draws": 65,
+        "defined_fraction": 0.87692307692307692,
+        "z0": -0.68835688090542579,
+        "acceleration": 0.068041381743977156,
+        "adjusted_alpha": [
+          0.0016821724045949127,
+          0.75918801973471506
+        ],
+        "order_statistics": [
+          0.10000000000000001,
+          44.030000000000001
+        ],
+        "unrounded_order_statistics": [
+          0.097565999466504932,
+          44.032905144613473
+        ],
+        "extreme_order_statistic_flags": [
+          true,
+          false
+        ],
+        "defined_delete_one": 8,
+        "total_delete_one": 8,
+        "influence_sum_squares": 4.0016666666666607,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      }
+    },
+    "strict_less_bias_correction": {
+      "passed": true,
+      "draw_recipe": "70 linearly spaced values strictly below point; 40 exact point ties; 90 linearly spaced values strictly above point",
+      "strict_z0": -0.38532046640756762,
+      "half_tie_z0": -0.12566134685507399,
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.058350658350659168,
+        "upper": 0.4917058301414779,
+        "interval_defined": true,
+        "status": "OK_WITH_WARNINGS",
+        "warning_messages": "extreme order statistics used as endpoints",
+        "error_message": "",
+        "defined_draws": 200,
+        "total_draws": 200,
+        "defined_fraction": 1,
+        "z0": -0.38532046640756762,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          0.0027270197306061769,
+          0.87865090555368786
+        ],
+        "order_statistics": [
+          0.55000000000000004,
+          176.61000000000001
+        ],
+        "unrounded_order_statistics": [
+          0.54813096585184151,
+          176.60883201629125
+        ],
+        "extreme_order_statistic_flags": [
+          true,
+          false
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      }
+    },
+    "normal_quantile_interpolation_not_type8": {
+      "passed": true,
+      "boot_endpoints": [
+        -0.24578943026530861,
+        0.6978432456336936
+      ],
+      "boot_norm_inter": [
+        [
+          281.24000000000001,
+          -0.24578943026530878
+        ],
+        [
+          1996.0899999999999,
+          0.6978432456336936
+        ]
+      ],
+      "type8_endpoints": [
+        -0.2456576882455016,
+        0.69766494254126288
+      ],
+      "max_type8_difference": 0.00017830309243072051
+    },
+    "zero_acceleration_with_positive_variance_valid": {
+      "passed": true,
+      "delete_one_recipe": "rep(c(-1,1),25), synthetic influence algebra fixture",
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.24085830749100881,
+        "upper": 0.69822241191946688,
+        "interval_defined": true,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": 0.45098549943237076,
+        "acceleration": 0,
+        "adjusted_alpha": [
+          0.14502932013636941,
+          0.99789468363593226
+        ],
+        "order_statistics": [
+          290.19999999999999,
+          1996.79
+        ],
+        "unrounded_order_statistics": [
+          290.2036695928752,
+          1996.7872619555005
+        ],
+        "extreme_order_statistic_flags": [
+          false,
+          false
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 120050,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": [
+          [
+            0.94999999999999996,
+            290.19999999999999,
+            1996.79,
+            -0.24085830749100881,
+            0.69822241191946688
+          ]
+        ],
+        "warning_messages": [],
+        "error_message": "",
+        "backend_output": []
+      }
+    },
+    "all_zero_influence_fails_actual_backend": {
+      "passed": true,
+      "delete_one_recipe": "rep(0,50), synthetic influence algebra fixture",
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'a' is NA",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": 0.45098549943237076,
+        "acceleration": null,
+        "adjusted_alpha": [
+          null,
+          null
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          null,
+          null
+        ],
+        "extreme_order_statistic_flags": [
+          null,
+          null
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 0,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": true,
+        "bca_failure_reason": "DEGENERATE_ACCELERATION",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": null,
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'a' is NA",
+        "backend_output": []
+      }
+    },
+    "nonfinite_direct_delete_one_fails_actual_backend": {
+      "passed": true,
+      "draw_recipe": "seq(-5,-1,length.out=2000), algebra fixture bracketing the negative point to expose the acceleration stage",
+      "direct_delete_one": [
+        null,
+        -2,
+        -2,
+        -2
+      ],
+      "wrapper": {
+        "point_estimate": -3,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'a' is NA",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": 0,
+        "acceleration": null,
+        "adjusted_alpha": [
+          null,
+          null
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          null,
+          null
+        ],
+        "extreme_order_statistic_flags": [
+          null,
+          null
+        ],
+        "defined_delete_one": 3,
+        "total_delete_one": 4,
+        "influence_sum_squares": null,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": true,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "NONFINITE_DELETE_ONE",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": null,
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'a' is NA",
+        "backend_output": []
+      }
+    },
+    "undefined_point_zero_denominator": {
+      "passed": true,
+      "wrapper": {
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "The point H estimate is nonfinite",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": null,
+        "acceleration": null,
+        "adjusted_alpha": [
+          null,
+          null
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          null,
+          null
+        ],
+        "extreme_order_statistic_flags": [
+          null,
+          null
+        ],
+        "defined_delete_one": null,
+        "total_delete_one": null,
+        "influence_sum_squares": null,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": null,
+        "infinite_z0": null,
+        "degenerate_acceleration": null,
+        "bca_failure_reason": "UNDEFINED_POINT",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      }
+    },
+    "undefined_point_one_varying": {
+      "passed": true,
+      "wrapper": {
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "The point H estimate is nonfinite",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": null,
+        "acceleration": null,
+        "adjusted_alpha": [
+          null,
+          null
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          null,
+          null
+        ],
+        "extreme_order_statistic_flags": [
+          null,
+          null
+        ],
+        "defined_delete_one": null,
+        "total_delete_one": null,
+        "influence_sum_squares": null,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": null,
+        "infinite_z0": null,
+        "degenerate_acceleration": null,
+        "bca_failure_reason": "UNDEFINED_POINT",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      }
+    },
+    "constant_draw_refusal_preserved": {
+      "passed": true,
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "[1] \"All values of t are equal to  0.2 \\n Cannot calculate confidence intervals\"",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": null,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          null,
+          null
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          null,
+          null
+        ],
+        "extreme_order_statistic_flags": [
+          null,
+          null
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": true,
+        "nonfinite_delete_one": false,
+        "infinite_z0": true,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "CONSTANT_BOOTSTRAP",
+        "backend_constant_refusal": true,
+        "backend_output": "[1] \"All values of t are equal to  0.2 \\n Cannot calculate confidence intervals\""
+      },
+      "direct_boot_ci": {
+        "bca": null,
+        "warning_messages": [],
+        "error_message": "",
+        "backend_output": "[1] \"All values of t are equal to  0.2 \\n Cannot calculate confidence intervals\""
+      }
+    },
+    "infinite_z0_all_below": {
+      "passed": true,
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'w' is infinite",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": null,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          null,
+          null
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          null,
+          null
+        ],
+        "extreme_order_statistic_flags": [
+          null,
+          null
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": true,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "INFINITE_Z0",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": null,
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'w' is infinite",
+        "backend_output": []
+      }
+    },
+    "infinite_z0_all_above": {
+      "passed": true,
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'w' is infinite",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": null,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          null,
+          null
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          null,
+          null
+        ],
+        "extreme_order_statistic_flags": [
+          null,
+          null
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": true,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "INFINITE_Z0",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": null,
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'w' is infinite",
+        "backend_output": []
+      }
+    },
+    "actual_extreme_warning_and_flags": {
+      "passed": true,
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.28369613695351487,
+        "upper": 0.69999999999999996,
+        "interval_defined": true,
+        "status": "OK_WITH_WARNINGS",
+        "warning_messages": "extreme order statistics used as endpoints",
+        "error_message": "",
+        "defined_draws": 10,
+        "total_draws": 10,
+        "defined_fraction": 1,
+        "z0": 0.52440051270804067,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          0.17641321754156258,
+          0.99844554376116867
+        ],
+        "order_statistics": [
+          1.9399999999999999,
+          10.98
+        ],
+        "unrounded_order_statistics": [
+          1.9405453929571883,
+          10.982900981372856
+        ],
+        "extreme_order_statistic_flags": [
+          false,
+          true
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": [
+          [
+            0.94999999999999996,
+            1.9399999999999999,
+            10.98,
+            -0.28369613695351503,
+            0.69999999999999996
+          ]
+        ],
+        "warning_messages": "extreme order statistics used as endpoints",
+        "error_message": "",
+        "backend_output": []
+      }
+    },
+    "no_finite_draw_error_preserved": {
+      "passed": true,
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "missing value where TRUE/FALSE needed",
+        "defined_draws": 0,
+        "total_draws": 10,
+        "defined_fraction": 0,
+        "z0": null,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          null,
+          null
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          null,
+          null
+        ],
+        "extreme_order_statistic_flags": [
+          null,
+          null
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": null,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "BOOT_BACKEND_ERROR",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": null,
+        "warning_messages": [],
+        "error_message": "missing value where TRUE/FALSE needed",
+        "backend_output": []
+      }
+    },
+    "unexpected_nonfinite_backend_error_not_erased": {
+      "passed": true,
+      "note": "boot.ci checks const(t) before its finite filter. Inf can induce an actual early error; this behavior is preserved.",
+      "wrapper": {
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "missing value where TRUE/FALSE needed",
+        "defined_draws": 50,
+        "total_draws": 54,
+        "defined_fraction": 0.92592592592592593,
+        "z0": 0.4676987991145084,
+        "acceleration": -0.0086062244681925533,
+        "adjusted_alpha": [
+          0.14824719770865469,
+          0.99778415382618779
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          7.560607083141389,
+          50.886991845135576
+        ],
+        "extreme_order_statistic_flags": [
+          false,
+          true
+        ],
+        "defined_delete_one": 50,
+        "total_delete_one": 50,
+        "influence_sum_squares": 37.823014885745145,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": false,
+        "bca_failure_reason": "BOOT_BACKEND_ERROR",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": null,
+        "warning_messages": [],
+        "error_message": "missing value where TRUE/FALSE needed",
+        "backend_output": []
+      }
+    },
+    "perfect_direct_delete_one_degenerate_backend_failure": {
+      "passed": true,
+      "wrapper": {
+        "point_estimate": 1,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'a' is NA",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "defined_fraction": 1,
+        "z0": 0,
+        "acceleration": null,
+        "adjusted_alpha": [
+          null,
+          null
+        ],
+        "order_statistics": [
+          null,
+          null
+        ],
+        "unrounded_order_statistics": [
+          null,
+          null
+        ],
+        "extreme_order_statistic_flags": [
+          null,
+          null
+        ],
+        "defined_delete_one": 16,
+        "total_delete_one": 16,
+        "influence_sum_squares": 0,
+        "constant_finite_draws": false,
+        "nonfinite_delete_one": false,
+        "infinite_z0": false,
+        "degenerate_acceleration": true,
+        "bca_failure_reason": "DEGENERATE_ACCELERATION",
+        "backend_constant_refusal": false,
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "bca": null,
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'a' is NA",
+        "backend_output": []
+      }
+    },
+    "no_rng_state_created_or_changed": {
+      "passed": true,
+      "seed_existed_before": false,
+      "seed_exists_after": false
+    },
+    "perfect_default_delete_one_direct_recheck": {
+      "passed": true,
+      "draw_recipe": "seq(.8,1.2,length.out=2000), algebra fixture bracketing H=1 to expose genuine degenerate acceleration",
+      "common_helper_direct_recheck": true,
+      "direct_unique": 1,
+      "fast_unique": 1,
+      "wrapper": {
+        "point_estimate": 1,
+        "lower": null,
+        "upper": null,
+        "interval_defined": false,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'a' is NA",
+        "defined_draws": 2000,
+        "total_draws": 2000,
+        "z0": 0,
+        "acceleration": null,
+        "defined_delete_one": 16,
+        "total_delete_one": 16,
+        "influence_sum_squares": 0,
+        "delete_one_source": "v4_delete_one_H",
+        "delete_one_direct_recheck": true,
+        "degenerate_acceleration": true,
+        "bca_failure_reason": "DEGENERATE_ACCELERATION",
+        "backend_output": []
+      },
+      "direct_boot_ci": {
+        "error_message": "estimated adjustment 'a' is NA",
+        "warning_messages": [],
+        "backend_output": []
+      }
+    }
+  },
+  "common_helper_boundary_note": {
+    "needs_root_stabilization": false,
+    "fixture": "perfect",
+    "explanation": "The stabilized common helper recomputes arithmetically near-constant fast deletions with direct v4_h_state. Its direct_recheck attribute is preserved by the BCa result. Exact H=1 deletions now fail the actual boot backend because L is exactly all zero; no BCa influence tolerance or refusal screen was introduced.",
+    "direct_unique": 1,
+    "fast_unique": 1,
+    "direct_recheck": true
+  },
+  "smoke_command": "Rscript -e 'E <- \"codebase/research/v4/revision-study\"; source(file.path(E,\"R/method-interface.R\")); source(file.path(E,\"tests/fixtures/binary-fixtures.R\")); source(file.path(E,\"R/npb-bca.R\")); z <- v4_npb_bca(v4_fixtures$X$tied, v4_fixtures$synthetic_draws); stopifnot(z$interval_defined, z$method_id == \"V4-NPB-BCA-BOOT-v1\")'"
+}

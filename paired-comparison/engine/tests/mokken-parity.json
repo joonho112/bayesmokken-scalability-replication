@@ -1,0 +1,940 @@
+{
+  "schema_version": "paperA-v4-mokken-parity-1",
+  "step": "Phase4-Step4.2",
+  "status": "PASS",
+  "generated_utc": "2026-10-06T11:15:58Z",
+  "package_versions": {
+    "R": "4.6.0",
+    "mokken": "3.1.2",
+    "jsonlite": "2.0.0",
+    "digest": "0.6.39"
+  },
+  "source_sha256": "b118e89ab126b1de6abee4d671c58bd8bb45dde2386052b51b338767e4a2685b",
+  "module_sha256": "a0ce610596e6b342d5137712d12ee8e0cc23c74fdde7598f5ad996f1e4fb709f",
+  "scope": {
+    "fixed_fixture_count": 7,
+    "sampling_performed": false,
+    "bootstrap_draws": 0,
+    "RNG_state_unchanged": true,
+    "cloud_called": false,
+    "endpoint_clipping": false
+  },
+  "valid_numeric_route": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+  "source_verification": {
+    "numeric_ci_RP_expression": "ci.H <- data.frame(Lower = 1 - exp(gH - qnorm((1 - ci)/2) * sqrt(VgH)), \n    Upper = 1 - exp(gH + qnorm((1 - ci)/2) * sqrt(VgH)))",
+    "description": "Installed coefH source only assigns gHij/VgHij, gHi/VgHi, gH/VgH inside nice.output=TRUE RP branch; its nice.output=FALSE computeCI branch references these variables before assignment and unconditionally uses RP algebra for either type.ci.",
+    "SE_crosscheck": "Independent binary ratio influence functions; minimum derivative uses each item at strictly ordered margins and the average of two orders at a sample tie, matching installed mokken::weights. This is fixed-fixture SE parity, not a validity or coverage theorem."
+  },
+  "tolerances": {
+    "point_absolute": 9.9999999999999998e-13,
+    "SE_absolute": 9.9999999999999998e-13,
+    "endpoint_absolute": 9.9999999999999998e-13
+  },
+  "summary": {
+    "max_point_abs_error": 8.3266726846886741e-16,
+    "max_independent_SE_abs_error": 4.163336342344337e-17,
+    "max_adapter_SE_abs_error": 0,
+    "max_SE_vs_covH_abs_error": 0,
+    "max_Wald_source_formula_abs_error": 0,
+    "max_RP_source_formula_abs_error": 0,
+    "valid_numeric_fixture_count": 4,
+    "WB_display_matches": 4,
+    "finite_RP_display_matches": 3,
+    "numeric_ci_undefined_gHij_calls": 8,
+    "boolean_ci_undefined_gHij_calls": 2
+  },
+  "boolean_ci_TRUE_probe": {
+    "WB": {
+      "warnings": "ci requires values between 0 and 1, ci is set to default value ci = .95.",
+      "error_message": "object 'gHij' not found"
+    },
+    "RP": {
+      "warnings": "ci requires values between 0 and 1, ci is set to default value ci = .95.",
+      "error_message": "object 'gHij' not found"
+    }
+  },
+  "fixtures": {
+    "regular": {
+      "n": 50,
+      "J": 3,
+      "common_state": {
+        "H": 0.34164934164934085,
+        "B": 0.57719999999999982,
+        "status": "OK",
+        "minimum_marginal_gap": 0.080000000000000071
+      },
+      "valid_numeric_route": {
+        "warnings": [],
+        "error_message": ""
+      },
+      "numeric_ci_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": "object 'gHij' not found"
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": "object 'gHij' not found"
+        }
+      },
+      "rounded_display_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": ""
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": ""
+        }
+      },
+      "comparison": {
+        "package_H": 0.34164934164934169,
+        "package_SE": 0.11925375131300721,
+        "independent_binary_IF_SE": 0.11925375131300725,
+        "point_abs_error": 8.3266726846886741e-16,
+        "SE_abs_error": 4.163336342344337e-17,
+        "adapter_SE_abs_error": 0,
+        "SE_vs_covH_abs_error": 0,
+        "wald_source_formula_abs_error": 0,
+        "rp_source_formula_abs_error": 0,
+        "wald_rounded_display_match": true,
+        "rp_rounded_display_match": true,
+        "RP_source_raw_endpoint_text": ["0.0610465372443697", "0.538395025373534"],
+        "package_WB_scale_display": ["  0.342", "(0.119)", "[0.108, 0.575]"],
+        "package_RP_scale_display": ["  0.342", "(0.119)", "[0.061, 0.538]"]
+      },
+      "results": {
+        "wald": {
+          "method_id": "V4-MOKKEN-WALD-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": 0.34164934164934085,
+          "lower": 0.10791628405455145,
+          "upper": 0.57538239924413193,
+          "interval_defined": true,
+          "status": "OK",
+          "warning_messages": [],
+          "error_message": "",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0.0010000000000000009,
+          "interval_length": 0.46746611518958048,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.57719999999999982,
+          "n": 50,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "OK",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": 0.34164934164934169,
+          "analytic_se": 0.11925375131300721,
+          "point_parity_abs_error": 8.3266726846886741e-16,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": 9.9999999999999998e-13,
+          "point_parity_within_tolerance": true,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0.0010000000000000009,
+            "endpoint_seconds": 0
+          }
+        },
+        "rp": {
+          "method_id": "V4-MOKKEN-RP-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": 0.34164934164934085,
+          "lower": 0.061046537244369703,
+          "upper": 0.5383950253735339,
+          "interval_defined": true,
+          "status": "OK",
+          "warning_messages": [],
+          "error_message": "",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0.0010000000000000009,
+          "interval_length": 0.47734848812916419,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.57719999999999982,
+          "n": 50,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "OK",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": 0.34164934164934169,
+          "analytic_se": 0.11925375131300721,
+          "point_parity_abs_error": 8.3266726846886741e-16,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": 9.9999999999999998e-13,
+          "point_parity_within_tolerance": true,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0.0010000000000000009,
+            "endpoint_seconds": 0
+          },
+          "raw_transform_lower": 0.061046537244369703,
+          "raw_transform_upper": 0.5383950253735339
+        }
+      }
+    },
+    "tied": {
+      "n": 8,
+      "J": 3,
+      "common_state": {
+        "H": 0,
+        "B": 0.75,
+        "status": "OK",
+        "minimum_marginal_gap": 0
+      },
+      "valid_numeric_route": {
+        "warnings": [],
+        "error_message": ""
+      },
+      "numeric_ci_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": "object 'gHij' not found"
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": "object 'gHij' not found"
+        }
+      },
+      "rounded_display_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": ""
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": ""
+        }
+      },
+      "comparison": {
+        "package_H": 0,
+        "package_SE": 0.20412414523193151,
+        "independent_binary_IF_SE": 0.20412414523193151,
+        "point_abs_error": 0,
+        "SE_abs_error": 0,
+        "adapter_SE_abs_error": 0,
+        "SE_vs_covH_abs_error": 0,
+        "wald_source_formula_abs_error": 0,
+        "rp_source_formula_abs_error": 0,
+        "wald_rounded_display_match": true,
+        "rp_rounded_display_match": true,
+        "RP_source_raw_endpoint_text": ["-0.491938040388637", "0.329730878274604"],
+        "package_WB_scale_display": ["  0.000", "(0.204)", "[-0.400, 0.400]"],
+        "package_RP_scale_display": ["  0.000", "(0.204)", "[-0.492, 0.330]"]
+      },
+      "results": {
+        "wald": {
+          "method_id": "V4-MOKKEN-WALD-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": 0,
+          "lower": -0.40007597302960901,
+          "upper": 0.40007597302960901,
+          "interval_defined": true,
+          "status": "OK",
+          "warning_messages": [],
+          "error_message": "",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0.0040000000000000036,
+          "interval_length": 0.80015194605921802,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.75,
+          "n": 8,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "OK",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": 0,
+          "analytic_se": 0.20412414523193151,
+          "point_parity_abs_error": 0,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": 9.9999999999999998e-13,
+          "point_parity_within_tolerance": true,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0.0020000000000000018,
+            "package_coefH_seconds": 0.0020000000000000018,
+            "endpoint_seconds": 0
+          }
+        },
+        "rp": {
+          "method_id": "V4-MOKKEN-RP-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": 0,
+          "lower": -0.49193804038863709,
+          "upper": 0.32973087827460412,
+          "interval_defined": true,
+          "status": "OK",
+          "warning_messages": [],
+          "error_message": "",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0.0040000000000000036,
+          "interval_length": 0.82166891866324121,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.75,
+          "n": 8,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "OK",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": 0,
+          "analytic_se": 0.20412414523193151,
+          "point_parity_abs_error": 0,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": 9.9999999999999998e-13,
+          "point_parity_within_tolerance": true,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0.0020000000000000018,
+            "package_coefH_seconds": 0.0020000000000000018,
+            "endpoint_seconds": 0
+          },
+          "raw_transform_lower": -0.49193804038863709,
+          "raw_transform_upper": 0.32973087827460412
+        }
+      }
+    },
+    "constant_item": {
+      "n": 50,
+      "J": 4,
+      "common_state": {
+        "H": 0.34164934164934085,
+        "B": 0.57719999999999982,
+        "status": "OK",
+        "minimum_marginal_gap": 0.080000000000000071
+      },
+      "valid_numeric_route": {
+        "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+        "error_message": "One or more variables have zero variance"
+      },
+      "numeric_ci_routes": {
+        "WB": {
+          "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance"
+        },
+        "RP": {
+          "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance"
+        }
+      },
+      "rounded_display_routes": {
+        "WB": {
+          "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance"
+        },
+        "RP": {
+          "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance"
+        }
+      },
+      "comparison": [],
+      "results": {
+        "wald": {
+          "method_id": "V4-MOKKEN-WALD-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": 0.34164934164934085,
+          "lower": null,
+          "upper": null,
+          "interval_defined": false,
+          "status": "PACKAGE_ERROR",
+          "warning_messages": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0,
+          "interval_length": null,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.57719999999999982,
+          "n": 50,
+          "J": 4,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "PACKAGE_ERROR",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": null,
+          "analytic_se": null,
+          "point_parity_abs_error": null,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": null,
+          "point_parity_within_tolerance": null,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0,
+            "endpoint_seconds": 0
+          }
+        },
+        "rp": {
+          "method_id": "V4-MOKKEN-RP-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": 0.34164934164934085,
+          "lower": null,
+          "upper": null,
+          "interval_defined": false,
+          "status": "PACKAGE_ERROR",
+          "warning_messages": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0,
+          "interval_length": null,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.57719999999999982,
+          "n": 50,
+          "J": 4,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "PACKAGE_ERROR",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": null,
+          "analytic_se": null,
+          "point_parity_abs_error": null,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": null,
+          "point_parity_within_tolerance": null,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0,
+            "endpoint_seconds": 0
+          }
+        }
+      }
+    },
+    "zero_denominator": {
+      "n": 6,
+      "J": 3,
+      "common_state": {
+        "H": null,
+        "B": 0,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "minimum_marginal_gap": 0
+      },
+      "valid_numeric_route": {
+        "warnings": [],
+        "error_message": "dim(X) must have a positive length"
+      },
+      "numeric_ci_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": "dim(X) must have a positive length"
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": "dim(X) must have a positive length"
+        }
+      },
+      "rounded_display_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": "dim(X) must have a positive length"
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": "dim(X) must have a positive length"
+        }
+      },
+      "comparison": [],
+      "results": {
+        "wald": {
+          "method_id": "V4-MOKKEN-WALD-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": null,
+          "lower": null,
+          "upper": null,
+          "interval_defined": false,
+          "status": "UNDEFINED_POINT_ESTIMATE",
+          "warning_messages": [],
+          "error_message": "dim(X) must have a positive length",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0,
+          "interval_length": null,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0,
+          "n": 6,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "UNDEFINED_POINT_ESTIMATE",
+          "backend_status": "PACKAGE_ERROR",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": null,
+          "analytic_se": null,
+          "point_parity_abs_error": null,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": null,
+          "point_parity_within_tolerance": null,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0,
+            "endpoint_seconds": 0
+          }
+        },
+        "rp": {
+          "method_id": "V4-MOKKEN-RP-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": null,
+          "lower": null,
+          "upper": null,
+          "interval_defined": false,
+          "status": "UNDEFINED_POINT_ESTIMATE",
+          "warning_messages": [],
+          "error_message": "dim(X) must have a positive length",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0,
+          "interval_length": null,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0,
+          "n": 6,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "UNDEFINED_POINT_ESTIMATE",
+          "backend_status": "PACKAGE_ERROR",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": null,
+          "analytic_se": null,
+          "point_parity_abs_error": null,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": null,
+          "point_parity_within_tolerance": null,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0,
+            "endpoint_seconds": 0
+          }
+        }
+      }
+    },
+    "one_varying": {
+      "n": 6,
+      "J": 3,
+      "common_state": {
+        "H": null,
+        "B": -1.1102230246251565e-16,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "minimum_marginal_gap": 0.5
+      },
+      "valid_numeric_route": {
+        "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+        "error_message": "One or more variables have zero variance"
+      },
+      "numeric_ci_routes": {
+        "WB": {
+          "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance"
+        },
+        "RP": {
+          "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance"
+        }
+      },
+      "rounded_display_routes": {
+        "WB": {
+          "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance"
+        },
+        "RP": {
+          "warnings": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance"
+        }
+      },
+      "comparison": [],
+      "results": {
+        "wald": {
+          "method_id": "V4-MOKKEN-WALD-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": null,
+          "lower": null,
+          "upper": null,
+          "interval_defined": false,
+          "status": "UNDEFINED_POINT_ESTIMATE",
+          "warning_messages": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0,
+          "interval_length": null,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": -1.1102230246251565e-16,
+          "n": 6,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "UNDEFINED_POINT_ESTIMATE",
+          "backend_status": "PACKAGE_ERROR",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": null,
+          "analytic_se": null,
+          "point_parity_abs_error": null,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": null,
+          "point_parity_within_tolerance": null,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0,
+            "endpoint_seconds": 0
+          }
+        },
+        "rp": {
+          "method_id": "V4-MOKKEN-RP-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": null,
+          "lower": null,
+          "upper": null,
+          "interval_defined": false,
+          "status": "UNDEFINED_POINT_ESTIMATE",
+          "warning_messages": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+          "error_message": "One or more variables have zero variance",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0,
+          "interval_length": null,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": -1.1102230246251565e-16,
+          "n": 6,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "UNDEFINED_POINT_ESTIMATE",
+          "backend_status": "PACKAGE_ERROR",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": null,
+          "analytic_se": null,
+          "point_parity_abs_error": null,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": null,
+          "point_parity_within_tolerance": null,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0,
+            "endpoint_seconds": 0
+          }
+        }
+      }
+    },
+    "negative": {
+      "n": 4,
+      "J": 2,
+      "common_state": {
+        "H": -3,
+        "B": 0.0625,
+        "status": "OK",
+        "minimum_marginal_gap": 0.5
+      },
+      "valid_numeric_route": {
+        "warnings": [],
+        "error_message": ""
+      },
+      "numeric_ci_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": "object 'gHij' not found"
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": "object 'gHij' not found"
+        }
+      },
+      "rounded_display_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": ""
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": ""
+        }
+      },
+      "comparison": {
+        "package_H": -3,
+        "package_SE": 3.4641016151377544,
+        "independent_binary_IF_SE": 3.4641016151377544,
+        "point_abs_error": 0,
+        "SE_abs_error": 0,
+        "adapter_SE_abs_error": 0,
+        "SE_vs_covH_abs_error": 0,
+        "wald_source_formula_abs_error": 0,
+        "rp_source_formula_abs_error": 0,
+        "wald_rounded_display_match": true,
+        "rp_rounded_display_match": true,
+        "RP_source_raw_endpoint_text": ["-20.8384671338421", "0.267347845343709"],
+        "package_WB_scale_display": [" -3.000", "(3.464)", "[-9.790, 3.790]"],
+        "package_RP_scale_display": [" -3.000", "(3.464)", "[-20.838, 0.267]"]
+      },
+      "results": {
+        "wald": {
+          "method_id": "V4-MOKKEN-WALD-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": -3,
+          "lower": -9.7895144044570266,
+          "upper": 3.7895144044570275,
+          "interval_defined": true,
+          "status": "OK",
+          "warning_messages": [],
+          "error_message": "",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0,
+          "interval_length": 13.579028808914053,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.0625,
+          "n": 4,
+          "J": 2,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "OK",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": -3,
+          "analytic_se": 3.4641016151377544,
+          "point_parity_abs_error": 0,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": 3.0000000000000001e-12,
+          "point_parity_within_tolerance": true,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0,
+            "endpoint_seconds": 0
+          }
+        },
+        "rp": {
+          "method_id": "V4-MOKKEN-RP-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": -3,
+          "lower": -20.838467133842084,
+          "upper": 0.26734784534370903,
+          "interval_defined": true,
+          "status": "OK",
+          "warning_messages": [],
+          "error_message": "",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0,
+          "interval_length": 21.105814979185794,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.0625,
+          "n": 4,
+          "J": 2,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "OK",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": -3,
+          "analytic_se": 3.4641016151377544,
+          "point_parity_abs_error": 0,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": 3.0000000000000001e-12,
+          "point_parity_within_tolerance": true,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0,
+            "endpoint_seconds": 0
+          },
+          "raw_transform_lower": -20.838467133842084,
+          "raw_transform_upper": 0.26734784534370903
+        }
+      }
+    },
+    "perfect": {
+      "n": 16,
+      "J": 3,
+      "common_state": {
+        "H": 1,
+        "B": 0.75,
+        "status": "OK",
+        "minimum_marginal_gap": 0
+      },
+      "valid_numeric_route": {
+        "warnings": [],
+        "error_message": ""
+      },
+      "numeric_ci_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": "object 'gHij' not found"
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": "object 'gHij' not found"
+        }
+      },
+      "rounded_display_routes": {
+        "WB": {
+          "warnings": [],
+          "error_message": ""
+        },
+        "RP": {
+          "warnings": [],
+          "error_message": ""
+        }
+      },
+      "comparison": {
+        "package_H": 1,
+        "package_SE": 2.0833333333333238e-82,
+        "independent_binary_IF_SE": 0,
+        "point_abs_error": 0,
+        "SE_abs_error": 2.0833333333333238e-82,
+        "adapter_SE_abs_error": 0,
+        "SE_vs_covH_abs_error": 0,
+        "wald_source_formula_abs_error": 0,
+        "rp_source_formula_abs_error": null,
+        "wald_rounded_display_match": true,
+        "rp_rounded_display_match": false,
+        "RP_source_raw_endpoint_text": ["NaN", "1"],
+        "package_WB_scale_display": ["  1.000", "(0.000)", "[1.000, 1.000]"],
+        "package_RP_scale_display": ["  1.000", "(0.000)", "[ NaN, 1.000]"]
+      },
+      "results": {
+        "wald": {
+          "method_id": "V4-MOKKEN-WALD-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": 1,
+          "lower": 1,
+          "upper": 1,
+          "interval_defined": true,
+          "status": "OK",
+          "warning_messages": [],
+          "error_message": "",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0.0020000000000000018,
+          "interval_length": 0,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.75,
+          "n": 16,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "OK",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": 1,
+          "analytic_se": 2.0833333333333238e-82,
+          "point_parity_abs_error": 0,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": 9.9999999999999998e-13,
+          "point_parity_within_tolerance": true,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0.0020000000000000018,
+            "endpoint_seconds": 0
+          }
+        },
+        "rp": {
+          "method_id": "V4-MOKKEN-RP-v1",
+          "engine_id": "paperA-v4-binary-engine-1",
+          "point_estimate": 1,
+          "lower": null,
+          "upper": null,
+          "interval_defined": false,
+          "status": "RP_TRANSFORM_UNDEFINED",
+          "warning_messages": [],
+          "error_message": "RP log transform requires package H < 1",
+          "defined_draws": 0,
+          "total_draws": 0,
+          "runtime_seconds": 0.0020000000000000018,
+          "interval_length": null,
+          "package_versions": {
+            "R": "4.6.0",
+            "mokken": "3.1.2"
+          },
+          "denominator_mass": 0.75,
+          "n": 16,
+          "J": 3,
+          "near_zero_denominator": false,
+          "common_point_status": "OK",
+          "backend_status": "OK",
+          "backend_call": "mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)",
+          "backend_H": 1,
+          "analytic_se": 2.0833333333333238e-82,
+          "point_parity_abs_error": 0,
+          "point_parity_tolerance": 9.9999999999999998e-13,
+          "point_parity_rule": "RELATIVE_SCALE_DIAGNOSTIC_NO_ADDED_INTERVAL_REFUSAL",
+          "point_parity_absolute_tolerance": 9.9999999999999998e-13,
+          "point_parity_within_tolerance": true,
+          "confidence_level": 0.94999999999999996,
+          "component_runtime": {
+            "input_and_common_state_seconds": 0,
+            "package_coefH_seconds": 0.0020000000000000018,
+            "endpoint_seconds": 0
+          },
+          "raw_transform_lower": null,
+          "raw_transform_upper": 1
+        }
+      }
+    }
+  },
+  "boundary_notes": {
+    "perfect": "Actual package H=1, se.H=2.0833333333333238e-82 from internal epsilon regularization. Retain numeric Wald [1,1], with no extra zero-variance refusal. Actual displayed RP is [ NaN, 1.000]; record RP_TRANSFORM_UNDEFINED and raw transform [NaN,1], with no projection or substitution.",
+    "constant_item": "Finite common functional H; preserve genuine package category warning and One or more variables have zero variance error as PACKAGE_ERROR.",
+    "undefined_points": "zero_denominator and one_varying have primary UNDEFINED_POINT_ESTIMATE and preserve actual backend_status=PACKAGE_ERROR, warnings, and backend error.",
+    "point_parity": "Scale-aware arithmetic diagnostic only; never an added refusal. Large negative complementary fixtures are independently verified in test-comparators.R."
+  },
+  "verification": "Installed source AST RP numeric expression evaluated independently, numeric H/SE compared with direct package call and ratio influence-function SE, displayed CI compared at package rounding precision, and genuine warnings/errors compared verbatim. Fixed fixtures only; no seed, sample, bootstrap, or cloud execution.",
+  "verification_r_source": "\nsource('R/method-interface.R')\nsource('R/mokken-wald.R')\nsource('tests/fixtures/binary-fixtures.R')\nrng_exists_before <- exists('.Random.seed', envir=.GlobalEnv, inherits=FALSE)\nrng_before <- if (rng_exists_before) get('.Random.seed', envir=.GlobalEnv) else NULL\ncoef_source <- getFromNamespace('coefH', 'mokken')\nassignments_to <- function(expr, target) {\n  found <- list()\n  if (is.call(expr) && identical(expr[[1L]], as.name('<-')) &&\n      identical(expr[[2L]], as.name(target))) found <- list(expr)\n  if (is.call(expr) || is.expression(expr)) {\n    parts <- as.list(expr)\n    for (i in seq_along(parts)) {\n      if (identical(parts[[i]], quote(expr=))) next\n      found <- c(found, assignments_to(parts[[i]], target))\n    }\n  }\n  found\n}\nci_H_source <- assignments_to(body(coef_source), 'ci.H')\nstopifnot(length(ci_H_source) == 1L)\nindependent_se <- function(X) {\n  state <- v4_h_state(X); p <- state$marginal\n  IA <- IB <- rep(0, nrow(X)); pairs <- combn(ncol(X), 2L)\n  for (k in seq_len(ncol(pairs))) {\n    i <- pairs[1L,k]; j <- pairs[2L,k]\n    di <- X[,i]-p[i]; dj <- X[,j]-p[j]\n    # Installed mokken::weights averages the two item orders at equal margins.\n    dmin <- if (p[i]<p[j]) di else if (p[i]>p[j]) dj else (di+dj)/2\n    dproduct <- p[j]*di+p[i]*dj\n    IA <- IA+X[,i]*X[,j]-mean(X[,i]*X[,j])-dproduct\n    IB <- IB+dmin-dproduct\n  }\n  IF <- (IA-state$H*IB)/state$B\n  sqrt(mean(IF^2)/nrow(X))\n}\nsource_rp <- function(H, SE) {\n  e <- new.env(parent=baseenv()); e$ci <- .95\n  e$gH <- log(1-H); e$VgH <- SE^2/(1-H)^2\n  e$qnorm <- stats::qnorm\n  as.numeric(eval(ci_H_source[[1L]], envir=e)[1L,])\n}\nexpected_status <- list(\n  regular=c(wald='OK',rp='OK'), tied=c(wald='OK',rp='OK'),\n  constant_item=c(wald='PACKAGE_ERROR',rp='PACKAGE_ERROR'),\n  zero_denominator=c(wald='UNDEFINED_POINT_ESTIMATE',rp='UNDEFINED_POINT_ESTIMATE'),\n  one_varying=c(wald='UNDEFINED_POINT_ESTIMATE',rp='UNDEFINED_POINT_ESTIMATE'),\n  negative=c(wald='OK',rp='OK'), perfect=c(wald='OK',rp='RP_TRANSFORM_UNDEFINED')\n)\nrecords <- list()\nfor (nm in names(v4_fixtures$X)) {\n  X <- v4_fixtures$X[[nm]]; state <- v4_h_state(X)\n  direct <- v4_capture(mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE))\n  numeric_ci <- lapply(c(WB='WB',RP='RP'), function(type)\n    v4_capture(mokken::coefH(X,se=TRUE,ci=.95,nice.output=FALSE,type.ci=type,results=FALSE)))\n  display_ci <- lapply(c(WB='WB',RP='RP'), function(type)\n    v4_capture(mokken::coefH(X,se=TRUE,ci=.95,nice.output=TRUE,type.ci=type,results=FALSE)))\n  result <- v4_mokken_intervals(X)\n  stopifnot(identical(names(result), c('wald','rp')))\n  for (method in names(result)) {\n    stopifnot(identical(result[[method]]$status, unname(expected_status[[nm]][method])),\n              identical(result[[method]]$warning_messages, direct$warnings),\n              is.finite(result[[method]]$runtime_seconds), result[[method]]$runtime_seconds >= 0,\n              all(vapply(result[[method]]$component_runtime, function(t) is.finite(t)&&t>=0, logical(1))))\n    if (nzchar(direct$error_message)) stopifnot(identical(result[[method]]$error_message, direct$error_message),\n                                               identical(result[[method]]$backend_status, 'PACKAGE_ERROR'))\n  }\n  comparison <- list()\n  if (!is.null(direct$value)) {\n    H <- as.numeric(direct$value$H); SE <- as.numeric(direct$value$se.H)\n    se_if <- independent_se(X)\n    wald_source <- H+c(stats::qnorm((1-.95)/2),-stats::qnorm((1-.95)/2))*SE\n    rp_source <- source_rp(H,SE)\n    stopifnot(abs(H-state$H)<=1e-12, abs(SE-se_if)<=1e-12,\n              identical(result$wald$backend_H,H), identical(result$wald$analytic_se,SE),\n              identical(result$rp$backend_H,H), identical(result$rp$analytic_se,SE),\n              max(abs(c(result$wald$lower,result$wald$upper)-wald_source))<=1e-12,\n              all(vapply(numeric_ci,function(x) identical(x$error_message,\"object 'gHij' not found\"),logical(1))))\n    wald_display <- paste0('[',formatC(round(result$wald$lower,3),digits=3,format='f'),', ',\n                           formatC(round(result$wald$upper,3),digits=3,format='f'),']')\n    stopifnot(identical(trimws(as.character(display_ci$WB$value$H[1,3])),wald_display))\n    rp_formula_error <- NA_real_; rp_display_match <- FALSE\n    if (H<1) {\n      rp_formula_error <- max(abs(c(result$rp$lower,result$rp$upper)-rp_source))\n      stopifnot(rp_formula_error<=1e-12)\n      rp_display <- paste0('[',formatC(round(result$rp$lower,3),digits=3,format='f'),', ',\n                           formatC(round(result$rp$upper,3),digits=3,format='f'),']')\n      rp_display_match <- identical(trimws(as.character(display_ci$RP$value$H[1,3])),rp_display)\n      stopifnot(rp_display_match)\n    } else {\n      stopifnot(is.nan(rp_source[1]), identical(rp_source[2],1),\n                is.nan(result$rp$raw_transform_lower), identical(result$rp$raw_transform_upper,1),\n                !result$rp$interval_defined, result$wald$interval_length==0)\n    }\n    comparison <- list(package_H=H,package_SE=SE,independent_binary_IF_SE=se_if,\n      point_abs_error=abs(H-state$H),SE_abs_error=abs(SE-se_if),\n      adapter_SE_abs_error=abs(SE-result$wald$analytic_se),\n      SE_vs_covH_abs_error=abs(SE-sqrt(as.numeric(direct$value$covH))),\n      wald_source_formula_abs_error=max(abs(c(result$wald$lower,result$wald$upper)-wald_source)),\n      rp_source_formula_abs_error=rp_formula_error,\n      wald_rounded_display_match=TRUE,rp_rounded_display_match=rp_display_match,\n      RP_source_raw_endpoint_text=as.character(rp_source),\n      package_WB_scale_display=as.character(display_ci$WB$value$H),\n      package_RP_scale_display=as.character(display_ci$RP$value$H))\n  }\n  records[[nm]] <- list(n=nrow(X),J=ncol(X),common_state=state[c('H','B','status','minimum_marginal_gap')],\n    valid_numeric_route=direct[c('warnings','error_message')],\n    numeric_ci_routes=lapply(numeric_ci,function(z) z[c('warnings','error_message')]),\n    rounded_display_routes=lapply(display_ci,function(z) z[c('warnings','error_message')]),\n    comparison=comparison,results=result)\n}\nboolean_ci <- lapply(c(WB='WB',RP='RP'),function(type)\n  v4_capture(mokken::coefH(v4_fixtures$X$regular,se=TRUE,ci=TRUE,nice.output=FALSE,type.ci=type,results=FALSE)))\nstopifnot(all(vapply(boolean_ci,function(z) identical(z$error_message,\"object 'gHij' not found\")&&length(z$warnings)==1L,logical(1))))\nrng_exists_after <- exists('.Random.seed', envir=.GlobalEnv, inherits=FALSE)\nrng_unchanged <- identical(rng_exists_before,rng_exists_after) &&\n  (!rng_exists_before || identical(rng_before,get('.Random.seed', envir=.GlobalEnv)))\nstopifnot(rng_unchanged)\nget_comparison <- function(field) {\n  values <- vapply(records, function(z) if(length(z$comparison[[field]])) z$comparison[[field]] else NA_real_, numeric(1))\n  max(values[is.finite(values)])\n}\nreport <- list(schema_version='paperA-v4-mokken-parity-1',step='Phase4-Step4.2',status='PASS',\n  generated_utc=format(Sys.time(),tz='UTC',format='%Y-%m-%dT%H:%M:%SZ'),\n  package_versions=list(R=as.character(getRversion()),mokken=as.character(packageVersion('mokken')),\n                        jsonlite=as.character(packageVersion('jsonlite')),digest=as.character(packageVersion('digest'))),\n  source_sha256=digest::digest(paste(deparse(coef_source),collapse='\\n'),algo='sha256',serialize=FALSE),\n  module_sha256=digest::digest(file='R/mokken-wald.R',algo='sha256'),\n  scope=list(fixed_fixture_count=length(records),sampling_performed=FALSE,bootstrap_draws=0L,\n             RNG_state_unchanged=rng_unchanged,cloud_called=FALSE,endpoint_clipping=FALSE),\n  valid_numeric_route='mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)',\n  source_verification=list(numeric_ci_RP_expression=paste(deparse(ci_H_source[[1L]]),collapse='\\n'),\n    description='Installed coefH source only assigns gHij/VgHij, gHi/VgHi, gH/VgH inside nice.output=TRUE RP branch; its nice.output=FALSE computeCI branch references these variables before assignment and unconditionally uses RP algebra for either type.ci.',\n    SE_crosscheck='Independent binary ratio influence functions; minimum derivative uses each item at strictly ordered margins and the average of two orders at a sample tie, matching installed mokken::weights. This is fixed-fixture SE parity, not a validity or coverage theorem.'),\n  tolerances=list(point_absolute=1e-12,SE_absolute=1e-12,endpoint_absolute=1e-12),\n  summary=list(max_point_abs_error=get_comparison('point_abs_error'),\n    max_independent_SE_abs_error=get_comparison('SE_abs_error'),max_adapter_SE_abs_error=get_comparison('adapter_SE_abs_error'),\n    max_SE_vs_covH_abs_error=get_comparison('SE_vs_covH_abs_error'),\n    max_Wald_source_formula_abs_error=get_comparison('wald_source_formula_abs_error'),\n    max_RP_source_formula_abs_error=get_comparison('rp_source_formula_abs_error'),\n    valid_numeric_fixture_count=4L,WB_display_matches=4L,finite_RP_display_matches=3L,\n    numeric_ci_undefined_gHij_calls=8L,boolean_ci_undefined_gHij_calls=2L),\n  boolean_ci_TRUE_probe=lapply(boolean_ci,function(z) z[c('warnings','error_message')]),\n  fixtures=records,\n  boundary_notes=list(perfect='Actual package H=1, se.H=2.0833333333333238e-82 from internal epsilon regularization. Retain numeric Wald [1,1], with no extra zero-variance refusal. Actual displayed RP is [ NaN, 1.000]; record RP_TRANSFORM_UNDEFINED and raw transform [NaN,1], with no projection or substitution.',\n    constant_item='Finite common functional H; preserve genuine package category warning and One or more variables have zero variance error as PACKAGE_ERROR.',\n    undefined_points='zero_denominator and one_varying have primary UNDEFINED_POINT_ESTIMATE and preserve actual backend_status=PACKAGE_ERROR, warnings, and backend error.'),\n  verification='Installed source AST RP numeric expression evaluated independently, numeric H/SE compared with direct package call and ratio influence-function SE, displayed CI compared at package rounding precision, and genuine warnings/errors compared verbatim. Fixed fixtures only; no seed, sample, bootstrap, or cloud execution.')\n",
+  "reproduction_command": "Rscript -e 'p <- jsonlite::fromJSON(\"tests/mokken-parity.json\",simplifyVector=FALSE); eval(parse(text=p$verification_r_source)); print(report$summary)'"
+}

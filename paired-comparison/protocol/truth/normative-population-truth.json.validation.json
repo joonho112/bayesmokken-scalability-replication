@@ -1,0 +1,475 @@
+{
+  "status": "PASS_58_POPULATION_TRUTHS_EXACT_RDS_JSON_ROUNDTRIP_E_UNKNOWN",
+  "artifact_sha256": "f4cc2d58b3a435b5adf3b38ba9a9e36be91b8948bf2da1a58305b680fa08ce09",
+  "source_script_sha256": "e46d72049d3041a1c1eb71bf28c262a27a40978a3886927d73f216fb20f71a8e",
+  "RNG_unchanged": true,
+  "RNG_calls": 0,
+  "comparisons": [
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0060__J03__H1500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.14999999999990124",
+      "normative_literal": "0.14999999999990124",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0060__J20__H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999982",
+      "normative_literal": "0.29999999999999982",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0120__J03__H3200",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.32000000000228113",
+      "normative_literal": "0.32000000000228113",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0120__J05__H2500",
+      "R_as_numeric_same": false,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.24999999999998843",
+      "normative_literal": "0.24999999999998843",
+      "difference_R_csv": -2.7755575615628914e-17
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0250__J05__H2950",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29499999999999954",
+      "normative_literal": "0.29499999999999954",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0250__J10__H2800",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.27999999993899699",
+      "normative_literal": "0.27999999993899699",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0500__J10__H3050",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.3049999999999996",
+      "normative_literal": "0.3049999999999996",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-LMCI-v1-SF04__N0500__J20__H4500",
+      "R_as_numeric_same": false,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.44999999999999979",
+      "normative_literal": "0.44999999999999979",
+      "difference_R_csv": 5.5511151231257827e-17
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0060__J03__H1500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.14999999999999994",
+      "normative_literal": "0.14999999999999994",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0060__J20__H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.30000000000000004",
+      "normative_literal": "0.30000000000000004",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0120__J03__H3200",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.32000000000000017",
+      "normative_literal": "0.32000000000000017",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0120__J05__H2500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.25",
+      "normative_literal": "0.25",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0250__J05__H2950",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29499999999999998",
+      "normative_literal": "0.29499999999999998",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0250__J10__H2800",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.28000000000000008",
+      "normative_literal": "0.28000000000000008",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0500__J10__H3050",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.3050000000000001",
+      "normative_literal": "0.3050000000000001",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-HMTC-v1-SF04__N0500__J20__H4500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.45000000000000007",
+      "normative_literal": "0.45000000000000007",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0060__J03__H1500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.15000000000000002",
+      "normative_literal": "0.15000000000000002",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0060__J20__H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.30000000000002519",
+      "normative_literal": "0.30000000000002519",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0120__J03__H3200",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.32000000000009282",
+      "normative_literal": "0.32000000000009282",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0120__J05__H2500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.24999999999995107",
+      "normative_literal": "0.24999999999995107",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0250__J05__H2950",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29500000000005144",
+      "normative_literal": "0.29500000000005144",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0250__J10__H2800",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.28000000000001873",
+      "normative_literal": "0.28000000000001873",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0500__J10__H3050",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.30500000000003941",
+      "normative_literal": "0.30500000000003941",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-AQNE-v1-SF04__N0500__J20__H4500",
+      "R_as_numeric_same": false,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.44999999999999796",
+      "normative_literal": "0.44999999999999796",
+      "difference_R_csv": 5.5511151231257827e-17
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0060__J03__H1500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.14999999999999999",
+      "normative_literal": "0.14999999999999999",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0060__J20__H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999982",
+      "normative_literal": "0.29999999999999982",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0120__J03__H3200",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.3199999999999999",
+      "normative_literal": "0.3199999999999999",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0120__J05__H2500",
+      "R_as_numeric_same": false,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.24999999999999994",
+      "normative_literal": "0.24999999999999994",
+      "difference_R_csv": 2.7755575615628914e-17
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0250__J05__H2950",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29499999999999993",
+      "normative_literal": "0.29499999999999993",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0250__J10__H2800",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.27999999999999992",
+      "normative_literal": "0.27999999999999992",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0500__J10__H3050",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.30499999999999999",
+      "normative_literal": "0.30499999999999999",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4-CORE__DGP-CLDM-v1-SF04__N0500__J20__H4500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.45000000000000007",
+      "normative_literal": "0.45000000000000007",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-LMCI-N0060-J10-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999982",
+      "normative_literal": "0.29999999999999982",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-LMCI-N0200-J10-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999982",
+      "normative_literal": "0.29999999999999982",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-LMCI-N0500-J10-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999982",
+      "normative_literal": "0.29999999999999982",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-LMCI-N0200-J03-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999994881",
+      "normative_literal": "0.29999999999994881",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-LMCI-N0200-J20-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999982",
+      "normative_literal": "0.29999999999999982",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-CLDM-N0060-J10-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999988",
+      "normative_literal": "0.29999999999999988",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-CLDM-N0200-J10-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999988",
+      "normative_literal": "0.29999999999999988",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-CLDM-N0500-J10-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999988",
+      "normative_literal": "0.29999999999999988",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-CLDM-N0200-J03-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.3000000000000001",
+      "normative_literal": "0.3000000000000001",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4B-CLDM-N0200-J20-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.3000000000000001",
+      "normative_literal": "0.3000000000000001",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-LMCI-N0100-J10-H3000-G0000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999993",
+      "normative_literal": "0.29999999999999993",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-LMCI-N0100-J10-H3000-G0500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999993",
+      "normative_literal": "0.29999999999999993",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-LMCI-N0100-J10-H3000-G2000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.30000000000000021",
+      "normative_literal": "0.30000000000000021",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-LMCI-N0500-J10-H3000-G0000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999993",
+      "normative_literal": "0.29999999999999993",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-LMCI-N0500-J10-H3000-G0500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999988",
+      "normative_literal": "0.29999999999999988",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-LMCI-N0500-J10-H3000-G2000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999999",
+      "normative_literal": "0.29999999999999999",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-CLDM-N0100-J10-H3000-G0000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.30000000000000004",
+      "normative_literal": "0.30000000000000004",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-CLDM-N0100-J10-H3000-G0500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999993",
+      "normative_literal": "0.29999999999999993",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-CLDM-N0100-J10-H3000-G2000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999999",
+      "normative_literal": "0.29999999999999999",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-CLDM-N0500-J10-H3000-G0000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.30000000000000004",
+      "normative_literal": "0.30000000000000004",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-CLDM-N0500-J10-H3000-G0500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999988",
+      "normative_literal": "0.29999999999999988",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4C-CLDM-N0500-J10-H3000-G2000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999988",
+      "normative_literal": "0.29999999999999988",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4D-CORE-LMCI-N0060-J03-H1500",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.14999999999990124",
+      "normative_literal": "0.14999999999990124",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4D-MATCHED-LMCI-N0200-J20-H3000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999982",
+      "normative_literal": "0.29999999999999982",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4D-TIE-LMCI-N0100-J10-H3000-G0000",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.29999999999999993",
+      "normative_literal": "0.29999999999999993",
+      "difference_R_csv": 0
+    },
+    {
+      "condition_id": "V4D-CORE-CLDM-N0120-J03-H3200",
+      "R_as_numeric_same": true,
+      "JSON_C_numeric_same": true,
+      "register_literal": "0.3199999999999999",
+      "normative_literal": "0.3199999999999999",
+      "difference_R_csv": 0
+    }
+  ],
+  "R_as_numeric_differing": 4,
+  "JSON_C_numeric_differing": 0
+}

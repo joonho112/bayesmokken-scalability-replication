@@ -1,0 +1,151 @@
+{
+  "schema_version": "paperA-v4-gcp-environment-lock-1",
+  "status": "GCP_ENVIRONMENT_AND_STOCHASTIC_SMOKE_VERIFIED",
+  "created_UTC": "2026-10-06T12:18:41.196733+00:00",
+  "instance": {
+    "platform": "GCP",
+    "instance_id": "6460940072566479513",
+    "project_id": "simulation-cluster-2025",
+    "zone": "projects/64040953251/zones/us-east1-b",
+    "metadata_fields": [
+      "instance/id",
+      "project/project-id",
+      "instance/zone"
+    ]
+  },
+  "R": {
+    "version": "4.6.0",
+    "version_string": "R version 4.6.0 (2026-04-24)",
+    "platform": "x86_64-pc-linux-gnu",
+    "architecture": "x86_64"
+  },
+  "startup": "Rscript --vanilla",
+  "user_library": {
+    "requested": "GCP_HOME/R/papera-v4-20261006",
+    "libPaths": [
+      "GCP_HOME/R/papera-v4-20261006",
+      "/usr/local/lib/R/site-library",
+      "/usr/lib/R/site-library",
+      "/usr/lib/R/library"
+    ],
+    "source": "EXPLICIT_ARGUMENT"
+  },
+  "threads": {
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "BLAS": "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.10.0",
+    "resolved_BLAS": "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.10.0",
+    "vendor_thread_variable": null,
+    "reference_or_unknown_BLAS_vendor": true,
+    "evidence": "OMP_LIMIT_AND_DETECTED_BLAS_VENDOR_ENVIRONMENT_NO_VENDOR_RUNTIME_QUERY"
+  },
+  "packages": {
+    "mokken": {
+      "package": "mokken",
+      "version": "3.1.2",
+      "loaded_namespace_version": "3.1.2",
+      "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-10-06 12:14:37 UTC; unix",
+      "selected_package_path": "GCP_HOME/R/papera-v4-20261006/mokken",
+      "loaded_namespace_path": "GCP_HOME/R/papera-v4-20261006/mokken",
+      "libPath": "GCP_HOME/R/papera-v4-20261006",
+      "namespace_loaded": true,
+      "loaded_DLL_paths": "GCP_HOME/R/papera-v4-20261006/mokken/libs/mokken.so"
+    },
+    "boot": {
+      "package": "boot",
+      "version": "1.3.32",
+      "loaded_namespace_version": "1.3-32",
+      "Built": "R 4.6.0; ; 2026-10-06 12:12:39 UTC; unix",
+      "selected_package_path": "GCP_HOME/R/papera-v4-20261006/boot",
+      "loaded_namespace_path": "GCP_HOME/R/papera-v4-20261006/boot",
+      "libPath": "GCP_HOME/R/papera-v4-20261006",
+      "namespace_loaded": true,
+      "loaded_DLL_paths": []
+    },
+    "digest": {
+      "package": "digest",
+      "version": "0.6.39",
+      "loaded_namespace_version": "0.6.39",
+      "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-10-06 12:12:28 UTC; unix",
+      "selected_package_path": "GCP_HOME/R/papera-v4-20261006/digest",
+      "loaded_namespace_path": "GCP_HOME/R/papera-v4-20261006/digest",
+      "libPath": "GCP_HOME/R/papera-v4-20261006",
+      "namespace_loaded": true,
+      "loaded_DLL_paths": "GCP_HOME/R/papera-v4-20261006/digest/libs/digest.so"
+    },
+    "jsonlite": {
+      "package": "jsonlite",
+      "version": "2.0.0",
+      "loaded_namespace_version": "2.0.0",
+      "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-10-06 12:12:34 UTC; unix",
+      "selected_package_path": "GCP_HOME/R/papera-v4-20261006/jsonlite",
+      "loaded_namespace_path": "GCP_HOME/R/papera-v4-20261006/jsonlite",
+      "libPath": "GCP_HOME/R/papera-v4-20261006",
+      "namespace_loaded": true,
+      "loaded_DLL_paths": "GCP_HOME/R/papera-v4-20261006/jsonlite/libs/jsonlite.so"
+    },
+    "Rcpp": {
+      "package": "Rcpp",
+      "version": "1.1.2",
+      "loaded_namespace_version": "1.1.2",
+      "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-10-06 12:14:18 UTC; unix",
+      "selected_package_path": "GCP_HOME/R/papera-v4-20261006/Rcpp",
+      "loaded_namespace_path": "GCP_HOME/R/papera-v4-20261006/Rcpp",
+      "libPath": "GCP_HOME/R/papera-v4-20261006",
+      "namespace_loaded": true,
+      "loaded_DLL_paths": "GCP_HOME/R/papera-v4-20261006/Rcpp/libs/Rcpp.so"
+    }
+  },
+  "package_source_tarballs": [
+    {
+      "package": "Rcpp",
+      "version": "1.1.2",
+      "path": "GCP_HOME/papera-v4-20261006/cloud/package-sources/Rcpp_1.1.2.tar.gz",
+      "sha256": "2746cf2fb188e5f0a84dbf5c8f68915b54564ed33e5754572f174e7b32e7f4f3",
+      "_row": "Rcpp"
+    },
+    {
+      "package": "digest",
+      "version": "0.6.39",
+      "path": "GCP_HOME/papera-v4-20261006/cloud/package-sources/digest_0.6.39.tar.gz",
+      "sha256": "8bf048b49b2d17077138fae758bda56bbd53278d9437f2fdeaedf979c90a13c9",
+      "_row": "digest"
+    },
+    {
+      "package": "jsonlite",
+      "version": "2.0.0",
+      "path": "GCP_HOME/papera-v4-20261006/cloud/package-sources/jsonlite_2.0.0.tar.gz",
+      "sha256": "75eb910c82b350ec33f094779da0f87bff154c232e4ae39c9896a9b89f3ac82d",
+      "_row": "jsonlite"
+    },
+    {
+      "package": "mokken",
+      "version": "3.1.2",
+      "path": "GCP_HOME/papera-v4-20261006/cloud/package-sources/mokken_3.1.2.tar.gz",
+      "sha256": "ad259be72d2e5ad50d00fb11bdba0e85e2fd71bae7595ac7b385fe9b9e27d571",
+      "_row": "mokken"
+    },
+    {
+      "package": "boot",
+      "version": "1.3-32",
+      "path": "GCP_HOME/papera-v4-20261006/cloud/package-sources/boot_1.3-32.tar.gz",
+      "sha256": "3a05aced6fea42a5c310c5c6ab7a2019f69f757f5e77c4961183977747136c97",
+      "_row": "boot"
+    }
+  ],
+  "preflight_file_sha256": "5599fa75ae4328cefb4b4f24d062c8a15b37561b3355092af26084db8442b942",
+  "scientific_protocol_lock_sha256": "ac4c1cae893deb315ca5389c32574238158fcf4ee2892ee77f7b78b1f82da972",
+  "environment_parity_check_count": 25,
+  "scientific_protocol_modified": false,
+  "verified_UTC": "2026-10-06T13:19:43.692203+00:00",
+  "stochastic_smoke": {
+    "status": "PASS",
+    "path": "codebase/research/v4/revision-study/pilot/retrieved-success01/pilot/gcp-stochastic-smoke.json",
+    "sha256": "8a2dca25865ded078abdb6d571304b55c77fec434b30e1023059b6f0c4e3451c"
+  }
+}

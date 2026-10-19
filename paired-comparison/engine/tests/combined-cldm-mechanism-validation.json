@@ -1,0 +1,23 @@
+{
+  "schema_version": "paperA-v4-CLDM-mechanism-validation-1",
+  "status": "PASS",
+  "original_cell_id": "DGP-CLDM-v1-SF04__N0120__J03__H3200",
+  "original_stress_reason": "PAIR_DENOMINATOR_BOUNDARY_AND_STRONG_LOCAL_DEPENDENCE",
+  "eta": 0.029999999999999999,
+  "local_loading": [
+    [0, 0],
+    [0, 0.84999999999999998],
+    [0.69999999999999996, 0]
+  ],
+  "local_pair_covariance": [0, 0, 0],
+  "local_pair_numerator_share": 0,
+  "truth_H": 0.3199999999999999,
+  "independent_exact_mixture_H": 0.31999999999999884,
+  "finite_states": 8,
+  "interpretation": "Designated combined stress has zero offdiagonal local-residual covariance; do not interpret as positive pair local dependence or interacting stress mechanisms",
+  "validation_scope": "Deterministic parameter and exact probability-state enumeration only; no sampling or RNG",
+  "source_sha256": {
+    "generator": "27d38fbafeaf0b175a53d520d5227e71573c121a8ea8cc81e7fbca32632d5d15",
+    "oracle": "ca73df50a39a97ecd36cc860dcdc41ffb096513edfcef11f00f44f30c91c12c3"
+  }
+}

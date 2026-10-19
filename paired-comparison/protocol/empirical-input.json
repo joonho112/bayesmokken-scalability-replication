@@ -1,0 +1,39 @@
+{
+  "schema_version": "paperA-v4-empirical-input-1",
+  "status": "PASS",
+  "input_source_lock": "codebase/research/v3/empirical-ppsrs/artifacts/ppsrs-source-lock-v1.csv",
+  "source_hashes": {
+    "rds": "72ca8785e01bcc78f26ff616f7a2249161d6072676cd65e0d0eb96ba84def6fc",
+    "csv": "0f05a9bdefac02edf13d28132f4c3d6b7894125c40de8c0048cc3a8d9e07c64f",
+    "manifest": "bcf4e0cb628f4cd18c72d1740f5d24608758adce1bf51a5cc445e3361067465b",
+    "source_transform": "953a01a72e331c523acb4d7822c894b6cd2b1f3f3cc41fde4789f9f183f3ba50"
+  },
+  "historical_BB_source": {
+    "path": "codebase/research/v3/empirical-ppsrs/artifacts/ppsrs-bb-scale-h-draws-v1.rds",
+    "sha256": "4950461768297a3255433883890f4e06607692f9692f1b51846e890e35b28dd8",
+    "seed": 2026072611,
+    "RNG_kind": ["L'Ecuyer-CMRG", "Inversion", "Rejection"],
+    "generator": "RESPONDENT_EXP1_DRAW_MAJOR_NORMALIZATION",
+    "draws": 50000
+  },
+  "response_matrix": {
+    "path": "codebase/research/v4/revision-study/inventory/empirical-X.rds",
+    "sha256": "7e7d7f1d5ff435cd32e84b9d958a098d040986d58cd7c50ada1c9487b2af170d",
+    "n": 337,
+    "J": 11,
+    "item_ids": ["SRS1", "SRS2", "SRS3", "SRS4", "SRS5", "SRS6", "SRS7", "SRS8", "SRS9", "SRS10", "SRS11"],
+    "point_H": 0.13020592996257491,
+    "denominator_mass": 9.6172018772728531,
+    "row_order": "SORTED_ORIGINAL_STRING_ID_IDENTICAL_TO_FROZEN_ANALYSIS",
+    "respondent_identifiers_in_payload": false
+  },
+  "BB_vector": {
+    "path": "codebase/research/v4/revision-study/inventory/empirical-BB-draws.rds",
+    "sha256": "959ed34097525787480a764f88c6cf83576106ba0c68a5e93594583cb7d8fcfc",
+    "draws": 50000,
+    "defined_draws": 50000,
+    "transformation": "EXACT_NUMERIC_scale_H_COLUMN_IN_DRAW_ID_ORDER"
+  },
+  "scope": "Fixed337 complete cases and all11 items; no selection or imputation; no known population truth",
+  "stochastic_computation": false
+}

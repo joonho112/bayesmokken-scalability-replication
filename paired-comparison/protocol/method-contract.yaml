@@ -1,0 +1,154 @@
+schema_version: paperA-v4-method-contract-1
+status: IMPLEMENTED_DETERMINISTIC_PARITY_GCP_STOCHASTIC_PENDING
+client_date: '2026-10-06'
+confidence_level: 0.95
+quantile_type8_fuzz: 8.881784197001252e-16 # 4 * double epsilon, R 4.6.0 default
+sampling:
+  target: fixed_prespecified_binary_scale_H
+  respondents: iid_complete_vectors
+  items: fixed_J_at_least_2
+  empirical_moments_divisor: n
+  denominator_symbol: mathcal_B
+  draw_count_symbol: B_draws
+  point_defined_mathematically: at_least_two_nonconstant_observed_columns
+  empirical_tie_refusal_in_standard_methods: false
+  numeric_zero_tolerance: 1.4210854715202004e-14 # 64 * double epsilon
+  near_zero_flag_threshold: 1.4901161193847656e-08
+  negative_H_allowed: true
+  upper_functional_bound: 1
+  endpoint_clipping: NONE
+  per_replication_method_switching: FORBIDDEN
+versions:
+  local_R: '4.6.0'
+  mokken: '3.1.2'
+  boot: '1.3-32'
+  bayesmokken_public: '0.9.0'
+  bayesmokken_public_commit: 2cfcf40ab77079cd01ae3c9df1dd528ed611473d
+  bayesmokken_local_dev: '0.0.0.9001'
+  cloud: verify_and_pin_in_Phase_6
+historical_SF04:
+  immutable: true
+  primary_B_draws: 2000
+  bb_minimum_defined_draws: 100
+  npb_percentile_minimum_defined_draws: max(100,ceil(0.90*B_draws))
+  quantile_type: 8
+  bb_rng: scalar_seed_L_Ecuyer_CMRG_Inversion_Rejection_draw_major_rexp_normalized
+  npb_rng: scalar_seed_L_Ecuyer_CMRG_Inversion_Rejection_sample_int_draw_major
+  methods:
+    calibrated: P7-FS-WIDTH-RAW-G025-v1
+    raw: CMP-RAW-BB-EQUAL-TAIL-v1
+    basic: CMP-BASIC-BB-v1
+    studentized: CMP-ANALYTIC-STUDENTIZED-BB-v1
+    screened_BB_BCa: CMP-BCA-BB-v1
+    screened_IF_Wald: CMP-DELTA-IF-WALD-v1
+    NPB_percentile: CMP-NPB-PERCENTILE-v1
+  interpretation: frozen_historical_results_do_not_establish_standard_Wald_or_standard_NPB_BCa_performance
+revision_engine:
+  branch: fresh_shared_samples_original_response_matrix_identity_unproven
+  implementation_id: paperA-v4-binary-engine-1
+  main_B_draws: 2000
+  gamma: 0.25
+  full_RNGkind: [L'Ecuyer-CMRG, Inversion, Rejection]
+  bb_generator: iid_respondent_Exp_1_normalization_draw_major
+  npb_generator: iid_multinomial_n_uniform_respondent_counts
+  shared_randomness:
+    BB_raw_calibrated: same_draws
+    NPB_percentile_BCa: same_draws
+    all_methods: same_DGP_matrix
+  public_package_parity:
+    interval_policy: max(100,ceil(0.90*B_draws))_finite_only_type8
+    public_generator: grouped_Dirichlet_pattern_counts_via_rgamma_draw_specific_nextRNGStream
+    equivalent_distribution: exact_Dirichlet_aggregation_identity
+    identical_random_draws_claim: false
+    fixed_weight_numeric_parity: required_in_Phase_4
+    endpoint_parity_given_same_draw_vector: required_in_Phase_4
+methods:
+  V4-BB-ET-T8-v1:
+    family: Bayesian_bootstrap
+    primary: true
+    gamma: 0
+    minimum_defined_draws: max(100,ceil(0.90*B_draws))
+    quantiles: R_stats_quantile_type_8_finite_draws_only
+    interpretation: ideal_raw_endpoints_are_BB_posterior_quantiles_finite_draws_approximate_them_frequentist_coverage_evaluated
+  V4-BB-CAL-G025-T8-v1:
+    family: Bayesian_bootstrap
+    primary: true
+    base_method: V4-BB-ET-T8-v1
+    gamma: 0.25
+    formula: midpoint_plus_minus_(1+0.25/sqrt(n))*raw_halfwidth
+    nesting: raw_subset_calibrated_for_every_defined_sample
+    interpretation: width_corrected_BB_interval_evaluated_for_frequentist_coverage_not_automatically_95_percent_posterior_content
+  V4-NPB-ET-T8-v1:
+    family: ordinary_nonparametric_bootstrap
+    primary: true
+    minimum_defined_draws: max(100,ceil(0.90*B_draws))
+    quantiles: R_stats_quantile_type_8_finite_draws_only
+    functional: direct_min_binary_H_no_margin_tie_screen
+    policy_label: type8_percentile_with_study_specific_90_percent_finite_draw_requirement
+    refusal_attribution: study_specific_output_policy_not_generic_percentile_failure
+  V4-NPB-BCA-BOOT-v1:
+    family: ordinary_nonparametric_bootstrap
+    primary: true
+    interval_backend: boot_1.3-32_boot.ci_type_bca
+    functional: direct_min_binary_H_no_margin_tie_screen
+    jackknife: all_n_delete_one_direct_min_H
+    arithmetic_stabilization: nearly_constant_moment_delete_one_values_rechecked_with_direct_pairwise_oracle_no_added_variance_screen
+    influence_L: (n-1)*(mean(H_delete_one)-H_delete_one)
+    acceleration: sum(L^3)/(6*sum(L^2)^1.5)
+    bias_z0: qnorm(sum(finite_draws_less_than_point)/number_finite_draws)
+    tie_convention: strict_less_no_half_tie_correction
+    quantiles: boot_norm_inter_normal_quantile_interpolation
+    minimum_defined_draws: actual_boot_backend_policy_no_added_90_percent_refusal
+    finite_filter: actual_boot_backend_finite_draws_only_record_count
+    genuine_failures: [undefined_point, nonfinite_delete_one, constant_bootstrap, infinite_z0, degenerate_acceleration, backend_error, nonfinite_or_reversed_endpoint]
+    warnings: preserve_backend_warning_messages_and_extreme_order_statistic_flags
+  V4-MOKKEN-WALD-v1:
+    family: analytic_asymptotic
+    primary: true
+    backend_call: mokken::coefH(X,se=TRUE,ci=FALSE,nice.output=FALSE,results=FALSE)
+    point_field: H
+    se_field: se.H
+    endpoints: H_plus_minus_qnorm_0.975_times_se.H
+    margin_tie_screen: NONE
+    extra_zero_variance_screen: NONE
+    point_parity: scale_aware_diagnostic_only_never_add_a_refusal_for_finite_package_H_and_SE
+    API_refusals: preserve_actual_package_constant_item_or_other_errors
+    numeric_return: do_not_parse_rounded_display
+  V4-MOKKEN-RP-v1:
+    family: analytic_asymptotic_range_preserving
+    primary: true
+    backend_call: same_unrounded_H_and_se_as_Wald
+    formula_lower: 1-exp(log(1-H)+qnorm(0.975)*se.H/(1-H))
+    formula_upper: 1-exp(log(1-H)-qnorm(0.975)*se.H/(1-H))
+    domain: H_less_than_1_for_finite_log_transform
+    boundary_H_equal_1: record_transform_failure_and_actual_package_behavior_no_ad_hoc_projection
+    parity: verify_mokken_type.ci_RP_formula_and_rounded_display_on_fixed_fixtures
+    numeric_ci_API: verified_mokken_3.1.2_ci_numeric_or_TRUE_nice_output_FALSE_errors_object_gHij_not_found
+    provenance: Koopman_Zijlstra_van_der_Ark_2021
+  V4-DIAG-SCREENED-IF-WALD-v1:
+    primary: false
+    historical_policy: original_IF_regular_order_screen
+    purpose: explain_historical_sample_tie_refusal_not_standard_Wald_failure
+  V4-DIAG-SCREENED-BB-BCA-v1:
+    primary: false
+    historical_policy: original_BB_BCa_and_regular_delete_one_screen
+    purpose: separate_BB_weight_law_and_artificial_screen_from_standard_NPB_BCa
+status_contract:
+  success: [OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS]
+  failure: [UNDEFINED_POINT_ESTIMATE, INSUFFICIENT_DEFINED_BB_DRAWS, INSUFFICIENT_DEFINED_NPB_DRAWS, NONFINITE_OR_REVERSED_INTERVAL, PACKAGE_ERROR, BCA_ERROR, RP_TRANSFORM_UNDEFINED, NUMERIC_ERROR, SCREEN_REFUSAL]
+  retain: [method_id, engine_id, package_versions, point_estimate, lower, upper, interval_defined, status, warning_messages, error_message, defined_draws, total_draws, denominator_mass, n, J, sample_hash, seed_key, component_runtime]
+  no_exception_erasure: unexpected_errors_are_saved_and_investigated_not_silently_made_misses
+reporting:
+  unconditional_coverage_denominator: all_scheduled_replications_failures_count_as_misses
+  interval_yield: defined_intervals_divided_by_scheduled_replications
+  conditional_coverage: covered_defined_divided_by_defined_intervals
+  tail_misses: truth_below_lower_truth_above_upper_and_undefined_separately
+  paired_coverage_MCSE: sample_SD_indicator_difference_divided_by_sqrt_replicates
+  paired_length: common_defined_samples_and_method_specific_defined_samples_both_reported
+  partial_draw_warning: always_report_defined_fraction_not_just_final_interval_yield
+  nested_calibration: undercoverage_may_decrease_but_absolute_nominal_error_need_not_decrease
+primary_sources:
+  mokken_manual: https://cran.r-project.org/web/packages/mokken/mokken.pdf
+  boot_manual: https://cran.r-project.org/web/packages/boot/boot.pdf
+  public_release: https://github.com/joonho112/bayesmokken/tree/2cfcf40ab77079cd01ae3c9df1dd528ed611473d
+  range_preserving_chapter: https://pure.uva.nl/ws/files/68254721/Koopman2021_Chapter_Range_PreservingConfidenceInte.pdf

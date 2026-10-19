@@ -1,0 +1,916 @@
+{
+  "schema_version": "paperA-v4-integrated-comparator-validation-1",
+  "step": "4.5",
+  "status": "PASS",
+  "scope": "Deterministic fixed input / algebra only; no stochastic inference or coverage validation",
+  "R_version": "4.6.0",
+  "packages": {
+    "mokken": "3.1.2",
+    "boot": "1.3.32"
+  },
+  "check_count": 64,
+  "checks": {
+    "regular_weighted_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "regular_delete_one_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "regular_eight_unique_methods": {
+      "passed": true,
+      "detail": {}
+    },
+    "regular_shared_point": {
+      "passed": true,
+      "detail": {}
+    },
+    "regular_schema_and_success_consistency": {
+      "passed": true,
+      "detail": {}
+    },
+    "regular_type8_independent_endpoint": {
+      "passed": true,
+      "detail": {}
+    },
+    "regular_calibration_identity_and_nesting": {
+      "passed": true,
+      "detail": {}
+    },
+    "tied_weighted_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "tied_delete_one_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "tied_eight_unique_methods": {
+      "passed": true,
+      "detail": {}
+    },
+    "tied_shared_point": {
+      "passed": true,
+      "detail": {}
+    },
+    "tied_schema_and_success_consistency": {
+      "passed": true,
+      "detail": {}
+    },
+    "tied_type8_independent_endpoint": {
+      "passed": true,
+      "detail": {}
+    },
+    "tied_calibration_identity_and_nesting": {
+      "passed": true,
+      "detail": {}
+    },
+    "constant_item_weighted_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "constant_item_delete_one_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "constant_item_eight_unique_methods": {
+      "passed": true,
+      "detail": {}
+    },
+    "constant_item_shared_point": {
+      "passed": true,
+      "detail": {}
+    },
+    "constant_item_schema_and_success_consistency": {
+      "passed": true,
+      "detail": {}
+    },
+    "constant_item_type8_independent_endpoint": {
+      "passed": true,
+      "detail": {}
+    },
+    "constant_item_calibration_identity_and_nesting": {
+      "passed": true,
+      "detail": {}
+    },
+    "zero_denominator_weighted_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "zero_denominator_delete_one_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "zero_denominator_eight_unique_methods": {
+      "passed": true,
+      "detail": {}
+    },
+    "zero_denominator_shared_point": {
+      "passed": true,
+      "detail": {}
+    },
+    "zero_denominator_schema_and_success_consistency": {
+      "passed": true,
+      "detail": {}
+    },
+    "zero_denominator_undefined_sample_all_methods": {
+      "passed": true,
+      "detail": {}
+    },
+    "one_varying_weighted_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "one_varying_delete_one_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "one_varying_eight_unique_methods": {
+      "passed": true,
+      "detail": {}
+    },
+    "one_varying_shared_point": {
+      "passed": true,
+      "detail": {}
+    },
+    "one_varying_schema_and_success_consistency": {
+      "passed": true,
+      "detail": {}
+    },
+    "one_varying_undefined_sample_all_methods": {
+      "passed": true,
+      "detail": {}
+    },
+    "negative_weighted_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "negative_delete_one_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "negative_eight_unique_methods": {
+      "passed": true,
+      "detail": {}
+    },
+    "negative_shared_point": {
+      "passed": true,
+      "detail": {}
+    },
+    "negative_schema_and_success_consistency": {
+      "passed": true,
+      "detail": {}
+    },
+    "negative_type8_independent_endpoint": {
+      "passed": true,
+      "detail": {}
+    },
+    "negative_calibration_identity_and_nesting": {
+      "passed": true,
+      "detail": {}
+    },
+    "perfect_weighted_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "perfect_delete_one_direct_oracle": {
+      "passed": true,
+      "detail": {}
+    },
+    "perfect_eight_unique_methods": {
+      "passed": true,
+      "detail": {}
+    },
+    "perfect_shared_point": {
+      "passed": true,
+      "detail": {}
+    },
+    "perfect_schema_and_success_consistency": {
+      "passed": true,
+      "detail": {}
+    },
+    "perfect_type8_independent_endpoint": {
+      "passed": true,
+      "detail": {}
+    },
+    "perfect_calibration_identity_and_nesting": {
+      "passed": true,
+      "detail": {}
+    },
+    "tied_no_extra_BCa_90_percent_screen": {
+      "passed": true,
+      "detail": {
+        "status": "OK_WITH_UNDEFINED_DRAWS",
+        "warning": "extreme order statistics used as endpoints"
+      }
+    },
+    "tied_standard_Wald_and_RP_return": {
+      "passed": true,
+      "detail": {}
+    },
+    "tied_historical_screens_are_diagnostics": {
+      "passed": true,
+      "detail": {}
+    },
+    "constant_item_functional_defined_API_refusal": {
+      "passed": true,
+      "detail": {}
+    },
+    "perfect_boundary_preserves_real_failures": {
+      "passed": true,
+      "detail": {}
+    },
+    "new_90_percent_output_policy_typed": {
+      "passed": true,
+      "detail": {}
+    },
+    "endpoints_not_clipped_to_functional_upper_bound": {
+      "passed": true,
+      "detail": {}
+    },
+    "negative_H_preserved": {
+      "passed": true,
+      "detail": {}
+    },
+    "large_negative_H_no_added_package_refusal_n50": {
+      "passed": true,
+      "detail": {}
+    },
+    "large_negative_H_no_added_package_refusal_n100": {
+      "passed": true,
+      "detail": {}
+    },
+    "large_negative_H_no_added_package_refusal_n200": {
+      "passed": true,
+      "detail": {}
+    },
+    "large_negative_H_no_added_package_refusal_n500": {
+      "passed": true,
+      "detail": {}
+    },
+    "large_negative_H_no_added_package_refusal_n1000": {
+      "passed": true,
+      "detail": {}
+    },
+    "no_RNG_state_created_or_changed": {
+      "passed": true,
+      "detail": {}
+    },
+    "RNGkind_unchanged": {
+      "passed": true,
+      "detail": {}
+    },
+    "session_options_unchanged": {
+      "passed": true,
+      "detail": {}
+    },
+    "individual_package_parity_reports_PASS": {
+      "passed": true,
+      "detail": {}
+    }
+  },
+  "fixtures": {
+    "regular": {
+      "raw": {
+        "method_id": "V4-BB-ET-T8-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.37284850758712695,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "calibrated": {
+        "method_id": "V4-BB-CAL-G025-T8-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.39133399384953305,
+        "upper": 0.69133399384953287,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "npb": {
+        "method_id": "V4-NPB-ET-T8-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.3728485075871269,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "bca": {
+        "method_id": "V4-NPB-BCA-BOOT-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.24578943026530861,
+        "upper": 0.6978432456336936,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "wald": {
+        "method_id": "V4-MOKKEN-WALD-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": 0.10791628405455145,
+        "upper": 0.57538239924413193,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "rp": {
+        "method_id": "V4-MOKKEN-RP-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": 0.061046537244369703,
+        "upper": 0.5383950253735339,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_wald": {
+        "method_id": "V4-DIAG-SCREENED-IF-WALD-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": 0.10554329877399496,
+        "upper": 0.57775538452468678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_bca": {
+        "method_id": "V4-DIAG-SCREENED-BB-BCA-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.24565768824550177,
+        "upper": 0.69766494254126288,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      }
+    },
+    "tied": {
+      "raw": {
+        "method_id": "V4-BB-ET-T8-v1",
+        "point_estimate": 0,
+        "lower": -0.37284850758712695,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "calibrated": {
+        "method_id": "V4-BB-CAL-G025-T8-v1",
+        "point_estimate": 0,
+        "lower": -0.41906222324314246,
+        "upper": 0.71906222324314228,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "npb": {
+        "method_id": "V4-NPB-ET-T8-v1",
+        "point_estimate": 0,
+        "lower": -0.3728485075871269,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "bca": {
+        "method_id": "V4-NPB-BCA-BOOT-v1",
+        "point_estimate": 0,
+        "lower": -0.39006511508093855,
+        "upper": 0.62111320020901428,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "wald": {
+        "method_id": "V4-MOKKEN-WALD-v1",
+        "point_estimate": 0,
+        "lower": -0.40007597302960901,
+        "upper": 0.40007597302960901,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "rp": {
+        "method_id": "V4-MOKKEN-RP-v1",
+        "point_estimate": 0,
+        "lower": -0.49193804038863709,
+        "upper": 0.32973087827460412,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_wald": {
+        "method_id": "V4-DIAG-SCREENED-IF-WALD-v1",
+        "point_estimate": 0,
+        "lower": null,
+        "upper": null,
+        "status": "SCREEN_REFUSAL",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_bca": {
+        "method_id": "V4-DIAG-SCREENED-BB-BCA-v1",
+        "point_estimate": 0,
+        "lower": null,
+        "upper": null,
+        "status": "SCREEN_REFUSAL",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      }
+    },
+    "constant_item": {
+      "raw": {
+        "method_id": "V4-BB-ET-T8-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.37284850758712695,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "calibrated": {
+        "method_id": "V4-BB-CAL-G025-T8-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.39133399384953305,
+        "upper": 0.69133399384953287,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "npb": {
+        "method_id": "V4-NPB-ET-T8-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.3728485075871269,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "bca": {
+        "method_id": "V4-NPB-BCA-BOOT-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": -0.24578943026530861,
+        "upper": 0.6978432456336936,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "wald": {
+        "method_id": "V4-MOKKEN-WALD-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "status": "PACKAGE_ERROR",
+        "warning_messages": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+        "error_message": "One or more variables have zero variance",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "rp": {
+        "method_id": "V4-MOKKEN-RP-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "status": "PACKAGE_ERROR",
+        "warning_messages": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+        "error_message": "One or more variables have zero variance",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_wald": {
+        "method_id": "V4-DIAG-SCREENED-IF-WALD-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "status": "SCREEN_REFUSAL",
+        "warning_messages": "PAIR_DENOMINATOR_ZERO_PRESENT",
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_bca": {
+        "method_id": "V4-DIAG-SCREENED-BB-BCA-v1",
+        "point_estimate": 0.34164934164934085,
+        "lower": null,
+        "upper": null,
+        "status": "SCREEN_REFUSAL",
+        "warning_messages": "PAIR_DENOMINATOR_ZERO_PRESENT",
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      }
+    },
+    "zero_denominator": {
+      "raw": {
+        "method_id": "V4-BB-ET-T8-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "calibrated": {
+        "method_id": "V4-BB-CAL-G025-T8-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "npb": {
+        "method_id": "V4-NPB-ET-T8-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "bca": {
+        "method_id": "V4-NPB-BCA-BOOT-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "The point H estimate is nonfinite",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "wald": {
+        "method_id": "V4-MOKKEN-WALD-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "dim(X) must have a positive length",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "rp": {
+        "method_id": "V4-MOKKEN-RP-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "dim(X) must have a positive length",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_wald": {
+        "method_id": "V4-DIAG-SCREENED-IF-WALD-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": "PAIR_DENOMINATOR_ZERO_PRESENT",
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_bca": {
+        "method_id": "V4-DIAG-SCREENED-BB-BCA-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": "PAIR_DENOMINATOR_ZERO_PRESENT",
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      }
+    },
+    "one_varying": {
+      "raw": {
+        "method_id": "V4-BB-ET-T8-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "calibrated": {
+        "method_id": "V4-BB-CAL-G025-T8-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "npb": {
+        "method_id": "V4-NPB-ET-T8-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "bca": {
+        "method_id": "V4-NPB-BCA-BOOT-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": [],
+        "error_message": "The point H estimate is nonfinite",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "wald": {
+        "method_id": "V4-MOKKEN-WALD-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+        "error_message": "One or more variables have zero variance",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "rp": {
+        "method_id": "V4-MOKKEN-RP-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": "Varying numbers of item scores were observed across the items.\n  Either the items have the same number of response categories but some item categories were not endorsed;\n  or the items have\n      different numbers of categories by design. \n  In the latter case, the sum score cannot be used for (ordinal) measurement.",
+        "error_message": "One or more variables have zero variance",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_wald": {
+        "method_id": "V4-DIAG-SCREENED-IF-WALD-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": "PAIR_DENOMINATOR_ZERO_PRESENT",
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_bca": {
+        "method_id": "V4-DIAG-SCREENED-BB-BCA-v1",
+        "point_estimate": null,
+        "lower": null,
+        "upper": null,
+        "status": "UNDEFINED_POINT_ESTIMATE",
+        "warning_messages": "PAIR_DENOMINATOR_ZERO_PRESENT",
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      }
+    },
+    "negative": {
+      "raw": {
+        "method_id": "V4-BB-ET-T8-v1",
+        "point_estimate": -3,
+        "lower": -0.37284850758712695,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "calibrated": {
+        "method_id": "V4-BB-CAL-G025-T8-v1",
+        "point_estimate": -3,
+        "lower": -0.4382045710355178,
+        "upper": 0.73820457103551762,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "npb": {
+        "method_id": "V4-NPB-ET-T8-v1",
+        "point_estimate": -3,
+        "lower": -0.3728485075871269,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "bca": {
+        "method_id": "V4-NPB-BCA-BOOT-v1",
+        "point_estimate": -3,
+        "lower": null,
+        "upper": null,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'w' is infinite",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "wald": {
+        "method_id": "V4-MOKKEN-WALD-v1",
+        "point_estimate": -3,
+        "lower": -9.7895144044570266,
+        "upper": 3.7895144044570275,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "rp": {
+        "method_id": "V4-MOKKEN-RP-v1",
+        "point_estimate": -3,
+        "lower": -20.838467133842084,
+        "upper": 0.26734784534370903,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_wald": {
+        "method_id": "V4-DIAG-SCREENED-IF-WALD-v1",
+        "point_estimate": -3,
+        "lower": -10.839855938160213,
+        "upper": 4.8398559381602135,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_bca": {
+        "method_id": "V4-DIAG-SCREENED-BB-BCA-v1",
+        "point_estimate": -3,
+        "lower": null,
+        "upper": null,
+        "status": "BCA_ERROR",
+        "warning_messages": "PAIR_DENOMINATOR_ZERO_PRESENT",
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      }
+    },
+    "perfect": {
+      "raw": {
+        "method_id": "V4-BB-ET-T8-v1",
+        "point_estimate": 1,
+        "lower": -0.37284850758712695,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "calibrated": {
+        "method_id": "V4-BB-CAL-G025-T8-v1",
+        "point_estimate": 1,
+        "lower": -0.40552653931132243,
+        "upper": 0.70552653931132225,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "npb": {
+        "method_id": "V4-NPB-ET-T8-v1",
+        "point_estimate": 1,
+        "lower": -0.3728485075871269,
+        "upper": 0.67284850758712678,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "bca": {
+        "method_id": "V4-NPB-BCA-BOOT-v1",
+        "point_estimate": 1,
+        "lower": null,
+        "upper": null,
+        "status": "BCA_ERROR",
+        "warning_messages": [],
+        "error_message": "estimated adjustment 'w' is infinite",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      },
+      "wald": {
+        "method_id": "V4-MOKKEN-WALD-v1",
+        "point_estimate": 1,
+        "lower": 1,
+        "upper": 1,
+        "status": "OK",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "rp": {
+        "method_id": "V4-MOKKEN-RP-v1",
+        "point_estimate": 1,
+        "lower": null,
+        "upper": null,
+        "status": "RP_TRANSFORM_UNDEFINED",
+        "warning_messages": [],
+        "error_message": "RP log transform requires package H < 1",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_wald": {
+        "method_id": "V4-DIAG-SCREENED-IF-WALD-v1",
+        "point_estimate": 1,
+        "lower": null,
+        "upper": null,
+        "status": "SCREEN_REFUSAL",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 0,
+        "total_draws": 0
+      },
+      "screened_bca": {
+        "method_id": "V4-DIAG-SCREENED-BB-BCA-v1",
+        "point_estimate": 1,
+        "lower": null,
+        "upper": null,
+        "status": "SCREEN_REFUSAL",
+        "warning_messages": [],
+        "error_message": "",
+        "defined_draws": 2000,
+        "total_draws": 2000
+      }
+    }
+  },
+  "source_sha256": {
+    "R/method-interface.R": "7d5c055506e09bb4bb003d92ba74748affd05f3e26d892055c9a7b37b447191d",
+    "R/mokken-wald.R": "a0ce610596e6b342d5137712d12ee8e0cc23c74fdde7598f5ad996f1e4fb709f",
+    "R/npb-bca.R": "4d172bb95ef9aceb0b0d5a98dd7f1507545fda56f8ff8a8c7bac743df0caac97",
+    "R/legacy-adapters.R": "c5965b1bf2d801e7c284d3e2326e464dfacaad3626c63c7b7389d0815cc0bcd2",
+    "tests/fixtures/binary-fixtures.R": "e2c8a98c6c4f39d1ed3001c6c3605e9b0dbb81d18cbb9382881462dddcaddbe8",
+    "tests/mokken-parity.json": "b7e3dcd74e73e014f304b2238a84456f88995e3d6dc50a775c7669696eb652d7",
+    "tests/npb-bca-parity.json": "f503e7e5a916eae7c15b6742261aed16efd008abc8fec525d07d8334c2d13670",
+    "tests/legacy-parity.json": "12c5971d900a624c055210bff5807a2592252ecbbceaf13bc1955e67937b588b",
+    "tests/test-comparators.R": "dac26ffcaa387d4f7c51389c11bbcf654aaca152ee60fb33f7164ee3baa8f8c2"
+  }
+}

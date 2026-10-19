@@ -1,0 +1,373 @@
+{
+  "schema_version": "paperA-v4-matched-design-validation-1",
+  "step": "5.2",
+  "status": "PASS",
+  "module": "B",
+  "stochastic_work": false,
+  "random_draws_generated": 0,
+  "bootstrap_draws_generated": 0,
+  "R_version": "R version 4.6.0 (2026-04-24)",
+  "checks": {
+    "ten_conditions": true,
+    "two_families_five_cells_each": true,
+    "six_unique_population_specs": true,
+    "scheduled_replications_40000": true,
+    "fixed_target_H_0_30": true,
+    "fixed_B_2000": true,
+    "no_duplicated_condition_ids": true,
+    "N_contrasts_identical_population_spec": true,
+    "all_population_regular": true,
+    "all_feasible": true,
+    "all_independent_truth_checks_pass": true,
+    "original_source_bytes_unchanged": true,
+    "RNGkind_unchanged": true,
+    "random_seed_unchanged": true,
+    "serialized_specs_roundtrip": true
+  },
+  "condition_count": 10,
+  "unique_population_specs": 6,
+  "planned_replications": 40000,
+  "B_draws": 2000,
+  "source_sha256": {
+    "codebase/research/v3/confirmatory-restart/dgp/R/dgp_truth_oracle_v3_restart_v1.R": "ca73df50a39a97ecd36cc860dcdc41ffb096513edfcef11f00f44f30c91c12c3",
+    "codebase/research/v3/confirmatory-restart/dgp/R/dgp_generators_v3_restart_v1.R": "27d38fbafeaf0b175a53d520d5227e71573c121a8ea8cc81e7fbca32632d5d15"
+  },
+  "output_sha256": {
+    "matched_design_csv": "e7bbf67ff2cd51b2579e1cac55e9c8b98089e351654acebeeb24f2f0ac85eb5a",
+    "matched_specs_rds": "54f5ac8c526ffcb7ed9212f9bbb5ea28477b92f9971c492c29bc817f76f1f2c0",
+    "matched_design_R": "a022c95a03b6c94ed32a733e2cece9c53bc31d8d89597e9b568507c14e7a6a21"
+  },
+  "specs": {
+    "V4B-LMCI-J03-H3000": {
+      "status": "PASS",
+      "family_id": "DGP-LMCI-v1",
+      "J": 3,
+      "truth_H": 0.29999999999994881,
+      "target_residual": -5.1181281435219717e-14,
+      "original_oracle_route": "adaptive_normal_quadrature_pair_moments",
+      "independent_route": "fixed_Gauss_Legendre_normal_pair_loop",
+      "independent_oracle": {
+        "H": 0.29999999999996535,
+        "A": 0.089196891062023498,
+        "B": 0.29732297020677934,
+        "minimum_pair_denominator": 0.05738925893198199,
+        "minimum_marginal_order_gap": 0.25102732285550899,
+        "minimum_frechet_slack": 0.02764729818519876,
+        "minimum_item_margin": 0.26017799854930079,
+        "maximum_item_margin": 0.7794230901460818,
+        "normalized_scale_denominator": 0.099107656735593117
+      },
+      "absolute_oracle_difference": {
+        "H": 1.6542323066914832e-14,
+        "A": 6.1617377866696188e-15,
+        "B": 4.163336342344337e-15,
+        "marginal": 6.3282712403633923e-15,
+        "joint": 6.3282712403633923e-15
+      },
+      "validation_tolerance": 1e-10,
+      "convergence_256_to_512": {
+        "H": 9.9920072216264089e-16,
+        "marginal": 8.3266726846886741e-16,
+        "joint": 8.3266726846886741e-16,
+        "IF_variance": 3.7747582837255322e-15
+      },
+      "population_regular": true,
+      "feasible": true,
+      "IF": {
+        "variance": 1.4954005030421345,
+        "asymptotic_sd_sqrt_n": 1.2228656929696469,
+        "minimum_conditional_variance_Q": 0.00071101847849243264,
+        "gradient_raw_marginal": [-5.056588419791507, -1.8161002615855599, -3.4565804363249844],
+        "route": "conditional_quadratic_IF_variance_identity"
+      },
+      "independent_enumerated_IF": {
+        "response_patterns": 8,
+        "total_mass": 0.99999999999999167,
+        "IF_mean": 1.3045120539345589e-15,
+        "IF_variance": 1.495400503042124,
+        "route": "all_response_patterns_with_latent_component_weighting"
+      },
+      "enumerated_IF_variance_absolute_difference": 1.0436096431476471e-14,
+      "conditional_probability_minimum": null,
+      "conditional_probability_maximum": null,
+      "LMCI_conditional_probability_domain": "strictly_between_0_and_1_at_every_finite_theta_no_uniform_interior_bound",
+      "latent_class_count": null,
+      "quadrature": {
+        "independent_orders": [256, 512],
+        "bound": 10,
+        "omitted_normal_mass_bound": 1.5239706048321054e-23,
+        "original_maximum_reported_absolute_error": 8.6779559427440561e-12
+      }
+    },
+    "V4B-LMCI-J10-H3000": {
+      "status": "PASS",
+      "family_id": "DGP-LMCI-v1",
+      "J": 10,
+      "truth_H": 0.29999999999999982,
+      "target_residual": -1.6653345369377348e-16,
+      "original_oracle_route": "adaptive_normal_quadrature_pair_moments",
+      "independent_route": "fixed_Gauss_Legendre_normal_pair_loop",
+      "independent_oracle": {
+        "H": 0.30000000000001203,
+        "A": 2.017699685758048,
+        "B": 6.7256656191932231,
+        "minimum_pair_denominator": 0.068920523764223668,
+        "minimum_marginal_order_gap": 0.036397066593460203,
+        "minimum_frechet_slack": 0.024856874084469988,
+        "minimum_item_margin": 0.27261001515023636,
+        "maximum_item_margin": 0.74718271547638737,
+        "normalized_scale_denominator": 0.14945923598207161
+      },
+      "absolute_oracle_difference": {
+        "H": 1.2212453270876722e-14,
+        "A": 9.681144774731365e-14,
+        "B": 4.7961634663806763e-14,
+        "marginal": 5.8841820305133297e-15,
+        "joint": 5.8841820305133297e-15
+      },
+      "validation_tolerance": 1e-10,
+      "convergence_256_to_512": {
+        "H": 2.7755575615628914e-16,
+        "marginal": 9.9920072216264089e-16,
+        "joint": 1.0824674490095276e-15,
+        "IF_variance": 6.6613381477509392e-16
+      },
+      "population_regular": true,
+      "feasible": true,
+      "IF": {
+        "variance": 0.20102466187182777,
+        "asymptotic_sd_sqrt_n": 0.44835773872191365,
+        "minimum_conditional_variance_Q": 0.0086564724638989454,
+        "gradient_raw_marginal": [-0.90467093045710667, -0.45383066245816678, -0.85615360952472297, -0.50222408030614885, -0.80679910913528419, -0.55147867997048827, -0.75648528952243943, -0.60173582632378286, -0.70516059100347828, -0.65306717447330387],
+        "route": "conditional_quadratic_IF_variance_identity"
+      },
+      "independent_enumerated_IF": {
+        "response_patterns": 1024,
+        "total_mass": 0.99999999999999256,
+        "IF_mean": 2.0539125955565396e-15,
+        "IF_variance": 0.20102466187182638,
+        "route": "all_response_patterns_with_latent_component_weighting"
+      },
+      "enumerated_IF_variance_absolute_difference": 1.3877787807814457e-15,
+      "conditional_probability_minimum": null,
+      "conditional_probability_maximum": null,
+      "LMCI_conditional_probability_domain": "strictly_between_0_and_1_at_every_finite_theta_no_uniform_interior_bound",
+      "latent_class_count": null,
+      "quadrature": {
+        "independent_orders": [256, 512],
+        "bound": 10,
+        "omitted_normal_mass_bound": 1.5239706048321054e-23,
+        "original_maximum_reported_absolute_error": 7.0641613445083601e-12
+      }
+    },
+    "V4B-LMCI-J20-H3000": {
+      "status": "PASS",
+      "family_id": "DGP-LMCI-v1",
+      "J": 20,
+      "truth_H": 0.29999999999999982,
+      "target_residual": -1.6653345369377348e-16,
+      "original_oracle_route": "adaptive_normal_quadrature_pair_moments",
+      "independent_route": "fixed_Gauss_Legendre_normal_pair_loop",
+      "independent_oracle": {
+        "H": 0.3000000000000112,
+        "A": 8.9965373115287441,
+        "B": 29.988457705094696,
+        "minimum_pair_denominator": 0.070846314056292575,
+        "minimum_marginal_order_gap": 0.015993080096487589,
+        "minimum_frechet_slack": 0.024479484428526488,
+        "minimum_item_margin": 0.27452953069108166,
+        "maximum_item_margin": 0.74193554377210724,
+        "normalized_scale_denominator": 0.15783398792155104
+      },
+      "absolute_oracle_difference": {
+        "H": 1.1379786002407855e-14,
+        "A": 3.943512183468556e-13,
+        "B": 1.7763568394002505e-13,
+        "marginal": 6.106226635438361e-15,
+        "joint": 6.106226635438361e-15
+      },
+      "validation_tolerance": 1e-10,
+      "convergence_256_to_512": {
+        "H": 1.5543122344752192e-15,
+        "marginal": 8.3266726846886741e-16,
+        "joint": 1.2212453270876722e-15,
+        "IF_variance": 5.4123372450476381e-16
+      },
+      "population_regular": true,
+      "feasible": true,
+      "IF": {
+        "variance": 0.12436779059363409,
+        "asymptotic_sd_sqrt_n": 0.35265817811818018,
+        "minimum_conditional_variance_Q": 0.057029544630963352,
+        "gradient_raw_marginal": [-0.42162345341558427, -0.22063998609532912, -0.41122988603239879, -0.23101715050731134, -0.40079817435653536, -0.24143225342405289, -0.39032493021342901, -0.25188892152355491, -0.37980685964373279, -0.26239076276490642, -0.36924097875318557, -0.27294116173704103, -0.35862491997820012, -0.28354298091294672, -0.3479573471623969, -0.29419814531247634, -0.33723848940607992, -0.30490709485382517, -0.32647078244215882, -0.315668108646318],
+        "route": "conditional_quadratic_IF_variance_identity"
+      },
+      "independent_enumerated_IF": null,
+      "enumerated_IF_variance_absolute_difference": null,
+      "conditional_probability_minimum": null,
+      "conditional_probability_maximum": null,
+      "LMCI_conditional_probability_domain": "strictly_between_0_and_1_at_every_finite_theta_no_uniform_interior_bound",
+      "latent_class_count": null,
+      "quadrature": {
+        "independent_orders": [256, 512],
+        "bound": 10,
+        "omitted_normal_mass_bound": 1.5239706048321054e-23,
+        "original_maximum_reported_absolute_error": 2.6129509845291459e-12
+      }
+    },
+    "V4B-CLDM-J03-H3000": {
+      "status": "PASS",
+      "family_id": "DGP-CLDM-v1",
+      "J": 3,
+      "truth_H": 0.3000000000000001,
+      "target_residual": 1.1102230246251565e-16,
+      "original_oracle_route": "analytic_margin_covariance_pair_moments",
+      "independent_route": "exact_eight_latent_component_pair_loop",
+      "independent_oracle": {
+        "H": 0.29999999999999988,
+        "A": 0.067019999999999941,
+        "B": 0.2233999999999999,
+        "minimum_pair_denominator": 0.035199999999999981,
+        "minimum_marginal_order_gap": 0.31,
+        "minimum_frechet_slack": 0.02368746078332154,
+        "minimum_item_margin": 0.16000000000000003,
+        "maximum_item_margin": 0.78000000000000014,
+        "normalized_scale_denominator": 0.074466666666666639
+      },
+      "absolute_oracle_difference": {
+        "H": 2.2204460492503131e-16,
+        "A": 8.3266726846886741e-17,
+        "B": 8.3266726846886741e-17,
+        "marginal": 1.1102230246251565e-16,
+        "joint": 1.1102230246251565e-16
+      },
+      "validation_tolerance": 4.9999999999999999e-13,
+      "convergence_256_to_512": null,
+      "population_regular": true,
+      "feasible": true,
+      "IF": {
+        "variance": 2.1080740667345212,
+        "asymptotic_sd_sqrt_n": 1.451920819719354,
+        "minimum_conditional_variance_Q": 0.086407056407532323,
+        "gradient_raw_marginal": [-4.2882721575649061, -1.9740376007162035, -6.6025067144136083],
+        "route": "conditional_quadratic_IF_variance_identity"
+      },
+      "independent_enumerated_IF": {
+        "response_patterns": 8,
+        "total_mass": 1,
+        "IF_mean": -3.8857805861880479e-16,
+        "IF_variance": 2.108074066734523,
+        "route": "all_response_patterns_with_latent_component_weighting"
+      },
+      "enumerated_IF_variance_absolute_difference": 1.7763568394002505e-15,
+      "conditional_probability_minimum": 0.057997236140387667,
+      "conditional_probability_maximum": 0.91856630030696707,
+      "LMCI_conditional_probability_domain": null,
+      "latent_class_count": 8,
+      "quadrature": null
+    },
+    "V4B-CLDM-J10-H3000": {
+      "status": "PASS",
+      "family_id": "DGP-CLDM-v1",
+      "J": 10,
+      "truth_H": 0.29999999999999988,
+      "target_residual": -1.1102230246251565e-16,
+      "original_oracle_route": "analytic_margin_covariance_pair_moments",
+      "independent_route": "exact_eight_latent_component_pair_loop",
+      "independent_oracle": {
+        "H": 0.29999999999999954,
+        "A": 1.7165777777777769,
+        "B": 5.7219259259259312,
+        "minimum_pair_denominator": 0.035199999999999995,
+        "minimum_marginal_order_gap": 0.068888888888888777,
+        "minimum_frechet_slack": 0.022307759074127936,
+        "minimum_item_margin": 0.16,
+        "maximum_item_margin": 0.78000000000000003,
+        "normalized_scale_denominator": 0.1271539094650207
+      },
+      "absolute_oracle_difference": {
+        "H": 3.3306690738754696e-16,
+        "A": 2.2204460492503131e-16,
+        "B": 5.3290705182007514e-15,
+        "marginal": 1.1102230246251565e-16,
+        "joint": 1.1102230246251565e-16
+      },
+      "validation_tolerance": 4.9999999999999999e-13,
+      "convergence_256_to_512": null,
+      "population_regular": true,
+      "feasible": true,
+      "IF": {
+        "variance": 0.18155843877627936,
+        "asymptotic_sd_sqrt_n": 0.42609674814093496,
+        "minimum_conditional_variance_Q": 4.4279495938529791,
+        "gradient_raw_marginal": [-0.72298889262874466, -0.78384641275923672, -0.66213137249825238, -0.844703932889729, -0.60127385236776021, -0.90556145302022095, -0.54041633223726804, -0.96641897315071323, -0.47955881210677587, -1.0272764932812053],
+        "route": "conditional_quadratic_IF_variance_identity"
+      },
+      "independent_enumerated_IF": {
+        "response_patterns": 1024,
+        "total_mass": 0.99999999999999944,
+        "IF_mean": -4.5102810375396984e-16,
+        "IF_variance": 0.18155843877627958,
+        "route": "all_response_patterns_with_latent_component_weighting"
+      },
+      "enumerated_IF_variance_absolute_difference": 2.2204460492503131e-16,
+      "conditional_probability_minimum": 0.05266934773112375,
+      "conditional_probability_maximum": 0.92414214686970486,
+      "LMCI_conditional_probability_domain": null,
+      "latent_class_count": 8,
+      "quadrature": null
+    },
+    "V4B-CLDM-J20-H3000": {
+      "status": "PASS",
+      "family_id": "DGP-CLDM-v1",
+      "J": 20,
+      "truth_H": 0.3000000000000001,
+      "target_residual": 1.1102230246251565e-16,
+      "original_oracle_route": "analytic_margin_covariance_pair_moments",
+      "independent_route": "exact_eight_latent_component_pair_loop",
+      "independent_oracle": {
+        "H": 0.30000000000000054,
+        "A": 7.794915789473686,
+        "B": 25.983052631578907,
+        "minimum_pair_denominator": 0.035199999999999981,
+        "minimum_marginal_order_gap": 0.032631578947368234,
+        "minimum_frechet_slack": 0.022136339634342778,
+        "minimum_item_margin": 0.16,
+        "maximum_item_margin": 0.78000000000000014,
+        "normalized_scale_denominator": 0.13675290858725742
+      },
+      "absolute_oracle_difference": {
+        "H": 4.4408920985006262e-16,
+        "A": 0,
+        "B": 3.5527136788005009e-14,
+        "marginal": 1.1102230246251565e-16,
+        "joint": 1.1102230246251565e-16
+      },
+      "validation_tolerance": 4.9999999999999999e-13,
+      "convergence_256_to_512": null,
+      "population_regular": true,
+      "feasible": true,
+      "IF": {
+        "variance": 0.07767950513947397,
+        "asymptotic_sd_sqrt_n": 0.27871043241951665,
+        "minimum_conditional_variance_Q": 36.869658955914247,
+        "gradient_raw_marginal": [-0.34405422157762761, -0.35647932457998943, -0.33162911857526567, -0.36890442758235131, -0.31920401557290379, -0.38132953058471319, -0.30677891257054191, -0.39375463358707502, -0.29435380956818008, -0.4061797365894369, -0.2819287065658182, -0.41860483959179878, -0.26950360356345632, -0.43102994259416061, -0.25707850056109444, -0.44345504559652249, -0.24465339755873261, -0.45588014859888437, -0.23222829455637076, -0.4683052516012462],
+        "route": "conditional_quadratic_IF_variance_identity"
+      },
+      "independent_enumerated_IF": null,
+      "enumerated_IF_variance_absolute_difference": null,
+      "conditional_probability_minimum": 0.052027727520611466,
+      "conditional_probability_maximum": 0.92476121676442236,
+      "LMCI_conditional_probability_domain": null,
+      "latent_class_count": 8,
+      "quadrature": null
+    }
+  },
+  "interpretation": {
+    "N": "J10_DGP_IDENTICAL_ACROSS_N_60_200_500",
+    "J": "CONTRAST_OF_FIXED_GENERATION_RULES_AT_N200_TARGET_H0.30_CHANGES_PROFILE_DIMENSION_MARGINS_AND_JOINT_LAW",
+    "registration": "INTERNAL_PRE_EXECUTION_LOCK_NOT_EXTERNAL_PREREGISTRATION",
+    "seed_and_job_manifest": "FINALIZED_BY_STEP5_5_INTEGRATION"
+  },
+  "regeneration_command": "Rscript codebase/research/v4/revision-study/R/matched-design.R --build"
+}
