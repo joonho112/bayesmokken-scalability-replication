@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="JoonHo Lee">
+<meta name="author" content="Stefanie A. Wind">
 
 <title>A Calibrated Bayesian Bootstrap Interval for Mokken’s H</title>
 <style>
@@ -170,7 +171,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -182,7 +183,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -228,6 +229,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome</a>
   <ul class="collapse">
   <li><a href="#quick-start" id="toc-quick-start" class="nav-link" data-scroll-target="#quick-start">Quick start</a></li>
+  <li><a href="#two-stages-one-article" id="toc-two-stages-one-article" class="nav-link" data-scroll-target="#two-stages-one-article">Two stages, one article</a></li>
   <li><a href="#what-is-reproduced" id="toc-what-is-reproduced" class="nav-link" data-scroll-target="#what-is-reproduced">What is reproduced</a></li>
   <li><a href="#what-is-not-reproduced" id="toc-what-is-not-reproduced" class="nav-link" data-scroll-target="#what-is-not-reproduced">What is <em>not</em> reproduced</a></li>
   <li><a href="#what-you-can-check" id="toc-what-you-can-check" class="nav-link" data-scroll-target="#what-you-can-check">What you can check</a></li>
@@ -243,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">A Calibrated Bayesian Bootstrap Interval for Mokken’s H</h1>
-<p class="subtitle lead">A replication guide — companion to Lee (2026)</p>
+<p class="subtitle lead">A replication guide — companion to Lee and Wind (2026)</p>
 </div>
 
 
@@ -251,16 +253,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quarto-title-meta">
 
     <div>
-    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-heading">Authors</div>
     <div class="quarto-title-meta-contents">
              <p>JoonHo Lee </p>
+             <p>Stefanie A. Wind </p>
           </div>
   </div>
     
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">August 2026</p>
+      <p class="date">October 2026</p>
     </div>
   </div>
   
@@ -276,31 +279,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1 class="unnumbered">Welcome</h1>
 <p>This is the replication guide for</p>
 <blockquote class="blockquote">
-<p><strong>A Calibrated Bayesian Bootstrap Confidence Interval for Mokken’s Scale-Level Scalability Coefficient.</strong> JoonHo Lee (2026). arXiv preprint (identifier forthcoming).</p>
+<p><strong>A Calibrated Bayesian Bootstrap Confidence Interval for Mokken’s Scale-Level Scalability Coefficient.</strong> JoonHo Lee and Stefanie A. Wind (2026). Preprint (identifier forthcoming).</p>
 </blockquote>
-<p>It walks through the package that rebuilds every number, figure and table in the paper: what is in it, how to run it, what each check proves, and where the limits are.</p>
-<p><strong>You need no external data.</strong> Clone, run four commands, and all 15 exhibits rebuild in about six seconds.</p>
+<p>It walks through the package that rebuilds every number, figure and table in the article and its Online Supplement: what is in it, how to run it, what each check proves, and where the limits are.</p>
+<p><strong>You need no external data.</strong> Clone, run four commands, and the 27 exhibits the article prints rebuild, together with the 15 of its confirmatory stage, in about 16 seconds.</p>
 <section id="quick-start" class="level2">
 <h2 class="anchored" data-anchor-id="quick-start">Quick start</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> 00_setup.R                          <span class="co"># reports what's missing; installs nothing</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> exhibits/00_build_all.R             <span class="co"># 9 figures + 6 floats + the ledger, ~6s</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_reproduction.R  <span class="co"># 16 / 16</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> verification/cold_start_rehearsal.sh   <span class="co"># everything, from a bare copy, ~12s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>R ≥ 4.1, ten CRAN packages, and three command-line tools. <code>00_setup.R</code> checks that exact contract. <code>bayesmokken</code> and <code>mokken</code> are <strong>optional</strong> — they are needed only for the independent oracle lane, not to rebuild a single exhibit.</p>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> exhibits/00_build_all.R             <span class="co"># both layers, ~16 s</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_reproduction.R  <span class="co"># 28 / 28 + 16 / 16</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> verification/cold_start_rehearsal.sh   <span class="co"># everything, from a bare copy, ~80 s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>macOS, R ≥ 4.1, eleven CRAN packages, and four command-line tools. <code>00_setup.R</code> checks that exact contract. <code>bayesmokken</code> and <code>mokken</code> are <strong>optional</strong> — they are needed only for the independent oracle lane, not to rebuild a single exhibit.</p>
+</section>
+<section id="two-stages-one-article" class="level2">
+<h2 class="anchored" data-anchor-id="two-stages-one-article">Two stages, one article</h2>
+<p>The article’s simulation evidence comes in two stages, and this package holds both.</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>What it established</th>
+<th>Rebuilt from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Confirmatory stage</strong></td>
+<td>a 32-cell, 108,000-replication test of the calibrated interval against prespecified acceptance criteria — all nine were met</td>
+<td>the frozen snapshot in <code>data-frozen/</code></td>
+</tr>
+<tr class="even">
+<td><strong>Paired comparison</strong></td>
+<td>the calibrated interval side by side with six standard intervals on fresh common samples from the same 32 population laws, plus four sensitivity modules</td>
+<td>the 32 saved-result files in <code>paired-comparison/data/</code></td>
+</tr>
+</tbody>
+</table>
+<p>The article’s main simulation evidence is the paired comparison. Six of the exhibits it prints come from the confirmatory stage: Figure 1, three appendix figures and two appendix tables.</p>
 </section>
 <section id="what-is-reproduced" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-reproduced">What is reproduced</h2>
-<p>From a frozen snapshot of a 32-cell, 108,000-replication confirmatory simulation and an application to the Scientific Reasoning Scale:</p>
 <ul>
-<li><strong>All 15 published exhibits</strong> — 9 figures and 6 LaTeX floats. The floats are byte-identical to the ones the paper prints; the figures match on page geometry and a fixed-DPI render hash.</li>
-<li><strong>The 196-key number ledger</strong>, byte-identical to the one the manuscript was verified against. Every quantitative claim in the paper is drawn from it.</li>
-<li><strong>62 of the manuscript’s 63 concordance checks</strong>, re-expressed against the rebuilt ledger rather than the shipped one. The 63rd is a property of the manuscript’s text and is checked where the text lives.</li>
+<li><strong>All 27 exhibits the article prints</strong> — 11 figures and 16 LaTeX floats, in the manuscript’s own layout under <code>outputs/</code>. The floats are byte-identical to the published build; the figures match on page geometry and a fixed-DPI render hash.</li>
+<li><strong>The article’s 1,402-key number ledger</strong>, byte-identical to the one the manuscript was verified against.</li>
+<li><strong>The article’s own number audit</strong>, run unchanged against the rebuilt ledger: all 28 of its regeneration and data checks pass.</li>
+<li><strong>The confirmatory stage on its own</strong> — its 15 exhibits and 196-key ledger under <code>outputs/confirmatory-stage/</code>, with 62 of the 63 concordance checks of the manuscript version that first reported it.</li>
 </ul>
 </section>
 <section id="what-is-not-reproduced" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-not-reproduced">What is <em>not</em> reproduced</h2>
-<p>The confirmatory run itself. Twelve parallel workers on a 32-core cloud instance produced 395 MB of raw output; re-running it is documented rather than enabled, in <a href="./05-simulation-pipeline.html">the pipeline chapter</a>.</p>
-<p>The reasoning is in <code>provenance/publication-boundary.md</code>: <strong>395 MB of raw output is an input to the claims, not a claim.</strong> What ships instead is the tier at which the science happens — and, unusually, the raw tier underneath it as well, because it compresses to 34 MB.</p>
+<p>The stochastic computation of either stage. The confirmatory run used twelve parallel workers on a 32-core cloud instance and produced 395 MB of raw output; re-running it is documented rather than enabled, in <a href="./05-simulation-pipeline.html">the pipeline chapter</a>. The paired comparison ran on Google Cloud; its engine ships as source and generates samples only on a verified cloud node.</p>
+<p>The reasoning is in <code>provenance/publication-boundary.md</code>: <strong>raw output is an input to the claims, not a claim.</strong> What ships instead is the tier at which the science happens — and, for the confirmatory stage, the raw tier underneath it as well, because it compresses to 34 MB.</p>
 </section>
 <section id="what-you-can-check" class="level2">
 <h2 class="anchored" data-anchor-id="what-you-can-check">What you can check</h2>
@@ -319,11 +353,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td>Does the data follow from a documented pipeline?</td>
-<td><a href="./05-simulation-pipeline.html">Pipeline</a>, <code>reference-code/</code></td>
+<td><a href="./05-simulation-pipeline.html">Pipeline</a>, <code>reference-code/</code>, <code>paired-comparison/engine/</code></td>
 </tr>
 <tr class="odd">
-<td>Was the pipeline tuned after seeing results?</td>
-<td><a href="./08-governance.html">Governance</a>, <code>verify_governance.R</code></td>
+<td>Was anything tuned after seeing results?</td>
+<td><a href="./08-governance.html">Governance</a>, <code>verify_governance.R</code>, <code>verify_paired_governance.R</code></td>
 </tr>
 </tbody>
 </table>
@@ -331,11 +365,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="how-to-read-this-guide" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-read-this-guide">How to read this guide</h2>
-<p>Chapters 2 and 3 are practical — get it running, know what the data is. Chapter 4 is the method, stated carefully, including what the interval deliberately does <strong>not</strong> claim. Chapters 5 to 8 follow the evidence from the pipeline through the exhibits to the governance record. Chapter 9 is the honest list of what is checked and what is still a limitation.</p>
+<p>Chapters 2 and 3 are practical — get it running, know what the data is. Chapter 4 is the method, stated carefully, including what the interval deliberately does <strong>not</strong> claim. Chapters 5 to 8 follow the evidence from the two pipelines through the exhibits to the governance record. Chapter 9 is the honest list of what is checked and what is still a limitation.</p>
 </section>
 <section id="software-and-licence" class="level2">
 <h2 class="anchored" data-anchor-id="software-and-licence">Software and licence</h2>
-<p><code>bayesmokken</code> ≥ 0.9.0 implements the method and is pinned, not vendored: <a href="https://github.com/joonho112/bayesmokken" class="uri">https://github.com/joonho112/bayesmokken</a>.</p>
+<p><code>bayesmokken</code> 0.10.0 implements the method and is pinned, not vendored: <a href="https://github.com/joonho112/bayesmokken" class="uri">https://github.com/joonho112/bayesmokken</a>.</p>
 <p>Code is MIT. Data, exhibits and this guide are CC BY 4.0, with the SRS responses redistributed under their depositors’ own CC BY 4.0 terms — see <a href="./03-data.html">the data chapter</a>.</p>
 
 

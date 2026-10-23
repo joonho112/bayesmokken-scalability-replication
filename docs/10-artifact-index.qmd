@@ -6,19 +6,29 @@ Where everything is, and which register describes it.
 
 | File | Rows | What it records |
 |---|---:|---|
-| `provenance/ship-ledger.csv` | 284 | every upstream file, its verdict, and why |
-| `provenance/package-file-origins.csv` | 251 | every shipped file → upstream path, size, uncompressed digest |
-| `provenance/release-files.csv` | 405 | exact public file set, class, and governing licence |
+| `provenance/ship-ledger.csv` | 284 | every upstream file of the confirmatory stage, its verdict, and why |
+| `provenance/package-file-origins.csv` | 251 | every shipped file of that stage → upstream path, size, uncompressed digest |
+| `provenance/release-files.csv` | 629 | exact public file set, class, and governing licence |
 | `provenance/shared-harness-files.csv` | 14 | reviewed cross-package base set and SHA-256 |
-| `provenance/runnable-code.csv` | 38 | exact executable audit surface |
-| `provenance/reproduction-map.csv` | 16 | exhibit → generator → frozen inputs → parity method |
-| `provenance/manuscript-artifact-contract.csv` | 16 | exhibit → printed label → claim supported |
-| `provenance/chart-specs.csv` | 10 | each figure's axis mapping, band, and direction claim |
-| `provenance/excluded-digests.csv` | 29 | what was excluded, with a reason each |
-| `provenance/redactions.csv` | 3 | every file modified before shipping, with both digests |
+| `provenance/runnable-code.csv` | 41 | exact executable audit surface |
+| `provenance/reproduction-map.csv` | 28 | the article's exhibits → generator → inputs → parity method |
+| `provenance/manuscript-artifact-contract.csv` | 28 | the article's exhibits → printed label → claim supported → kind |
+| `provenance/chart-specs.csv` | 20 | each article figure's axis mapping, drawn range, band, and direction claim |
+| `provenance/reproduction-map-confirmatory-stage.csv` | 16 | the confirmatory stage's exhibits → generator → frozen inputs → parity method |
+| `provenance/manuscript-artifact-contract-confirmatory-stage.csv` | 16 | the confirmatory stage's exhibits → printed label → claim supported |
+| `provenance/chart-specs-confirmatory-stage.csv` | 10 | the confirmatory stage's figure specs |
+| `provenance/excluded-digests.csv` | 32 | what was excluded, with a reason each |
+| `provenance/redactions.csv` | 12 | every file modified before shipping, with both digests |
 | `provenance/governance/DIGESTS.csv` | 67 | every governance file with its SHA-256 |
 | `reference-code/ARCHIVAL-DIGESTS.csv` | 52 | archival vs shipped digest for every reference file |
-| `verification/expected/exhibit-parity.csv` | 15 | the parity target, taken from the published build |
+| `verification/expected/exhibit-parity.csv` | 27 | the article's parity target, taken from the published build |
+| `verification/expected/confirmatory-stage/exhibit-parity.csv` | 15 | the confirmatory stage's parity target |
+| `verification/expected/v7-check-register.csv` | 122 | every check of the article's own number audit, with its category |
+| `paired-comparison/SOURCES.csv` | 175 | every file of the paired comparison → its source, with both digests |
+| `paired-comparison/MANIFEST-sha256.txt` | 178 | SHA-256 of every file of the paired comparison |
+| `paired-comparison/PAYLOAD-MAP.csv` | 37 | the lock's runtime payload → its copies here |
+| `paired-comparison/notes/data-manifest-sha256.txt` | 32 | the saved-result files the article's audit pins |
+| `paired-comparison/notes/legacy-assets-v7-sha256.txt` | 9 | the confirmatory-stage display files the manuscript keeps frozen |
 
 **Digests of record are of uncompressed content.** Gzip output is not
 byte-stable across implementations, so a container-level hash would fail on
@@ -32,28 +42,41 @@ another machine for no scientific reason.
 ├── common/R/
 │   ├── paths.R               the only file that resolves a location
 │   └── io.R                  typed readers; assert on every read
-├── data-frozen/              36 MB, 120 files — see CODEBOOK.md
+├── data-frozen/              the confirmatory stage: 36 MB, 120 evidence files — see CODEBOOK.md
 │   ├── design/               the 32-cell design and truth lock
 │   ├── confirmatory/         11 files, the run's final output
 │   ├── worker-tiers/         648k endpoints + 324k scores + 108k seeds
 │   ├── empirical/            34 SRS artifacts + the CC-BY response mirror
 │   ├── validation/           the Phase 8 interval-validation artifacts
 │   └── receipts/             two cross-cutting locked receipts
-├── exhibits/                 the runnable layer, 10 files
-├── outputs/                  9 figures, 6 floats, the 196-key ledger
-├── reference-code/           the pipeline, annotated, NEVER sourced
+├── paired-comparison/        the paired comparison
+│   ├── data/                 32 saved-result files
+│   ├── tools/                the article's own reconstruction scripts
+│   ├── floats/  figures/     the article's tables and figures, as deposited
+│   ├── protocol/             plan, contracts, designs, lock, manifests, truth
+│   ├── engine/               engine sources, cloud record, deterministic tests
+│   └── manuscript-records/   the Online Supplement's companion records
+├── exhibits/                 the runnable layer: 01–08 the confirmatory stage, 10_article_v7.R the article
+├── outputs/                  what the article prints: 11 figures, 16 floats, the 1,402-key ledger
+│   └── confirmatory-stage/   the confirmatory stage: 9 figures, 6 floats, the 196-key ledger
+├── reference-code/           the confirmatory pipeline, annotated, NEVER sourced
 ├── provenance/               boundary, seeds, governance, the registers
 ├── verification/             the gates, their controls, and the oracles
 └── docs/                     this guide
 ```
 
-## Two conventions carry the rest
+## Three conventions carry the rest
 
 **Absolute paths live in exactly one file.** `common/R/paths.R` resolves the
 package root by walking up to a `.replication-root` marker, and contains no
 absolute path itself. Every entry point works when invoked by absolute path
 from outside the clone — including from a directory whose name contains a
 space, which is what the cold-start rehearsal deliberately tests.
+
+**The article's own scripts run unchanged.** `exhibits/10_article_v7.R` runs
+`paired-comparison/tools/` in a scratch copy of the deposit and collects their
+outputs, so the scripts that built the manuscript build the archive and the
+deposit is never written to.
 
 **`reference-code/` is never sourced or executed by the registered runnable
 layer.** Verification may read it as archival text/data for banner and digest
@@ -78,7 +101,8 @@ the build with `reference-code/` unavailable.
 |---|---|
 | `data-frozen/CODEBOOK.md` | every tier, every column |
 | `data-frozen/worker-tiers/SCHEMA.md` | the raw tiers, including why six methods and not seven |
-| `reference-code/PIPELINE.md` | how the snapshot was produced, including how the run failed |
+| `reference-code/PIPELINE.md` | how the confirmatory snapshot was produced, including how the run failed |
+| `paired-comparison/README.md` | the paired comparison: modules, the article's two levels of reproduction, what is not deposited |
 | `provenance/publication-boundary.md` | what ships, what does not, and why |
 | `provenance/seed-tree.md` | the seed layout, measured rather than described |
 | `DATA_ACCESS.md` | the SRS provenance chain and how to re-obtain it |

@@ -170,7 +170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -225,12 +225,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#the-order" id="toc-the-order" class="nav-link active" data-scroll-target="#the-order"><span class="header-section-number">8.1</span> The order</a></li>
-  <li><a href="#what-ships" id="toc-what-ships" class="nav-link" data-scroll-target="#what-ships"><span class="header-section-number">8.2</span> What ships</a></li>
-  <li><a href="#four-documents-worth-opening" id="toc-four-documents-worth-opening" class="nav-link" data-scroll-target="#four-documents-worth-opening"><span class="header-section-number">8.3</span> Four documents worth opening</a></li>
-  <li><a href="#where-the-chain-stops-and-why" id="toc-where-the-chain-stops-and-why" class="nav-link" data-scroll-target="#where-the-chain-stops-and-why"><span class="header-section-number">8.4</span> Where the chain stops, and why</a></li>
-  <li><a href="#two-documented-departures-from-byte-identity" id="toc-two-documented-departures-from-byte-identity" class="nav-link" data-scroll-target="#two-documented-departures-from-byte-identity"><span class="header-section-number">8.5</span> Two documented departures from byte-identity</a></li>
-  <li><a href="#what-excluded-means-here" id="toc-what-excluded-means-here" class="nav-link" data-scroll-target="#what-excluded-means-here"><span class="header-section-number">8.6</span> What excluded means here</a></li>
+  <li><a href="#the-confirmatory-stage" id="toc-the-confirmatory-stage" class="nav-link active" data-scroll-target="#the-confirmatory-stage"><span class="header-section-number">8.1</span> The confirmatory stage</a>
+  <ul class="collapse">
+  <li><a href="#the-order" id="toc-the-order" class="nav-link" data-scroll-target="#the-order"><span class="header-section-number">8.1.1</span> The order</a></li>
+  <li><a href="#what-ships" id="toc-what-ships" class="nav-link" data-scroll-target="#what-ships"><span class="header-section-number">8.1.2</span> What ships</a></li>
+  <li><a href="#four-documents-worth-opening" id="toc-four-documents-worth-opening" class="nav-link" data-scroll-target="#four-documents-worth-opening"><span class="header-section-number">8.1.3</span> Four documents worth opening</a></li>
+  <li><a href="#where-the-chain-stops-and-why" id="toc-where-the-chain-stops-and-why" class="nav-link" data-scroll-target="#where-the-chain-stops-and-why"><span class="header-section-number">8.1.4</span> Where the chain stops, and why</a></li>
+  </ul></li>
+  <li><a href="#the-paired-comparison" id="toc-the-paired-comparison" class="nav-link" data-scroll-target="#the-paired-comparison"><span class="header-section-number">8.2</span> The paired comparison</a></li>
+  <li><a href="#documented-departures-from-byte-identity" id="toc-documented-departures-from-byte-identity" class="nav-link" data-scroll-target="#documented-departures-from-byte-identity"><span class="header-section-number">8.3</span> Documented departures from byte-identity</a></li>
+  <li><a href="#what-excluded-means-here" id="toc-what-excluded-means-here" class="nav-link" data-scroll-target="#what-excluded-means-here"><span class="header-section-number">8.4</span> What excluded means here</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/docs/08-governance.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -257,11 +261,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>A replication package can show that the exhibits follow from the data and that the data follows from a pipeline. Neither shows that the pipeline was not tuned after the results were seen. That is what this tier is for.</p>
-<p>The claim is narrow and checkable: <strong>every rule was serialized into a hash-locked file before the outcome it governs existed.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_governance.R</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   references: 114   resolved: 114   dangling: 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<section id="the-order" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="the-order"><span class="header-section-number">8.1</span> The order</h2>
+<p>The claim is narrow and checkable: <strong>every rule was serialized into a hash-locked file before the outcome it governs existed.</strong> Each stage has its own record and its own gate:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_governance.R          <span class="co"># the confirmatory stage</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   references: 114   resolved: 114   dangling: 0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_paired_governance.R   <span class="co"># the paired comparison</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   10 passed, 0 failed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="the-confirmatory-stage" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="the-confirmatory-stage"><span class="header-section-number">8.1</span> The confirmatory stage</h2>
+<section id="the-order" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="the-order"><span class="header-section-number">8.1.1</span> The order</h3>
 <pre><code>protocol lock, method and acceptance lock, cell allocation, truth lock
         │   hash-bound, pre-outcome
         ▼
@@ -277,8 +285,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    result lock, authority release</code></pre>
 <p>Each arrow is a receipt carrying a SHA-256, and each receipt names the digest of the authority it descends from.</p>
 </section>
-<section id="what-ships" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="what-ships"><span class="header-section-number">8.2</span> What ships</h2>
+<section id="what-ships" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="what-ships"><span class="header-section-number">8.1.2</span> What ships</h3>
 <table class="table">
 <colgroup>
 <col style="width: 50%">
@@ -310,21 +318,82 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="four-documents-worth-opening" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="four-documents-worth-opening"><span class="header-section-number">8.3</span> Four documents worth opening</h2>
+<section id="four-documents-worth-opening" class="level3" data-number="8.1.3">
+<h3 data-number="8.1.3" class="anchored" data-anchor-id="four-documents-worth-opening"><span class="header-section-number">8.1.3</span> Four documents worth opening</h3>
 <p><strong><code>v3-restart-method-and-acceptance-lock-v1.json</code></strong> — which interval methods were in the running and what would count as acceptance, fixed before any of them was evaluated on this data.</p>
 <p><strong><code>frozen-interval-candidate-set-v1.csv</code></strong> and <strong><code>frozen-interval-selection-rules-v1.csv</code></strong> (under <code>data-frozen/validation/</code>) — the pre-declared candidate set and selection rules from the earlier Phase 8 study. This is the record that the <em>method itself</em> was chosen before its confirmatory outcome existed, which is a stronger claim than that the analysis was fixed.</p>
 <p><strong><code>v3-truth-serialization-diagnostic-receipt-v1.json</code></strong> — a defect found, confirmed and bounded <em>before</em> the gate, with the audit explicitly recording that it computed no outcome metric. Discussed in <a href="./05-simulation-pipeline.html#a-defect-was-found-confirmed-and-bounded-before-the-gate">the pipeline chapter</a>.</p>
 <p><strong><code>independent-validation-checks-v2.csv</code></strong> — 14 checks run by a separate validator against the finalized results.</p>
 </section>
-<section id="where-the-chain-stops-and-why" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="where-the-chain-stops-and-why"><span class="header-section-number">8.4</span> Where the chain stops, and why</h2>
+<section id="where-the-chain-stops-and-why" class="level3" data-number="8.1.4">
+<h3 data-number="8.1.4" class="anchored" data-anchor-id="where-the-chain-stops-and-why"><span class="header-section-number">8.1.4</span> Where the chain stops, and why</h3>
 <p>Receipt chains regress. The v3 receipts name the Phase 8 and Phase 10 authorities they inherit; those name their own predecessors; and so on back through the research programme. Chasing that to its root would pull several earlier studies into a package none of them is an input to.</p>
 <p>So the gate is <strong>scoped</strong>: it verifies every reference made by a <em>v3 confirmatory</em> receipt. The direct ancestry ships under <code>governance/ancestry/</code> as context, and the references those ancestry files make in turn are out of scope — they belong to the records of the studies that produced them.</p>
 <p>This is a decision, not an omission, and it is written into <code>verify_governance.R</code> as a named constant with the reasoning in the file header.</p>
 </section>
-<section id="two-documented-departures-from-byte-identity" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="two-documented-departures-from-byte-identity"><span class="header-section-number">8.5</span> Two documented departures from byte-identity</h2>
+</section>
+<section id="the-paired-comparison" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="the-paired-comparison"><span class="header-section-number">8.2</span> The paired comparison</h2>
+<p>The second stage was fixed by an internal protocol lock, <code>paired-comparison/protocol/lock.json</code> (<code>PAPERA-V4-REVISION-20261006-v1</code>), recorded after the confirmatory results were known and before any new sample was drawn. It is a time-ordered internal record, not an external preregistration, and the article says so.</p>
+<p><code>verify_paired_governance.R</code> checks the chain the lock starts:</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>What it ties together</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the lock itself</td>
+<td>frozen status, no new outcome seen, no local stochastic run</td>
+</tr>
+<tr class="even">
+<td>lock ↔︎ sidecar ↔︎ redaction record</td>
+<td>the upstream digest in <code>lock.json.sha256</code>, the shipped bytes in <code>provenance/redactions.csv</code></td>
+</tr>
+<tr class="odd">
+<td>lock ↔︎ <code>config.yml</code></td>
+<td>lock id, 32 laws, 59 conditions, 198,001 samples, 1,596,820 endpoint rows, 32 saved-result files</td>
+</tr>
+<tr class="even">
+<td>the schedule</td>
+<td>198,001 scientific and 37 pilot outer samples over the eight manifests</td>
+</tr>
+<tr class="odd">
+<td>the eight manifests</td>
+<td>each sidecar equals the lock; the five shipped ones are its bytes after a recorded redaction; the three production manifests that do not ship are excluded with a reason</td>
+</tr>
+<tr class="even">
+<td>the runtime payload</td>
+<td><code>payload-manifest.csv</code> is the lock’s; 36 of its 37 files ship byte-identical, the one rewritten file carries both digests</td>
+</tr>
+<tr class="odd">
+<td>design and provenance</td>
+<td>the condition register, the finite-draw design and the eight provenance files are the lock’s bytes</td>
+</tr>
+<tr class="even">
+<td>the population truth</td>
+<td>its sidecar, its validation receipt, and every saved result that names it</td>
+</tr>
+<tr class="odd">
+<td>the saved results</td>
+<td>each names a scientific manifest of the lock</td>
+</tr>
+<tr class="even">
+<td>the cloud receipts</td>
+<td>the GCP smoke passed on the lock’s pilot manifest; the environment lock names the protocol lock</td>
+</tr>
+</tbody>
+</table>
+<p>It is separate from <code>verify_governance.R</code> because that gate is shared byte-for-byte with the companion package.</p>
+</section>
+<section id="documented-departures-from-byte-identity" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="documented-departures-from-byte-identity"><span class="header-section-number">8.3</span> Documented departures from byte-identity</h2>
 <p>A package may modify what it ships <strong>only if it records what the file was before</strong>. Two kinds of change were made here, and both are on record:</p>
 <table class="table">
 <colgroup>
@@ -341,9 +410,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>Three files redacted</td>
+<td>Twelve files redacted</td>
 <td><code>provenance/redactions.csv</code></td>
-<td><code>ppsrs-source-lock-v1.csv</code> recorded four files by absolute path under the author’s home directory; the paths were rewritten project-relative. Two v3 governance files named the local command-line harness in their <code>cause</code> string; that name describes the authoring environment rather than the scientific record, and was removed. Every digest, size, status and count is untouched.</td>
+<td>In the confirmatory stage, <code>ppsrs-source-lock-v1.csv</code> recorded four files by absolute path under the author’s home directory; the paths were rewritten project-relative. Two v3 governance files named the local command-line harness in their <code>cause</code> string; that name describes the authoring environment rather than the scientific record, and was removed. In the paired comparison, nine lock, manifest, environment and test records carried machine-local paths, replaced by project-relative paths or, for the cloud node’s library, a labelled prefix. Every digest, size, status and count is untouched.</td>
 </tr>
 <tr class="even">
 <td>52 reference-code files bannered</td>
@@ -352,11 +421,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p><code>verify_governance.R</code> accepts the pre-modification digest from either register. That is what lets both departures coexist with a chain that closes — and it is why the rule is <em>record it</em>, not <em>avoid it</em>.</p>
+<p><code>verify_governance.R</code> accepts the pre-modification digest from either register, and <code>verify_paired_governance.R</code> requires the redactions of the lock, its manifests and its one rewritten payload file to close between the lock’s digest and the shipped bytes. That is what lets both departures coexist with a chain that closes — and it is why the rule is <em>record it</em>, not <em>avoid it</em>.</p>
 </section>
-<section id="what-excluded-means-here" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="what-excluded-means-here"><span class="header-section-number">8.6</span> What excluded means here</h2>
-<p><code>provenance/excluded-digests.csv</code> holds 29 rows: files a receipt names that this package deliberately does not ship, each with a reason. Two transport containers whose contents ship individually, the scheduling metadata, and the author’s project log for one step.</p>
+<section id="what-excluded-means-here" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="what-excluded-means-here"><span class="header-section-number">8.4</span> What excluded means here</h2>
+<p><code>provenance/excluded-digests.csv</code> holds 32 rows: files a receipt or lock names that this package deliberately does not ship, each with a reason. Two transport containers whose contents ship individually, the scheduling metadata, the author’s project log for one step, and the paired comparison’s three production job manifests.</p>
 <p>A reference to an excluded file therefore resolves to <strong>a documented decision</strong> rather than to nothing. The distinction matters: a chain with a dangling reference and a chain with a recorded exclusion look identical to a careless checker and completely different to a careful reader.</p>
 
 

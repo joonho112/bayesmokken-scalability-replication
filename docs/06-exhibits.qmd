@@ -1,7 +1,8 @@
 # The exhibits
 
-All 15, with the generator that builds each, the frozen inputs it reads, and
-the claim it supports. Everything here rebuilds in about six seconds:
+All 27 that the article prints, with the generator that builds each, the
+inputs it reads, and the claim it supports — and then the confirmatory stage's
+own 15. Everything here rebuilds in about 16 seconds:
 
 ```bash
 Rscript exhibits/00_build_all.R
@@ -9,14 +10,17 @@ Rscript exhibits/00_build_all.R
 
 The machine-readable version of this chapter is
 `provenance/reproduction-map.csv` (generator and inputs) and
-`provenance/manuscript-artifact-contract.csv` (printed label and claim).
-`verify_semantics.R` asserts the two agree in both directions.
+`provenance/manuscript-artifact-contract.csv` (printed label and claim), with
+the confirmatory stage's own pair in `reproduction-map-confirmatory-stage.csv`
+and `manuscript-artifact-contract-confirmatory-stage.csv`. `verify_semantics.R`
+asserts that each pair agrees in both directions and that every declared input
+exists.
 
 ## How parity is checked
 
 **Floats** are compared **byte for byte**. LaTeX has no rendering tolerance: if
-a `.tex` differs at all, something real changed. All six are byte-identical to
-what the paper prints.
+a `.tex` differs at all, something real changed. All 16 are byte-identical to
+what the article prints.
 
 **Figures** are compared by page geometry plus the SHA-256 of a **150-dpi
 raster render**. PDF bytes are not usable — quartz embeds a creation timestamp,
@@ -24,6 +28,24 @@ so every figure's container changes on every run even when every pixel is
 identical.
 
 The target is the **published manuscript build**, not this package's output.
+
+## Where each exhibit comes from
+
+Two kinds, recorded in the contract's `kind` column:
+
+- **generated** — the paired comparison's exhibits and the ledger, built by
+  the article's own scripts in `paired-comparison/tools/`, run unchanged by
+  `exhibits/10_article_v7.R`. Every headline value a figure draws is asserted
+  against the ledger before the file is written, and every printed table cell
+  is witnessed in `floats/table-bindings.csv` with its source file, row and
+  column.
+- **legacy** — the six confirmatory-stage exhibits the article prints. The four
+  figures are the confirmatory stage's own renders, placed under their article
+  names; the article's PDFs of them are byte-identical to the earlier ones. The
+  two tables changed layout and captions in the final version but not numbers,
+  so they ship as the article's bytes, digest-pinned in
+  `paired-comparison/notes/legacy-assets-v7-sha256.txt`, and their numeric cells
+  are compared with the tables rebuilt from the frozen snapshot.
 
 ---
 
@@ -33,127 +55,180 @@ The target is the **published manuscript build**, not this package's output.
 
 ![](assets/fig1_concept.png)
 
-`01_fig1_concept.R`. Four stages on the SRS data: the observed response matrix,
-three illustrative Dirichlet weight draws, the induced BB distribution of scale
-H, and the raw interval with its width calibration.
+Legacy: the confirmatory stage's `01_fig1_concept.R`. Four stages on the SRS
+data: the observed response matrix, three illustrative Dirichlet weight draws,
+the induced BB distribution of scale H from 50,000 draws, and the raw interval
+with its width calibration.
 
 Reads the **response mirror directly** — which is why that mirror is a hard
 dependency of this package. The weight draws in stage 2 are display-only and
-seeded; every reported statistic comes from a locked artifact.
+seeded; every reported statistic comes from a locked artifact. The
+distribution panel is drawn over [.085, .185], which holds all but 52 of the
+50,000 draws; ggplot reports the density's tails beyond that range as removed
+rows when it builds.
 
-### Figure 2 — the design
+### Figure 2 — design and chronology
 
 ![](assets/fig2_design.png)
 
-`02_fig2_design.R`, from the SF04 truth lock. The 32 cells over *n* and *J*,
-with the regular and stress domains distinguished.
+`02_fig2_design.R`, from `core-cells.csv`. (a) The four data-generating
+mechanisms. (b) The eight N × J design points shared by all families, each
+filled by how many of its four family versions are regular versus stress.
+(c) The recorded chronology, from training and held-out selection to the paired
+comparison.
 
-This is the one exhibit whose generator comes from the **v3 arXiv build** rather
-than the journal build: v3 relaid it out full-width with the legend below.
-Content is unchanged; the parity target is the v3 output.
-
-### Figure 3 — coverage
+### Figure 3 — family-level coverage and length
 
 ![](assets/fig3_coverage.png)
 
-`03_fig3_coverage.R`, from `family_metrics-v1.csv` and the eligibility table.
+`03_fig3_coverage.R`, from `core-aggregates.csv`: the six standard intervals in
+the 22 regular cells.
 
 Panel (a): family-level unconditional coverage on the **x**-axis, method on the
-y-axis, with the frozen band [.925, .975] as a vertical ribbon and nominal .95
-as a dashed line. Panel (b): relative length on x against coverage on y — the
-band is **horizontal** there.
+y-axis, with pointwise 95 % Monte Carlo intervals and nominal .95 dashed. The
+axis is focused on .93 to .97 — a **display range, not an acceptance band**,
+as the caption says. Panel (b): length relative to the raw BB interval on x
+against coverage on y; points right of 0 % are longer than the raw interval.
 
-That the band's orientation differs between the two panels is exactly the kind
-of thing `provenance/chart-specs.csv` records, so a caption cannot drift from
-the mapping.
+`verify_semantics.R` checks both panels' claims on the data: no plotted value
+falls outside either drawn range, the calibrated interval is right of 0 % in all
+four families, and it is the one drawn dark blue and enlarged.
 
-### Figure 4 — cell-level coverage
+### Figure 4 — cell-level behaviour
 
 ![](assets/fig4_cells.png)
 
-`04_fig4_cells.R`. Design cells on x ordered by sample size, coverage on y, with
-a segment running from the raw estimate to the calibrated one.
+`04_fig4_cells.R`, from `core-cells.csv` and `core-paired.csv`. (a) Design cells
+on x ordered by sample size within family, coverage on y, light circles raw and
+dark circles calibrated, a segment between them. (b) Paired coverage
+differences. (c) Length ratios.
 
-The direction of that segment is a claim, and `verify_semantics.R` tests it:
-calibrated coverage ≥ raw coverage in **all 22** regular cells.
+The segment's direction is a claim, and the gate tests it: calibrated coverage
+**above** raw in all 22 regular cells. So are the signs — (b) is calibrated
+minus comparator and (c) calibrated over comparator, in every row.
 
-### Figure 5 — the stress cells
+### Figure 5 — the stress conditions
 
 ![](assets/fig5_stress.png)
 
-`05_fig5_stress.R`, from `stress_evidence-v1.csv`. The ten stress-diagnostic
-cells, displayed separately from the regular ones and never averaged into them.
+`05_fig5_stress.R`, from `core-cells.csv` and the stress registry. The ten
+prespecified stress cells, grouped by stress condition, displayed separately
+from the regular ones and never averaged into them. (a) The share of scheduled
+replications yielding a defined interval; (b) unconditional coverage. Circles
+are resampling intervals, squares analytic ones.
 
 ### Figure 6 — the SRS application
 
 ![](assets/fig6_srs.png)
 
-`06_fig6_ppsrs.R`. Item and pair structure, and the calibrated interval. The
-0.30 reference line is descriptive only — no threshold is tested and no
-probability of exceeding it is reported.
+`06_fig6_srs.R`. (a) Item descriptives; (b) all 55 pair coefficients, the five
+negative ones warm; (c) the BB distribution with all six 95 % intervals. The .30
+reference line is descriptive only — no threshold is tested and no probability
+of exceeding it is reported.
 
----
-
-## Supplement figures
-
-### Figure F1 — all seven methods
-
-![](assets/FigF1_cells_all_methods.png)
-
-`08_osm_figures.R`, from `cell_metrics-v1.csv`. Cell-level coverage for every
-method, including the comparators that issue typed refusals.
-
-### Figure F2 — interval length
-
-![](assets/FigF2_lengths.png)
-
-Conditional mean length by method — conditional, and labelled so. The
-calibrated interval is **wider** than the raw one; `verify_semantics.R` asserts
-that direction in all four families.
-
-### Figure G1 — SRS sensitivity
-
-![](assets/FigG1_srs_sensitivity.png)
-
-Interval stability across seeds and draw counts.
-
----
-
-## The floats
-
-All six byte-identical to the published `.tex`.
+## Main tables
 
 | File | Printed as | Content |
 |---|---|---|
-| `tab3_family.tex` | Table 1 | family-level coverage and mean length, all 7 methods |
-| `tab4_srs.tex` | Table 2 | the SRS application summary |
-| `tabF1_cells_calibrated.tex` | Table F1 | per-cell results, calibrated |
-| `tabF2_cells_raw.tex` | Table F2 | per-cell results, raw equal-tail |
-| `tabF3_stress.tex` | Table F3 | the stress-diagnostic cells |
-| `tabG1_items.tex` | Table G1 | SRS per-item scalability |
+| `tab1_family.tex` | Table 1 | family-level unconditional coverage and mean length, six standard intervals |
+| `tab2_paired.tex` | Table 2 | paired coverage differences and length ratios, calibrated against each comparator |
+| `tab3_srs.tex` | Table 3 | scale-level results for the fixed 11-item SRS |
 
-::: {.callout-note}
-## One presentational wrapper lives in the generator
+---
 
-`tab3_family.tex` is wrapped in an `adjustbox` that shrinks its nine-column body
-to the text block — it overran the measure by 88.7 pt at the arXiv build's
-6-inch width, and neither `\footnotesize` nor `\scriptsize` closes that gap.
+## Online Supplement figures
 
-The published float carries that wrapper, so `07_tables.R` emits it. A
-replication package whose generator produced something the paper does not print
-would be reproducing a draft. No value, column or note is affected.
-:::
+| Exhibit | Printed as | Content |
+|---|---|---|
+| `historical/FigH_family_sf04` | Figure F.1 | confirmatory stage: family-level coverage and length, all seven methods (legacy) |
+| `historical/FigH_cells_sf04` | Figure F.2 | confirmatory stage: cell-level coverage, all seven methods (legacy) |
+| `historical/FigH_lengths_sf04` | Figure F.3 | confirmatory stage: conditional mean length, the three eligible methods (legacy) |
+| `FigF4_fresh_cells_all_methods` | Figure F.4 | paired comparison: cell-level coverage, six standard intervals and two screened diagnostics |
+| `FigF5_matched_ties` | Figure F.5 | modules B and C: matched comparisons and designated-pair gaps |
 
-## The ledger
+The three confirmatory-stage figures ship as PDFs only, as in the article, under
+`outputs/figures/historical/`.
 
-`outputs/key_numbers.csv` — 196 keys, one per registered quantity, each with
-the locked artifact it came from.
+### Figure F.4 — all eight intervals, cell by cell
 
-It is **byte-identical** to `tools/key_numbers.csv` in the manuscript, and its
-SHA-256 (`d128c692ce2b3c21…`) is the constant the manuscript's own verifier
-carries. That single fact is the strongest evidence in the package: the frozen
-snapshot carries the paper's entire numeric basis exactly, not approximately.
+![](assets/FigF4_fresh_cells_all_methods.png)
 
-Every generator asserts its displayed headline values against this ledger
-**before writing a file**, so a figure cannot show a number the ledger does not
-contain.
+`07_supp_figures.R`, from `core-cells.csv`. The caption is careful: the two
+diagnostic rows' undefined results at empirical margin ties, most frequent at
+J = 10 and J = 20, are a property of their screening rules, not of the standard
+intervals. The gate checks exactly that — no standard interval is undefined at
+those J. (Twelve standard intervals are undefined elsewhere, all in one HMTC
+cell at N = 60, J = 3.)
+
+### Figure F.5 — matched comparisons and ties
+
+![](assets/FigF5_matched_ties.png)
+
+`07_supp_figures.R`, from `B-all-method-cells.csv` and `C-all-method-cells.csv`.
+(a) Module B at target H = .30: one population law across N at J = 10, and a
+different item set for each J at N = 200. (b) Module C: coverage by
+designated-pair gap g, where g = 0 is an exact population tie.
+
+## Online Supplement tables
+
+| File | Printed as | Content |
+|---|---|---|
+| `tabF1_cells_comparison.tex` | Table F.1 | confirmatory stage: raw and calibrated BB in all 22 regular cells |
+| `tabF3_stress.tex` | Table F.2 | confirmatory stage: the stress cells, all seven methods (legacy) |
+| `tabF4_fresh_coverage.tex` | Table F.3 | unconditional coverage, six standard intervals, all 32 cells |
+| `tabF5_fresh_yield.tex` | Table F.4 | interval yield where a standard interval was ever undefined |
+| `tabF6_fresh_length.tex` | Table F.5 | mean length, six standard intervals, all 32 cells |
+| `tabF4b_fresh_diagnostics.tex` | Table F.6 | the two screened diagnostics: coverage and yield |
+| `tabF7_paired_aggregates.tex` | Table F.7 | every family-level and overall paired contrast |
+| `tabF8_matched.tex` | Table F.8 | module B: matched N and J comparisons |
+| `tabF9_ties.tex` | Table F.9 | module C: designated-pair gaps and ties |
+| `tabF10_draws.tex` | Table F.10 | module D: finite draw counts |
+| `tabF11_status.tex` | Table F.11 | interval availability and warnings |
+| `tabG2_srs_all.tex` | Table G.1 | every SRS interval record: eight constructions, three draw counts |
+| `tabG1_items.tex` | Table G.2 | SRS item descriptives (legacy) |
+
+The file names are the manuscript's own and do not follow the printed numbering.
+
+## The article's ledger
+
+`outputs/key_numbers.csv` — 1,402 keys, each with the saved-result file it was
+computed from. It is **byte-identical** to the manuscript's
+`tools/key_numbers_v5.csv`, and the article's own audit runs its regeneration
+and data checks against this rebuilt copy:
+
+```bash
+python3 verification/verify_manuscript_numbers_v7.py   # 28 / 28 portable checks
+```
+
+---
+
+## The confirmatory stage's own exhibits
+
+`outputs/confirmatory-stage/` holds the 15 exhibits the confirmatory stage was
+first reported with, rebuilt from `data-frozen/` by `exhibits/01_…`–`08_…`,
+against the build of the manuscript version that first printed them.
+
+| Exhibit | What |
+|---|---|
+| `fig1_concept` … `fig6_srs` | the stage's six main figures |
+| `FigF1_cells_all_methods`, `FigF2_lengths`, `FigG1_srs_sensitivity` | its three supplement figures |
+| `tab3_family`, `tab4_srs`, `tabF1_cells_calibrated`, `tabF2_cells_raw`, `tabF3_stress`, `tabG1_items` | its six floats, byte-identical to that build |
+
+Four of those figures (`fig1_concept`, `fig3_coverage`, `FigF1_cells_all_methods`,
+`FigF2_lengths`) and two of those tables are what the article prints as its
+legacy exhibits. Two details belong to this layer:
+
+- Its Figure 2 generator comes from the **v3 arXiv build** rather than the
+  journal build: v3 relaid it out full-width with the legend below. Content is
+  unchanged; the parity target is the v3 output.
+- `tab3_family.tex` is wrapped in an `adjustbox` that shrinks its nine-column
+  body to the text block, because the published float carries that wrapper and
+  `07_tables.R` must emit what was printed. No value, column or note is
+  affected.
+
+Its ledger, `outputs/confirmatory-stage/key_numbers.csv` — 196 keys — is
+**byte-identical** to the manuscript ledger of that version, SHA-256
+`d128c692ce2b3c21…`, the constant that manuscript's own verifier carries: the
+frozen snapshot carries the stage's entire numeric basis exactly, not
+approximately. Every generator of the layer asserts its displayed headline
+values against it **before writing a file**.

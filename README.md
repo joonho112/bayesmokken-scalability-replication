@@ -8,18 +8,22 @@ This repository is the replication package for
 
 > **A Calibrated Bayesian Bootstrap Confidence Interval for Mokken's
 > Scale-Level Scalability Coefficient.**
-> JoonHo Lee (2026). arXiv preprint (identifier forthcoming).
-> <!-- TODO(author): replace with the arXiv identifier / DOI once posted. -->
+> JoonHo Lee and Stefanie A. Wind (2026). Preprint (identifier forthcoming).
+> <!-- TODO(author): replace with the preprint identifier / DOI once posted. -->
 
-It contains the code that produces every number, figure and table in the paper;
-the frozen data those exhibits are built from; the complete raw evidence
-underneath it; an annotated reference copy of the pipeline that produced it; and
-the governance record showing what was fixed before what. A rendered walkthrough
-is the [**replication guide**](https://joonho112.github.io/bayesmokken-scalability-replication/)
+The article rests on two simulation stages and an empirical application. This
+package contains the code that produces every number, figure and table of the
+article and its Online Supplement; the saved results those exhibits are built
+from; the complete raw evidence of the confirmatory stage; an annotated
+reference copy of the pipeline that produced it; the protocol locks and receipts
+showing what was fixed before what; and the paired comparison's engine sources
+and cloud execution record. A rendered walkthrough is the
+[**replication guide**](https://joonho112.github.io/bayesmokken-scalability-replication/)
 (source in `docs/`).
 
-**You need no external data.** Clone, run four commands, and all 15 exhibits
-rebuild in about six seconds; the full bare-copy rehearsal takes about 12.
+**You need no external data.** Clone, run four commands, and the 27 exhibits
+the article prints rebuild, together with the 15 of its confirmatory stage, in
+about 16 seconds.
 
 ---
 
@@ -27,9 +31,9 @@ rebuild in about six seconds; the full bare-copy rehearsal takes about 12.
 
 ```bash
 Rscript 00_setup.R                          # reports what's missing; installs nothing
-Rscript exhibits/00_build_all.R             # 9 figures + 6 floats + the ledger, ~6s
-Rscript verification/verify_reproduction.R  # 16 / 16
-bash verification/cold_start_rehearsal.sh   # everything, from a bare copy, ~12s
+Rscript exhibits/00_build_all.R             # both layers below, ~16 s
+Rscript verification/verify_reproduction.R  # 28 / 28 + 16 / 16
+bash verification/cold_start_rehearsal.sh   # everything, from a bare copy, ~80 s
 ```
 
 Requires macOS, R ≥ 4.1, eleven CRAN packages, and four command-line tools
@@ -41,46 +45,70 @@ works when invoked by absolute path from outside the clone.
 
 ---
 
+## The two stages
+
+| Stage | What it established | Deposited in | Rebuilt into |
+|---|---|---|---|
+| **Confirmatory stage** | 32 cells, 108,000 replications: the calibrated interval met all nine prespecified acceptance criteria | `data-frozen/`, `reference-code/`, `provenance/governance/` | `outputs/confirmatory-stage/` |
+| **Paired comparison** | on fresh common samples from the same 32 population laws, the calibrated interval side by side with six standard intervals, plus four sensitivity modules: 198,001 scheduled samples, 1,596,820 interval endpoints, under its own protocol lock | [`paired-comparison/`](paired-comparison/README.md) | `outputs/` |
+
+The article prints exhibits from both: of its 11 figures and 16 tables, Figure 1,
+three appendix figures and two appendix tables come from the confirmatory stage.
+`outputs/` holds all 27 in the manuscript's own layout.
+
 ## What is reproduced
 
-From a frozen snapshot of a **32-cell, 108,000-replication** confirmatory
-simulation and an application to the Scientific Reasoning Scale:
+- **All 27 exhibits the article prints.** The 16 LaTeX floats are
+  **byte-identical** to the published manuscript build; the 11 figures match on
+  page geometry and a fixed-DPI render hash. The parity target is the published
+  build, not this package's own output.
+- **The article's 1,402-key number ledger, byte-identical** to the one the
+  manuscript was verified against.
+- **The article's own number audit**, run unchanged against the *rebuilt*
+  ledger: all 28 of its regeneration and data checks pass. Its other 94 checks
+  grep the manuscript's text and PDFs and run where those live.
+- **The confirmatory stage on its own**: its 15 exhibits and 196-key ledger
+  (SHA-256 `d128c692…`) against the build of the manuscript version that first
+  reported it, and 62 of that manuscript's 63 concordance checks on the rebuilt
+  ledger.
 
-- **All 15 published exhibits.** The six LaTeX floats are **byte-identical** to
-  what the paper prints; the nine figures match on page geometry and a
-  fixed-DPI render hash. The parity target is the published manuscript build,
-  not this package's own output.
-- **The 196-key number ledger, byte-identical** to the one the manuscript was
-  verified against — SHA-256 `d128c692ce2b3c21…`, the constant the manuscript's
-  own verifier carries. The frozen snapshot carries the paper's entire numeric
-  basis exactly, not approximately.
-- **62 of the manuscript's 63 concordance checks**, re-expressed against the
-  *rebuilt* ledger rather than the shipped one. The 63rd is a property of the
-  manuscript's text and is checked where the text lives.
-
-The headline: family-level coverage of **94.53 %–95.06 %** for the calibrated
-interval against **94.04 %–94.59 %** for the raw equal-tail one, at a nominal
-95 % and a prespecified equivalence band of [92.5 %, 97.5 %].
+The headline, from the paired comparison: family-level coverage of **.9451 to
+.9502** for the calibrated interval (equal-family overall .9477) against **.9406
+to .9466** for the raw equal-tail interval (overall .9437), at a nominal .95 — a
+paired gain of +0.41 percentage points at a mean-length cost of 2.46% to 2.65%.
+This reproduces the confirmatory stage, where the calibrated interval's family
+coverage was .9453 to .9506.
 
 ## What is *not* reproduced
 
-The confirmatory run. Twelve parallel workers on a 32-core cloud instance
-produced **395 MB** of raw output; re-running it needs the research tree's
-layout and about 32 core-hours. The pipeline ships as annotated reference code
+**Neither stage's stochastic computation.**
+
+The confirmatory run used twelve parallel workers on a 32-core cloud instance,
+produced **395 MB** of raw output, and needs the research tree's layout and about
+32 core-hours. The pipeline ships as annotated reference code
 (`reference-code/`) and is documented in
 [`PIPELINE.md`](reference-code/PIPELINE.md) rather than enabled — including how
 the remote finalizer failed, how the evidence was moved and re-verified, and a
 defect that was found, confirmed and bounded *before* the gate was evaluated.
 
+The paired comparison ran on Google Cloud. Its engine ships as source
+(`paired-comparison/engine/`) and refuses to generate samples anywhere but a
+verified Google Cloud Linux node. Two parts of its record are not deposited: the
+module A, B and C production job manifests (158 MB, whose digests are in the
+lock, its sidecars and `provenance/excluded-digests.csv`) and the 8.9 GB of
+per-replication exports. The paired comparison's
+[README](paired-comparison/README.md) states the two levels of reproduction the
+article distinguishes (Appendix H) and which file answers which requirement.
+
 The reasoning is in [`provenance/publication-boundary.md`](provenance/publication-boundary.md):
-**395 MB of raw output is an input to the claims, not a claim.**
+**raw output is an input to the claims, not a claim.**
 
 ---
 
 ## The raw evidence does ship
 
-Unusually for a package this size, the tier underneath the analysis ships too —
-392 MB of CSV, gzipped to 34 MB:
+For the confirmatory stage, the tier underneath the analysis ships too — 392 MB
+of CSV, gzipped to 34 MB:
 
 | Tier | Rows | What |
 |---|---:|---|
@@ -88,20 +116,25 @@ Unusually for a package this size, the tier underneath the analysis ships too �
 | `worker-tiers/threshold-scores/` | **324,000** | the probability-calibration evidence |
 | `worker-tiers/replication-features/` | **108,000** | one row per replication, **carrying its seeds** |
 
-So you can recompute any coverage number in the paper yourself, and regenerate
+So you can recompute any coverage number of that stage yourself, and regenerate
 any individual replication rather than taking it on trust
-([`provenance/seed-tree.md`](provenance/seed-tree.md)).
+([`provenance/seed-tree.md`](provenance/seed-tree.md)). For the paired
+comparison, the 32 saved-result files carry the full-precision summaries, with
+failure rows and undefined quantities present and their scheduled and
+conditional denominators distinguished.
 
 ## Data availability
 
-**The simulation evidence is unencumbered** — synthetic, from a documented seed
-tree.
+**The simulation evidence is unencumbered** — synthetic, from documented seed
+trees.
 
 **The empirical responses ship under their depositors' own licence.** The
 Scientific Reasoning Scale administration is CC BY 4.0 (OSF project
 [`jk9dp`](https://osf.io/jk9dp/), licence verified against the OSF API), reaching
 the analysis through the [Item Response Warehouse](https://datapages.github.io/irw/)
-rendering. Both hops are digest-locked. 337 complete cases, 11 items.
+rendering. Both hops are digest-locked. 337 complete cases, 11 items. The
+paired comparison's engine consumed the same matrix, which ships with it under
+the same terms.
 
 The mirror is a **hard dependency**, not a convenience: Figure 1 draws its
 observed-data panel from the response matrix itself.
@@ -117,22 +150,26 @@ and [`LICENSE-SCOPE.md`](LICENSE-SCOPE.md) for artifact-class routing.
 ├── 00_setup.R              environment check; installs nothing
 ├── config.yml              the declared contract: tiers, counts, gates
 ├── common/R/               paths.R (the only file that resolves a location), io.R
-├── data-frozen/            36 MB, 120 files — see CODEBOOK.md
-├── exhibits/               the runnable layer
-├── outputs/                9 figures, 6 floats, the 196-key ledger
-├── reference-code/         the pipeline, annotated, NEVER sourced
+├── data-frozen/            the confirmatory stage's snapshot, 36 MB, 120 evidence files — see CODEBOOK.md
+├── exhibits/               the runnable layer: 01–08 the confirmatory stage, 10_article_v7.R the article
+├── outputs/                what the article prints: figures/ (11), floats/ (16), the 1,402-key ledger
+│   └── confirmatory-stage/ the confirmatory stage's 9 figures, 6 floats, the 196-key ledger
+├── paired-comparison/      the paired comparison: saved results, the article's reconstruction scripts,
+│                           protocol and lock, engine, cloud record, the supplement's companion records
+├── reference-code/         the confirmatory pipeline, annotated, NEVER sourced
 ├── provenance/             boundary, seeds, governance, the registers
 ├── verification/           the gates, their controls, and the oracles
-├── docs/                   the replication guide
-└── paired-comparison/      the article's paired comparison with standard intervals:
-                            saved results, protocol and lock, engine, reconstruction scripts
+└── docs/                   the replication guide
 ```
 
-Two conventions carry the rest. **Absolute paths live in exactly one file**
-(`common/R/paths.R`), which contains none itself. And the executable paths in
-`provenance/runnable-code.csv` never source or execute `reference-code/`.
-Verification may read archival files as text/data to validate their banners and
-digests; the quarantine gate distinguishes those reads from execution.
+Three conventions carry the rest. **Absolute paths live in exactly one file**
+(`common/R/paths.R`), which contains none itself. The executable paths in
+`provenance/runnable-code.csv` never source or execute `reference-code/`;
+verification may read archival files as text or data to validate their banners
+and digests, and the quarantine gate distinguishes those reads from execution.
+And **the article's own scripts run unchanged**: `exhibits/10_article_v7.R`
+runs `paired-comparison/tools/`, byte-identical to the manuscript's, in a
+scratch copy and collects their outputs, so the deposit is never written to.
 
 ---
 
@@ -140,16 +177,20 @@ digests; the quarantine gate distinguishes those reads from execution.
 
 | Gate | Asks | Result |
 |---|---|---|
-| `verify_reproduction.R` | did the build reproduce the paper's exhibits? | **16 / 16** |
-| `verify_manuscript_numbers.R` | does the rebuilt ledger agree with the paper? | digest match + **62 / 62** |
-| `verify_semantics.R` | are IDs, exact inputs, axes, claims and the codebook consistent? | **20 / 20** |
-| `verify_governance.R` | does the receipt chain close? | **114 / 114** |
+| `verify_reproduction.R` | did the build reproduce what the article prints, and the confirmatory stage's exhibits? | **28 / 28** + **16 / 16** |
+| `verify_manuscript_numbers_v7.py` | does the rebuilt ledger pass the article's own number audit? | **28 / 28** portable checks |
+| `verify_manuscript_numbers.R` | does the rebuilt confirmatory-stage ledger agree with the paper that first reported it? | digest match + **62 / 62** |
+| `verify_semantics.R` | do registers, inputs, axes, colours and the captions' claims agree with the data? | **48 / 48** |
+| `verify_governance.R` | does the confirmatory stage's receipt chain close? | **114 / 114** |
+| `verify_paired_governance.R` | does the paired comparison's lock chain close? | **10 / 10** |
 | `verify_reobtainment.R` | does an order-independent IRW row set reproduce the archived CSV? | **pass** |
 | `verify_quarantine.py` | can runnable code execute the archival pipeline? | **0 findings** |
 | `disclosure_scan.py` | does the exact release set contain a disclosure or licence defect? | **0 findings** |
 | `oracles/run_oracles.R` | does an independent implementation agree? | **6 / 6** |
-| `negative_controls.sh` | do the gates fail when they should? | **16 / 16** |
-| `cold_start_rehearsal.sh` | does it work from a bare copy? | **15 / 15** |
+| `oracles/package_oracle.R` | does the pinned bayesmokken 0.10.0 give the article's SRS interval? | **12 / 12** |
+| `oracles/stage2_engine_tests.py` | do the paired comparison's deterministic engine tests pass from this copy? | **5 / 5** (198 checks) |
+| `negative_controls.sh` | do the gates fail when they should? | **22 / 22** |
+| `cold_start_rehearsal.sh` | does it work from a bare copy? | **19 / 19** |
 
 ```bash
 bash verification/cold_start_rehearsal.sh   # runs all of the above
@@ -157,7 +198,7 @@ bash verification/cold_start_rehearsal.sh   # runs all of the above
 
 **A gate that cannot fail is not a gate.** Each control plants one
 defect in a scratch copy and asserts the owning gate turns red — including one
-that changes nothing and requires all five gates to pass.
+that changes nothing and requires every integrity gate to pass.
 
 **The oracle lane is the only evidence here that is external to the project:**
 `mokken::coefH()`, a separate codebase by different authors, recomputed live
@@ -169,38 +210,15 @@ principally cross-platform Poppler raster identity for figure parity.
 
 ---
 
-## The paired comparison with standard intervals
-
-The published article adds a second simulation stage to the confirmatory run
-described above. On fresh common samples from the same 32 population laws, the
-calibrated interval was evaluated side by side with six standard intervals
-(raw equal-tail Bayesian bootstrap, nonparametric-bootstrap percentile and BCa,
-and the Wald and range-preserving intervals of `mokken`) in five modules —
-198,001 scheduled samples and 1,596,820 interval endpoints, under a separate
-internal protocol lock. That stage is the article's main simulation evidence,
-and it lives in one self-contained directory:
-
-[**`paired-comparison/`**](paired-comparison/README.md) — the 32 saved-result
-files from which every table and figure of the article is reconstructed, the
-scripts that reconstruct them (ledger, 13 table floats, all figures), the
-protocol, method contracts, designs and lock, the engine sources and cloud
-execution record, and a SHA-256 manifest of every file. Its README states the
-two levels of reproduction the article distinguishes and lists, with sizes and
-digests, what is deposited and what is not (the three large production job
-manifests and the 8.9 GB per-replication exports).
-
-Nothing in that directory is read by the exhibit layer or the gates above, and
-nothing there reads them; the two stages are verified independently.
-
----
-
 ## Software
 
 | Package | Version | Source |
 |---|---|---|
-| bayesmokken | ≥ 0.9.0 | <https://github.com/joonho112/bayesmokken> |
+| bayesmokken | 0.10.0 | <https://github.com/joonho112/bayesmokken> |
 
-Pinned, not vendored.
+Pinned, not vendored. The paired comparison's engine mirrors two files of the
+public package as they stood at 0.9.0; those copies are pinned in
+`paired-comparison/engine/inventory/`.
 
 ## Companion package
 
@@ -214,14 +232,22 @@ includes `00_setup.R`, licence/metadata files, six verification scripts, shared
 styles, handoff, and upstream-oracle documentation. Package-specific code and
 all evidence remain separate.
 
+## Versions
+
+2.0.0 accompanies the article's final version. Version 1.0.0 accompanied the
+earlier manuscript version that reported the confirmatory stage alone;
+everything it reproduced is still reproduced here, as the confirmatory-stage
+layer.
+
 ## Citation
 
 ```
-Lee, J. (2026). Replication package for "A Calibrated Bayesian Bootstrap
-Confidence Interval for Mokken's Scale-Level Scalability Coefficient."
+Lee, J., & Wind, S. A. (2026). Replication package for "A Calibrated Bayesian
+Bootstrap Confidence Interval for Mokken's Scale-Level Scalability Coefficient"
+(Version 2.0.0).
 ```
 
-`CITATION.cff` carries the machine-readable form. Please cite the paper as well.
+`CITATION.cff` carries the machine-readable form. Please cite the article as well.
 
 ## Licence
 

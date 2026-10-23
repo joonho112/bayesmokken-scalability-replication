@@ -135,7 +135,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -147,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -191,10 +191,11 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#the-method" id="toc-the-method" class="nav-link active" data-scroll-target="#the-method"><span class="header-section-number">1.1</span> The method</a></li>
-  <li><a href="#what-the-simulation-found" id="toc-what-the-simulation-found" class="nav-link" data-scroll-target="#what-the-simulation-found"><span class="header-section-number">1.2</span> What the simulation found</a></li>
-  <li><a href="#the-application" id="toc-the-application" class="nav-link" data-scroll-target="#the-application"><span class="header-section-number">1.3</span> The application</a></li>
-  <li><a href="#the-boundary" id="toc-the-boundary" class="nav-link" data-scroll-target="#the-boundary"><span class="header-section-number">1.4</span> The boundary</a></li>
-  <li><a href="#what-this-package-adds-to-the-paper" id="toc-what-this-package-adds-to-the-paper" class="nav-link" data-scroll-target="#what-this-package-adds-to-the-paper"><span class="header-section-number">1.5</span> What this package adds to the paper</a></li>
+  <li><a href="#what-the-confirmatory-stage-found" id="toc-what-the-confirmatory-stage-found" class="nav-link" data-scroll-target="#what-the-confirmatory-stage-found"><span class="header-section-number">1.2</span> What the confirmatory stage found</a></li>
+  <li><a href="#what-the-paired-comparison-found" id="toc-what-the-paired-comparison-found" class="nav-link" data-scroll-target="#what-the-paired-comparison-found"><span class="header-section-number">1.3</span> What the paired comparison found</a></li>
+  <li><a href="#the-application" id="toc-the-application" class="nav-link" data-scroll-target="#the-application"><span class="header-section-number">1.4</span> The application</a></li>
+  <li><a href="#the-boundary" id="toc-the-boundary" class="nav-link" data-scroll-target="#the-boundary"><span class="header-section-number">1.5</span> The boundary</a></li>
+  <li><a href="#what-this-package-adds-to-the-article" id="toc-what-this-package-adds-to-the-article" class="nav-link" data-scroll-target="#what-this-package-adds-to-the-article"><span class="header-section-number">1.6</span> What this package adds to the article</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/docs/01-overview.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -221,89 +222,149 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Mokken scale analysis summarises whether a fixed set of items forms a scale using the scalability coefficient <strong>H</strong>. In practice H is almost always reported as a point estimate with no margin of error at all — a number, and a rule of thumb about which side of .30 or .40 it falls on.</p>
-<p>This paper supplies a confidence interval for H whose coverage has been <em>measured</em> in a large prespecified simulation rather than assumed.</p>
+<p>The article supplies a confidence interval for the H of a prespecified binary scale, studies its theoretical properties, and measures its coverage in two prespecified simulation stages rather than assuming it.</p>
 <section id="the-method" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="the-method"><span class="header-section-number">1.1</span> The method</h2>
 <p>For a fixed set of binary items:</p>
 <ol type="1">
 <li>Draw respondent weights from a <strong>Bayesian bootstrap</strong> — a Dirichlet(1, …, 1) over the observed respondents.</li>
 <li>Recompute H under each weight draw. That gives a distribution of H, and an equal-tailed interval from its quantiles.</li>
-<li><strong>Widen</strong> that interval by a fixed factor. The midpoint is preserved; each half-width is multiplied by a factor depending on the sample size, with a frozen constant γ = 0.25.</li>
+<li><strong>Widen</strong> that interval about its midpoint by the deterministic factor k<sub>n</sub> = 1 + γ/√n, with the frozen constant γ = 0.25.</li>
 </ol>
-<p>Step 3 is the contribution. The raw equal-tailed interval is close but consistently a little short, and the widening corrects a measured shortfall rather than an assumed one.</p>
+<p>Step 3 is small and deliberate. The calibrated interval always contains the raw one, so its coverage can only rise; the constant was selected empirically and is not a curvature correction. At n = 337 the widening is 1.36 %.</p>
 </section>
-<section id="what-the-simulation-found" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="what-the-simulation-found"><span class="header-section-number">1.2</span> What the simulation found</h2>
-<p>A 32-cell design — four data-generating families crossed with four levels of <em>n</em> and four of <em>J</em> — at <strong>108,000 replications</strong> and 2,000 bootstrap draws each.</p>
+<section id="what-the-confirmatory-stage-found" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="what-the-confirmatory-stage-found"><span class="header-section-number">1.2</span> What the confirmatory stage found</h2>
+<p>A 32-cell design — four data-generating families at eight shared N × J design points — at <strong>108,000 replications</strong> and 2,000 bootstrap draws each. Ten of the cells are prespecified stress conditions, reported separately throughout.</p>
 <table class="table">
 <thead>
 <tr class="header">
 <th>Interval</th>
-<th>Family-level coverage range</th>
+<th>Family-level coverage, 22 regular cells</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Raw equal-tail BB</td>
-<td>94.04 % – 94.59 %</td>
+<td>.9404 – .9459</td>
 </tr>
 <tr class="even">
 <td><strong>Calibrated BB</strong></td>
-<td><strong>94.53 % – 95.06 %</strong></td>
+<td><strong>.9453 – .9506</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Nominal is 95 %, and the prespecified equivalence band is [92.5 %, 97.5 %]. The raw interval sits below nominal everywhere; the calibrated one straddles it.</p>
-<p>Two things about how that is reported are worth stating up front, because they are easy to get wrong and the package enforces both:</p>
+<p>The procedure met all nine prespecified acceptance criteria, with family coverage inside the equivalence band [.925, .975] in every family. The article is careful about what that shows: the raw BB and NPB percentile intervals also passed the four scientific eligibility criteria, so the calibration improved coverage but was not needed for a BB interval to pass.</p>
+</section>
+<section id="what-the-paired-comparison-found" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="what-the-paired-comparison-found"><span class="header-section-number">1.3</span> What the paired comparison found</h2>
+<p>On fresh common samples from the same 32 population laws, the calibrated interval was evaluated side by side with five other standard intervals — the raw equal-tail BB, the nonparametric-bootstrap (NPB) percentile and BCa intervals, and the Wald and range-preserving intervals of <code>mokken</code> — in five modules: 198,001 scheduled samples and 1,596,820 interval endpoints.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th>Interval</th>
+<th>Family-level coverage, 22 regular cells</th>
+<th>Overall</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Calibrated BB</strong></td>
+<td><strong>.9451 – .9502</strong></td>
+<td><strong>.9477</strong></td>
+</tr>
+<tr class="even">
+<td>Raw equal-tail BB</td>
+<td>.9406 – .9466</td>
+<td>.9437</td>
+</tr>
+<tr class="odd">
+<td>NPB percentile</td>
+<td>.9435 – .9487</td>
+<td>.9459</td>
+</tr>
+<tr class="even">
+<td>NPB BCa</td>
+<td>.9516 – .9537</td>
+<td>.9526</td>
+</tr>
+<tr class="odd">
+<td>Wald</td>
+<td>.9359 – .9432</td>
+<td>.9406</td>
+</tr>
+<tr class="even">
+<td>Range-preserving</td>
+<td>.9381 – .9450</td>
+<td>.9421</td>
+</tr>
+</tbody>
+</table>
+<p>The paired gain over the raw BB interval was +0.41 percentage points overall, at a mean-length cost of 2.46 % to 2.65 %, which reproduces the confirmatory finding on new samples. The article’s conclusion is deliberately measured: performance was comparable to that of the standard bootstrap intervals, <strong>no method performed best across all conditions</strong>, and where the data carried little information about the coefficient, intervals could be unreliable even when they could be computed.</p>
+<p>Two things about how all of this is reported are worth stating up front, because they are easy to get wrong and the package enforces both:</p>
 <ul>
 <li><strong>Coverage is unconditional.</strong> A replication where the interval is undefined counts as a miss, not as a case to be dropped. Conditioning on definedness would flatter every method that fails loudly.</li>
 <li><strong>Length is conditional</strong>, and labelled as such. The two summaries are not over the same subset.</li>
 </ul>
-<p>Ten of the 32 cells are <strong>stress-diagnostic</strong> — deliberately hard constructions probing where the estimator’s regularity assumptions bind. They are reported separately throughout, never averaged into the headline.</p>
 </section>
-<section id="the-application" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="the-application"><span class="header-section-number">1.3</span> The application</h2>
-<p>An Italian administration of the Scientific Reasoning Scale: 337 complete cases, 11 true/false items.</p>
+<section id="the-application" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="the-application"><span class="header-section-number">1.4</span> The application</h2>
+<p>An Italian administration of the Scientific Reasoning Scale: 337 complete cases, 11 true/false items, and the fixed-scale estimate Ĥ = .1302.</p>
 <table class="table">
+<thead>
+<tr class="header">
+<th>Interval</th>
+<th>95 % interval</th>
+</tr>
+</thead>
 <tbody>
 <tr class="odd">
-<td>Scale H</td>
-<td><strong>0.130</strong></td>
+<td>Raw equal-tail BB</td>
+<td>[.1029, .1614]</td>
 </tr>
 <tr class="even">
-<td>Raw equal-tail 95 % interval</td>
-<td>[0.1029, 0.1614]</td>
+<td><strong>Calibrated BB</strong></td>
+<td><strong>[.1025, .1618]</strong></td>
 </tr>
 <tr class="odd">
-<td><strong>Calibrated 95 % interval</strong></td>
-<td><strong>[0.1025, 0.1618]</strong></td>
+<td>NPB percentile</td>
+<td>[.1024, .1613]</td>
 </tr>
 <tr class="even">
-<td>Width multiplier</td>
-<td>1.0136</td>
+<td>NPB BCa</td>
+<td>[.1019, .1608]</td>
+</tr>
+<tr class="odd">
+<td>Wald</td>
+<td>[.1011, .1593]</td>
+</tr>
+<tr class="even">
+<td>Range-preserving</td>
+<td>[.1006, .1588]</td>
 </tr>
 </tbody>
 </table>
-<p>The interval is far below any conventional scalability threshold, and it says so with a margin of error — which is the point. Five of the 55 item pairs have negative H, and item-level H ranges from 0.053 to 0.229.</p>
+<p>All six intervals lie entirely below the conventional .30 reference, which the article reports descriptively, without a threshold decision. Item-level H ranges from .053 to .229 and five of the 55 item pairs are negative. The simulation does not certify coverage for this population: the estimate lies beneath the smallest simulated target of .15.</p>
 </section>
-<section id="the-boundary" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="the-boundary"><span class="header-section-number">1.4</span> The boundary</h2>
+<section id="the-boundary" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="the-boundary"><span class="header-section-number">1.5</span> The boundary</h2>
 <p>This is the part that most deserves a careful reading, and the package checks it mechanically.</p>
 <p><strong>The interval is a confidence interval, not a posterior credible interval.</strong> The Bayesian bootstrap is used as a resampling device; the property being claimed is repeated-sampling coverage. Nothing here licenses a statement of the form “there is a 95 % probability that H lies in …”.</p>
-<p>Five phrases the article deliberately never asserts:</p>
+<p>Seven phrases the article asserts only inside a negation or a boundary statement:</p>
 <blockquote class="blockquote">
-<p>“credible interval” · “posterior probabilit…” · “second-order accura…” · “analytically optimal” · “analytically derived”</p>
+<p>“credible interval” · “posterior probabilit…” · “second-order accura…” · “analytically optimal” · “analytically derived” · “smallest defensible” · “optimal”</p>
 </blockquote>
-<p>Each appears in the manuscript only inside a negation or a boundary statement, and the manuscript’s preflight audits that. The calibration factor is <strong>measured and fixed</strong>, not derived — it comes from a simulation, and its justification is that its coverage was checked, not that it falls out of an expansion.</p>
-<p>The package also reports <strong>no threshold probabilities</strong> and performs <strong>no item selection</strong>. An interval for the H of a <em>fixed</em> item set is what is on offer.</p>
+<p>The manuscript’s own preflight audits that. The calibration constant is <strong>measured and fixed</strong>, not derived — its justification is that its coverage was checked, not that it falls out of an expansion.</p>
+<p>The method applies to fixed binary scales with complete responses from independent respondents. It reports <strong>no threshold probabilities</strong> and performs <strong>no item selection</strong>, and it does not account for item selection on the same data. An interval for the H of a <em>fixed</em> item set is what is on offer.</p>
 </section>
-<section id="what-this-package-adds-to-the-paper" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="what-this-package-adds-to-the-paper"><span class="header-section-number">1.5</span> What this package adds to the paper</h2>
-<p>Three things a reader cannot get from the PDF:</p>
+<section id="what-this-package-adds-to-the-article" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="what-this-package-adds-to-the-article"><span class="header-section-number">1.6</span> What this package adds to the article</h2>
+<p>Four things a reader cannot get from the PDF:</p>
 <ol type="1">
-<li><strong>Every exhibit, rebuildable in six seconds</strong> from the frozen snapshot, and checked against what the paper prints.</li>
-<li><strong>The raw evidence.</strong> All 648,000 stored interval endpoints, all 324,000 threshold scores, and the seeds of all 108,000 replications. You can recompute any coverage number yourself rather than taking it on trust.</li>
-<li><strong>The governance record.</strong> The protocol locks, gate criteria and receipts that fixed each rule before the outcome it governs existed — with a verifier that walks the digest chain and fails if any reference dangles.</li>
+<li><strong>Every exhibit, rebuildable in about 16 seconds</strong> from the saved results, and checked against what the article prints.</li>
+<li><strong>The raw evidence of the confirmatory stage.</strong> All 648,000 stored interval endpoints, all 324,000 threshold scores, and the seeds of all 108,000 replications. You can recompute any coverage number of that stage yourself rather than taking it on trust.</li>
+<li><strong>The paired comparison’s saved results and engine.</strong> The 32 files every table and figure of the article is reconstructed from, the article’s own scripts that do it, and the engine sources and cloud record of the run.</li>
+<li><strong>The governance record of both stages.</strong> The protocol locks, gate criteria and receipts that fixed each rule before the outcome it governs existed — with verifiers that walk each digest chain and fail if any reference dangles.</li>
 </ol>
 
 

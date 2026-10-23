@@ -1,20 +1,26 @@
 Package: bayesmokken.scalability.replication
 Title: Replication Package for a Calibrated Bayesian Bootstrap Interval for
     Mokken's Scale-Level Scalability Coefficient
-Version: 1.0.0
-Authors@R:
+Version: 2.0.0
+Authors@R: c(
     person("JoonHo", "Lee", email = "jlee296@ua.edu",
            role = c("aut", "cre", "cph"),
-           comment = c(ORCID = "0009-0006-4019-8703"))
-Description: Rebuilds every number, figure and table in Lee (2026) from a
-    frozen analysis snapshot of a 32-cell, 108,000-replication confirmatory
-    simulation and an application to the Scientific Reasoning Scale. Ships the
-    648,000 stored interval endpoints the article reports, the per-replication
-    seed record, the hash-locked protocol and receipt files that fixed each rule
-    before the outcomes it governs existed, an annotated reference copy of the
-    twelve-worker pipeline, and an independent oracle lane. This is not an R
-    package and is not meant to be installed; the DESCRIPTION declares the
-    dependency contract that 00_setup.R checks.
+           comment = c(ORCID = "0009-0006-4019-8703")),
+    person("Stefanie A.", "Wind", role = "aut",
+           comment = c(ORCID = "0000-0002-1599-375X")))
+Description: Rebuilds every number, figure and table in Lee and Wind (2026)
+    from saved results of its two simulation stages and an application to the
+    Scientific Reasoning Scale. The confirmatory stage (32 cells, 108,000
+    replications) rebuilds from a frozen analysis snapshot that ships the
+    648,000 stored interval endpoints, the per-replication seed record, the
+    hash-locked protocol and receipt files that fixed each rule before the
+    outcomes it governs existed, and an annotated reference copy of the
+    twelve-worker pipeline. The paired comparison with six standard intervals
+    rebuilds from its 32 saved-result files with the article's own
+    reconstruction scripts and ships its protocol lock chain and engine
+    sources. An independent oracle lane cross-checks the coefficient. This is
+    not an R package and is not meant to be installed; the DESCRIPTION declares
+    the dependency contract that 00_setup.R checks.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
@@ -32,6 +38,6 @@ Imports:
     tidyr,
     yaml
 Suggests:
-    bayesmokken (>= 0.9.0),
+    bayesmokken (>= 0.10.0),
     mokken
 URL: https://github.com/joonho112/bayesmokken-scalability-replication

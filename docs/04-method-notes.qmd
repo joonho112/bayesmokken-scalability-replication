@@ -51,25 +51,33 @@ The PPSRS illustration has four limitations that remain part of its estimand:
 ## The procedure
 
 1. **Bayesian bootstrap over respondents.** Weights are drawn from a
-   Dirichlet(1, …, 1) — 2,000 draws in the simulation.
+   Dirichlet(1, …, 1) — 2,000 draws in the simulations, 50,000 in the
+   application.
 2. **Recompute H under each draw**, giving a distribution and an equal-tailed
-   interval from its quantiles.
+   interval from its type-8 quantiles.
 3. **Widen by a fixed factor.** The midpoint is preserved and each half-width
-   is multiplied by a factor depending on *n*, with the frozen constant
-   γ = 0.25.
+   is multiplied by k~n~ = 1 + γ/√n, with the frozen constant γ = 0.25.
+
+Because the widened interval contains the raw one, calibration can only raise
+coverage. Across the 54 conditions of the paired comparison's modules A, B and
+C it raised coverage in 53 and left it unchanged in one.
 
 The frozen constants live in `config.yml` under `constants:` and the exhibit
 layer reads them rather than restating them.
 
 ## Where the calibration factor came from, and what it is not
 
-It came from a **simulation**. Its justification is that its coverage was
-measured across a prespecified 32-cell design; it is not the leading term of an
-expansion, and the paper does not claim it is.
+It was **selected empirically**, on training and held-out subfamilies, and
+fixed before the confirmatory test ([the pipeline chapter](05-simulation-pipeline.qmd)
+gives the chronology). Its justification is that its coverage was then
+measured — in the prespecified 32-cell confirmatory stage, and again on fresh
+samples in the paired comparison. The article states that it is not a
+curvature correction, and does not present it as the leading term of an
+expansion.
 
-That distinction is why the manuscript never uses the phrases "second-order
-accura…", "analytically optimal" or "analytically derived" except inside a
-negation. A calibration that has been measured and a calibration that has been
+That distinction is why the manuscript uses the phrases "second-order
+accura…", "analytically optimal", "analytically derived" and "smallest
+defensible" only inside a negation. A calibration that has been measured and a calibration that has been
 derived support different claims, and conflating them would overstate the
 result.
 
@@ -85,16 +93,33 @@ claimed is repeated-sampling coverage. Nothing licenses a statement of the form
 "there is a 95 % probability that H lies in this interval".
 :::
 
-Five phrases the article deliberately never asserts:
+Seven phrases the article asserts only inside a negation or a boundary
+statement:
 
 > "credible interval" · "posterior probabilit…" · "second-order accura…" ·
-> "analytically optimal" · "analytically derived"
-
-Each occurs in the manuscript only inside a negation or a boundary statement.
+> "analytically optimal" · "analytically derived" · "smallest defensible" ·
+> "optimal"
 That is audited as a claim-boundary check by the manuscript's own preflight,
 which lives with the manuscript rather than in this package — the phrases are a
 property of the article's text, not of the analysis. This guide observes the
 same discipline.
+
+## The intervals compared
+
+| Interval | Role | ID in the paired comparison |
+|---|---|---|
+| Calibrated BB | the proposed method | `V4-BB-CAL-G025-T8-v1` |
+| Raw equal-tail BB | the same draws, unwidened | `V4-BB-ET-T8-v1` |
+| NPB percentile | nonparametric bootstrap | `V4-NPB-ET-T8-v1` |
+| NPB BCa | bias-corrected and accelerated | `V4-NPB-BCA-BOOT-v1` |
+| Wald | analytic, from `mokken` | `V4-MOKKEN-WALD-v1` |
+| Range-preserving | analytic, from `mokken` | `V4-MOKKEN-RP-v1` |
+| Screened IF Wald, screened BB BCa | diagnostics: the confirmatory stage's screening rules, reproduced on fresh samples | `V4-DIAG-SCREENED-IF-WALD-v1`, `V4-DIAG-SCREENED-BB-BCA-v1` |
+
+The first six are the paired comparison's standard intervals. The confirmatory
+stage evaluated seven methods under its own IDs — the calibrated interval is
+`P7-FS-WIDTH-RAW-G025-v1` there — including screened variants that differ from
+the released implementations.
 
 ## Two reporting conventions that are easy to get wrong
 
@@ -122,39 +147,55 @@ interval is **wider** than the raw one in all four families. A figure or caption
 implying the calibration tightens the interval would be backwards, and that
 check is what would catch it.
 
-## The equivalence band
+## The equivalence band, and a display range that is not one
 
-Coverage panels always show the frozen band **[0.925, 0.975]** and the nominal
-**0.95** line. Both are prespecified, both live in `config.yml`, and
-`verify_semantics.R` asserts that every declared band in
-`provenance/chart-specs.csv` matches the protocol constants — so a figure
+The confirmatory stage's coverage panels show the frozen band
+**[0.925, 0.975]** of its acceptance criteria and the nominal **0.95** line.
+Both are prespecified and live in `config.yml`, and `verify_semantics.R`
+asserts that every declared band matches the protocol constants — so a figure
 cannot quietly draw a different band from the one the protocol fixed.
+
+The paired comparison had no acceptance band. Its family-coverage panel is
+drawn on a focused axis of .93 to .97, which the caption calls "a display
+range, not an acceptance band". The chart spec declares no band for that panel,
+and the semantics gate checks that it does not, and that every value the panel
+plots lies inside the drawn range — ggplot would silently drop one that did
+not.
 
 ## Regular and stress cells are never averaged together
 
-Ten of the 32 cells are `STRESS_DIAGNOSTIC`: deliberately hard constructions —
-`LOW_N_HIGH_J`, `PAIR_DENOMINATOR_BOUNDARY`, `NEAR_PAIR_DENOMINATOR` — chosen
-to probe where the estimator's regularity assumptions bind.
+Ten of the 32 cells are `STRESS_DIAGNOSTIC`: deliberately hard constructions
+chosen to probe where the estimator's regularity assumptions bind —
+`LOW_N_HIGH_J` (3 cells), `STRONG_LOCAL_DEPENDENCE` (3),
+`PAIR_DENOMINATOR_BOUNDARY` (2), `SCALE_DENOMINATOR_BOUNDARY` (1) and
+`PAIR_DENOMINATOR_BOUNDARY_AND_STRONG_LOCAL_DEPENDENCE` (1).
 
 They are diagnostic, not failures-in-waiting, and they are reported separately
-throughout. The headline coverage numbers are over the 22 regular cells; the
-stress cells get their own figure and their own table.
+throughout, in both stages. The headline coverage numbers are over the 22
+regular cells; the stress cells get their own figure and their own table. In
+the scale-denominator cell the sample almost never contains two nonconstant
+items and every method fails.
 
 ## The .30 reference line is descriptive only
 
 The SRS panels draw a reference at H = 0.30 because that is the conventional
 rule of thumb readers expect to orient against. It is **not** a threshold this
-paper tests, and no probability of exceeding it is reported. The
+article tests, and no probability of exceeding it is reported. The
 scientific-claim contract at the top of `exhibits/00_common.R` records this
-alongside the other display rules, in the file that enforces them.
+alongside the other display rules, in the file that enforces them; the
+article's own scripts take the same reference from `H_REF` in
+`paired-comparison/tools/00_common.R`.
 
 ## What the package checks about all this
 
 | Convention | Where it is enforced |
 |---|---|
 | frozen band and nominal line | `verify_semantics.R`, against `config.yml` |
-| calibrated is wider than raw | `verify_semantics.R` |
-| calibrated coverage ≥ raw, per cell | `verify_semantics.R`, all 22 regular cells |
-| stress cells shown separately | `verify_semantics.R`, 10 cells, none regular |
+| no band where the caption says there is none; nothing plotted off-axis | `verify_semantics.R`, article layer |
+| calibrated is wider than raw | `verify_semantics.R`, both stages |
+| calibrated coverage above raw, per cell | `verify_semantics.R`, all 22 regular cells, both stages |
+| plotted differences are calibrated minus comparator, ratios calibrated over comparator | `verify_semantics.R` |
+| stress cells shown separately; undefined intervals counted as misses | `verify_semantics.R`, 10 cells, none regular |
+| colours and shapes as the captions name them | `verify_semantics.R` |
 | every displayed headline value | asserted against the ledger before the file is written |
-| the ledger itself | byte-identical to the manuscript's |
+| the ledgers themselves | byte-identical to the manuscripts' |

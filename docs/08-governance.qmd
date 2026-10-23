@@ -5,14 +5,19 @@ the data follows from a pipeline. Neither shows that the pipeline was not tuned
 after the results were seen. That is what this tier is for.
 
 The claim is narrow and checkable: **every rule was serialized into a
-hash-locked file before the outcome it governs existed.**
+hash-locked file before the outcome it governs existed.** Each stage has its
+own record and its own gate:
 
 ```bash
-Rscript verification/verify_governance.R
+Rscript verification/verify_governance.R          # the confirmatory stage
 #   references: 114   resolved: 114   dangling: 0
+Rscript verification/verify_paired_governance.R   # the paired comparison
+#   10 passed, 0 failed
 ```
 
-## The order
+## The confirmatory stage
+
+### The order
 
 ```
 protocol lock, method and acceptance lock, cell allocation, truth lock
@@ -33,7 +38,7 @@ protocol lock, method and acceptance lock, cell allocation, truth lock
 Each arrow is a receipt carrying a SHA-256, and each receipt names the digest of
 the authority it descends from.
 
-## What ships
+### What ships
 
 | Directory | What |
 |---|---|
@@ -42,7 +47,7 @@ the authority it descends from.
 | `provenance/governance/ancestry/` | the seven upstream authorities the v3 receipts name directly |
 | `provenance/governance/DIGESTS.csv` | all 67 governance files with their SHA-256 |
 
-## Four documents worth opening
+### Four documents worth opening
 
 **`v3-restart-method-and-acceptance-lock-v1.json`** — which interval methods
 were in the running and what would count as acceptance, fixed before any of
@@ -63,7 +68,7 @@ that it computed no outcome metric. Discussed in
 **`independent-validation-checks-v2.csv`** — 14 checks run by a separate
 validator against the finalized results.
 
-## Where the chain stops, and why
+### Where the chain stops, and why
 
 Receipt chains regress. The v3 receipts name the Phase 8 and Phase 10
 authorities they inherit; those name their own predecessors; and so on back
@@ -78,26 +83,56 @@ scope — they belong to the records of the studies that produced them.
 This is a decision, not an omission, and it is written into
 `verify_governance.R` as a named constant with the reasoning in the file header.
 
-## Two documented departures from byte-identity
+## The paired comparison
+
+The second stage was fixed by an internal protocol lock,
+`paired-comparison/protocol/lock.json` (`PAPERA-V4-REVISION-20261006-v1`),
+recorded after the confirmatory results were known and before any new sample
+was drawn. It is a time-ordered internal record, not an external
+preregistration, and the article says so.
+
+`verify_paired_governance.R` checks the chain the lock starts:
+
+| Check | What it ties together |
+|---|---|
+| the lock itself | frozen status, no new outcome seen, no local stochastic run |
+| lock ↔ sidecar ↔ redaction record | the upstream digest in `lock.json.sha256`, the shipped bytes in `provenance/redactions.csv` |
+| lock ↔ `config.yml` | lock id, 32 laws, 59 conditions, 198,001 samples, 1,596,820 endpoint rows, 32 saved-result files |
+| the schedule | 198,001 scientific and 37 pilot outer samples over the eight manifests |
+| the eight manifests | each sidecar equals the lock; the five shipped ones are its bytes after a recorded redaction; the three production manifests that do not ship are excluded with a reason |
+| the runtime payload | `payload-manifest.csv` is the lock's; 36 of its 37 files ship byte-identical, the one rewritten file carries both digests |
+| design and provenance | the condition register, the finite-draw design and the eight provenance files are the lock's bytes |
+| the population truth | its sidecar, its validation receipt, and every saved result that names it |
+| the saved results | each names a scientific manifest of the lock |
+| the cloud receipts | the GCP smoke passed on the lock's pilot manifest; the environment lock names the protocol lock |
+
+It is separate from `verify_governance.R` because that gate is shared
+byte-for-byte with the companion package.
+
+## Documented departures from byte-identity
 
 A package may modify what it ships **only if it records what the file was
 before**. Two kinds of change were made here, and both are on record:
 
 | What | Register | Why |
 |---|---|---|
-| Three files redacted | `provenance/redactions.csv` | `ppsrs-source-lock-v1.csv` recorded four files by absolute path under the author's home directory; the paths were rewritten project-relative. Two v3 governance files named the local command-line harness in their `cause` string; that name describes the authoring environment rather than the scientific record, and was removed. Every digest, size, status and count is untouched. |
+| Twelve files redacted | `provenance/redactions.csv` | In the confirmatory stage, `ppsrs-source-lock-v1.csv` recorded four files by absolute path under the author's home directory; the paths were rewritten project-relative. Two v3 governance files named the local command-line harness in their `cause` string; that name describes the authoring environment rather than the scientific record, and was removed. In the paired comparison, nine lock, manifest, environment and test records carried machine-local paths, replaced by project-relative paths or, for the cloud node's library, a labelled prefix. Every digest, size, status and count is untouched. |
 | 52 reference-code files bannered | `reference-code/ARCHIVAL-DIGESTS.csv` | A nine-line "archival, do not run" banner prepended. No code line changed. |
 
-`verify_governance.R` accepts the pre-modification digest from either register.
+`verify_governance.R` accepts the pre-modification digest from either register,
+and `verify_paired_governance.R` requires the redactions of the lock, its
+manifests and its one rewritten payload file to close between the lock's digest
+and the shipped bytes.
 That is what lets both departures coexist with a chain that closes — and it is
 why the rule is *record it*, not *avoid it*.
 
 ## What excluded means here
 
-`provenance/excluded-digests.csv` holds 29 rows: files a receipt names that this
-package deliberately does not ship, each with a reason. Two transport containers
-whose contents ship individually, the scheduling metadata, and the author's
-project log for one step.
+`provenance/excluded-digests.csv` holds 32 rows: files a receipt or lock names
+that this package deliberately does not ship, each with a reason. Two transport
+containers whose contents ship individually, the scheduling metadata, the
+author's project log for one step, and the paired comparison's three production
+job manifests.
 
 A reference to an excluded file therefore resolves to **a documented decision**
 rather than to nothing. The distinction matters: a chain with a dangling

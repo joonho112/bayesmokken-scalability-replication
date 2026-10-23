@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3&nbsp; The frozen data – A Calibrated Bayesian Bootstrap Interval for Mokken's H</title>
+<title>3&nbsp; The data – A Calibrated Bayesian Bootstrap Interval for Mokken's H</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -121,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-data.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./03-data.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -170,7 +170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-data.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -225,20 +225,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#reading-it" id="toc-reading-it" class="nav-link active" data-scroll-target="#reading-it"><span class="header-section-number">3.1</span> Reading it</a></li>
-  <li><a href="#the-design-tier" id="toc-the-design-tier" class="nav-link" data-scroll-target="#the-design-tier"><span class="header-section-number">3.2</span> The design tier</a></li>
-  <li><a href="#the-confirmatory-tier" id="toc-the-confirmatory-tier" class="nav-link" data-scroll-target="#the-confirmatory-tier"><span class="header-section-number">3.3</span> The confirmatory tier</a></li>
-  <li><a href="#the-worker-tiers-the-raw-evidence" id="toc-the-worker-tiers-the-raw-evidence" class="nav-link" data-scroll-target="#the-worker-tiers-the-raw-evidence"><span class="header-section-number">3.4</span> The worker tiers — the raw evidence</a>
+  <li><a href="#the-confirmatory-stages-frozen-snapshot" id="toc-the-confirmatory-stages-frozen-snapshot" class="nav-link active" data-scroll-target="#the-confirmatory-stages-frozen-snapshot"><span class="header-section-number">3.1</span> The confirmatory stage’s frozen snapshot</a>
   <ul class="collapse">
-  <li><a href="#why-six-methods-and-not-seven" id="toc-why-six-methods-and-not-seven" class="nav-link" data-scroll-target="#why-six-methods-and-not-seven"><span class="header-section-number">3.4.1</span> Why six methods and not seven</a></li>
-  <li><a href="#the-seeds" id="toc-the-seeds" class="nav-link" data-scroll-target="#the-seeds"><span class="header-section-number">3.4.2</span> The seeds</a></li>
+  <li><a href="#reading-it" id="toc-reading-it" class="nav-link" data-scroll-target="#reading-it"><span class="header-section-number">3.1.1</span> Reading it</a></li>
+  <li><a href="#the-design-tier" id="toc-the-design-tier" class="nav-link" data-scroll-target="#the-design-tier"><span class="header-section-number">3.1.2</span> The design tier</a></li>
+  <li><a href="#the-confirmatory-tier" id="toc-the-confirmatory-tier" class="nav-link" data-scroll-target="#the-confirmatory-tier"><span class="header-section-number">3.1.3</span> The confirmatory tier</a></li>
+  <li><a href="#the-worker-tiers-the-raw-evidence" id="toc-the-worker-tiers-the-raw-evidence" class="nav-link" data-scroll-target="#the-worker-tiers-the-raw-evidence"><span class="header-section-number">3.1.4</span> The worker tiers — the raw evidence</a></li>
+  <li><a href="#the-empirical-tier" id="toc-the-empirical-tier" class="nav-link" data-scroll-target="#the-empirical-tier"><span class="header-section-number">3.1.5</span> The empirical tier</a></li>
   </ul></li>
-  <li><a href="#the-empirical-tier" id="toc-the-empirical-tier" class="nav-link" data-scroll-target="#the-empirical-tier"><span class="header-section-number">3.5</span> The empirical tier</a>
-  <ul class="collapse">
-  <li><a href="#where-the-responses-come-from" id="toc-where-the-responses-come-from" class="nav-link" data-scroll-target="#where-the-responses-come-from"><span class="header-section-number">3.5.1</span> Where the responses come from</a></li>
-  <li><a href="#one-redaction-in-the-frozen-data" id="toc-one-redaction-in-the-frozen-data" class="nav-link" data-scroll-target="#one-redaction-in-the-frozen-data"><span class="header-section-number">3.5.2</span> One redaction in the frozen data</a></li>
-  </ul></li>
-  <li><a href="#what-does-not-ship" id="toc-what-does-not-ship" class="nav-link" data-scroll-target="#what-does-not-ship"><span class="header-section-number">3.6</span> What does not ship</a></li>
+  <li><a href="#the-paired-comparisons-saved-results" id="toc-the-paired-comparisons-saved-results" class="nav-link" data-scroll-target="#the-paired-comparisons-saved-results"><span class="header-section-number">3.2</span> The paired comparison’s saved results</a></li>
+  <li><a href="#what-does-not-ship" id="toc-what-does-not-ship" class="nav-link" data-scroll-target="#what-does-not-ship"><span class="header-section-number">3.3</span> What does not ship</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/docs/03-data.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -247,7 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></h1>
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></h1>
 </div>
 
 
@@ -264,7 +260,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Six tiers, 120 evidence files, 36 MB. Everything the exhibit layer reads lives in <code>data-frozen/</code> and nothing else does.</p>
+<p>The exhibits read from two places and nowhere else:</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Where</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the confirmatory stage</td>
+<td><code>data-frozen/</code></td>
+<td>the frozen snapshot: six tiers, 120 evidence files, 36 MB</td>
+</tr>
+<tr class="even">
+<td>the paired comparison</td>
+<td><code>paired-comparison/data/</code></td>
+<td>32 saved-result files, 3.0 MB</td>
+</tr>
+</tbody>
+</table>
+<p>Most of this chapter is about the first, because its raw tier is large and unusual. <a href="#the-paired-comparisons-saved-results">The paired comparison’s saved results</a> follow at the end.</p>
+<section id="the-confirmatory-stages-frozen-snapshot" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="the-confirmatory-stages-frozen-snapshot"><span class="header-section-number">3.1</span> The confirmatory stage’s frozen snapshot</h2>
 <table class="table">
 <colgroup>
 <col style="width: 21%">
@@ -320,8 +345,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>Full column-level documentation is in <code>data-frozen/CODEBOOK.md</code>; the raw tiers have their own <code>data-frozen/worker-tiers/SCHEMA.md</code>.</p>
-<section id="reading-it" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="reading-it"><span class="header-section-number">3.1</span> Reading it</h2>
+<section id="reading-it" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="reading-it"><span class="header-section-number">3.1.1</span> Reading it</h3>
 <p>Exhibit reads go through <code>common/R/io.R</code>; named readers assert the dimensions and required columns declared in <code>config.yml</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"common/R/paths.R"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"common/R/io.R"</span>)</span>
@@ -358,8 +383,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="the-design-tier" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="the-design-tier"><span class="header-section-number">3.2</span> The design tier</h2>
+<section id="the-design-tier" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="the-design-tier"><span class="header-section-number">3.1.2</span> The design tier</h3>
 <p><code>v3-restart-sf04-truth-lock-v1.csv</code>, 32 rows:</p>
 <ul>
 <li>4 data-generating families — LMCI (latent monotone), HMTC (heterogeneous margins), AQNE (nonexchangeable items), CLDM (local dependence);</li>
@@ -368,8 +393,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>Its integrity claim: <code>max |truth_h − target_h|</code> = <strong>6.100303595602e-11</strong> across all 32 cells — how far the realised population values sit from the design’s targets.</p>
 </section>
-<section id="the-confirmatory-tier" class="level2" data-number="3.3">
-<h2 data-number="3.3" class="anchored" data-anchor-id="the-confirmatory-tier"><span class="header-section-number">3.3</span> The confirmatory tier</h2>
+<section id="the-confirmatory-tier" class="level3" data-number="3.1.3">
+<h3 data-number="3.1.3" class="anchored" data-anchor-id="the-confirmatory-tier"><span class="header-section-number">3.1.3</span> The confirmatory tier</h3>
 <p>The twelve workers’ output, aggregated and locked. <strong>All seven interval methods appear here</strong>, including the proposed calibrated one.</p>
 <table class="table">
 <colgroup>
@@ -402,8 +427,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 </section>
-<section id="the-worker-tiers-the-raw-evidence" class="level2" data-number="3.4">
-<h2 data-number="3.4" class="anchored" data-anchor-id="the-worker-tiers-the-raw-evidence"><span class="header-section-number">3.4</span> The worker tiers — the raw evidence</h2>
+<section id="the-worker-tiers-the-raw-evidence" class="level3" data-number="3.1.4">
+<h3 data-number="3.1.4" class="anchored" data-anchor-id="the-worker-tiers-the-raw-evidence"><span class="header-section-number">3.1.4</span> The worker tiers — the raw evidence</h3>
 <p>392 MB of upstream CSV, shipped gzipped at 34.42 MB:</p>
 <table class="table">
 <colgroup>
@@ -441,24 +466,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<section id="why-six-methods-and-not-seven" class="level3" data-number="3.4.1">
-<h3 data-number="3.4.1" class="anchored" data-anchor-id="why-six-methods-and-not-seven"><span class="header-section-number">3.4.1</span> Why six methods and not seven</h3>
+<section id="why-six-methods-and-not-seven" class="level4" data-number="3.1.4.1">
+<h4 data-number="3.1.4.1" class="anchored" data-anchor-id="why-six-methods-and-not-seven"><span class="header-section-number">3.1.4.1</span> Why six methods and not seven</h4>
 <p>A reader counting <code>method_id</code> values in <code>endpoints/</code> finds <strong>six</strong>, and the paper reports seven. Nothing is missing.</p>
 <p>The proposed interval, <code>P7-FS-WIDTH-RAW-G025-v1</code>, is a <strong>deterministic width transformation</strong> of <code>CMP-RAW-BB-EQUAL-TAIL-v1</code> — same midpoint, half-widths scaled by a factor depending on <em>n</em>. It is <em>derived</em>, not <em>drawn</em>, so it never existed as a stored endpoint row. It appears in the aggregated <code>confirmatory/</code> tier, where all seven are present.</p>
 <p>This was verified against the upstream tree before it was documented: the six-method structure is how the run wrote its output.</p>
 </section>
-<section id="the-seeds" class="level3" data-number="3.4.2">
-<h3 data-number="3.4.2" class="anchored" data-anchor-id="the-seeds"><span class="header-section-number">3.4.2</span> The seeds</h3>
+<section id="the-seeds" class="level4" data-number="3.1.4.2">
+<h4 data-number="3.1.4.2" class="anchored" data-anchor-id="the-seeds"><span class="header-section-number">3.1.4.2</span> The seeds</h4>
 <p><code>replication-features/</code> holds one row per replication — 108,000, exactly the design total — with <code>dgp_scalar_seed</code>, <code>bb_outer_scalar_seed</code>, <code>npb_scalar_seed</code> and their RNG ranks.</p>
 <p>That is what turns <code>provenance/seed-tree.md</code> from a description into a checkable claim. Measured across all 108,000 rows: every seed distinct, the BB stream always exactly <code>dgp + 1</code>, the NPB stream always exactly <code>dgp + 7</code>, and each replication owning a block of 64 consecutive values.</p>
 <p>Work was interleaved: within each cell a worker holds every twelfth replication (the starting residue varies with the global scheduling order). A single worker file is <strong>not</strong> a contiguous slice of the design, which is why per-cell summaries must bind all twelve. <code>verify_numeric_basis.R</code> checks every within-cell stride, all seed offsets, and the complete bound key set.</p>
 </section>
 </section>
-<section id="the-empirical-tier" class="level2" data-number="3.5">
-<h2 data-number="3.5" class="anchored" data-anchor-id="the-empirical-tier"><span class="header-section-number">3.5</span> The empirical tier</h2>
+<section id="the-empirical-tier" class="level3" data-number="3.1.5">
+<h3 data-number="3.1.5" class="anchored" data-anchor-id="the-empirical-tier"><span class="header-section-number">3.1.5</span> The empirical tier</h3>
 <p>The Italian administration of the Scientific Reasoning Scale — <strong>337 complete cases, 11 true/false items, 55 pairs</strong> — plus 34 locked analysis artifacts.</p>
-<section id="where-the-responses-come-from" class="level3" data-number="3.5.1">
-<h3 data-number="3.5.1" class="anchored" data-anchor-id="where-the-responses-come-from"><span class="header-section-number">3.5.1</span> Where the responses come from</h3>
+<section id="where-the-responses-come-from" class="level4" data-number="3.1.5.1">
+<h4 data-number="3.1.5.1" class="anchored" data-anchor-id="where-the-responses-come-from"><span class="header-section-number">3.1.5.1</span> Where the responses come from</h4>
 <pre><code>OSF jk9dp  ──►  Item Response Warehouse  ──►  data-frozen/empirical/responses/
  the deposit     the rendering the             the mirror this
                  analysis actually read        package ships</code></pre>
@@ -480,15 +505,61 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="one-redaction-in-the-frozen-data" class="level3" data-number="3.5.2">
-<h3 data-number="3.5.2" class="anchored" data-anchor-id="one-redaction-in-the-frozen-data"><span class="header-section-number">3.5.2</span> One redaction in the frozen data</h3>
+<section id="one-redaction-in-the-frozen-data" class="level4" data-number="3.1.5.2">
+<h4 data-number="3.1.5.2" class="anchored" data-anchor-id="one-redaction-in-the-frozen-data"><span class="header-section-number">3.1.5.2</span> One redaction in the frozen data</h4>
 <p><code>ppsrs-source-lock-v1.csv</code> recorded the four files it verified <strong>by absolute path on the authoring machine</strong>. Those paths were rewritten project-relative before shipping; every digest, size and status is untouched, and the mirror still verifies against it.</p>
 <p>The file is therefore no longer byte-identical to upstream. That cost is recorded rather than absorbed: <code>provenance/redactions.csv</code> carries both digests, and <code>verify_governance.R</code> accepts the upstream one so the receipt chain still closes.</p>
 </section>
 </section>
-<section id="what-does-not-ship" class="level2" data-number="3.6">
-<h2 data-number="3.6" class="anchored" data-anchor-id="what-does-not-ship"><span class="header-section-number">3.6</span> What does not ship</h2>
-<p>Scheduling metadata, two transport containers whose contents ship individually, and the 256 MB raw tier of an earlier validation study. Each exclusion has a reason in <code>provenance/publication-boundary.md</code> and a per-file verdict in <code>provenance/ship-ledger.csv</code>.</p>
+</section>
+<section id="the-paired-comparisons-saved-results" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="the-paired-comparisons-saved-results"><span class="header-section-number">3.2</span> The paired comparison’s saved results</h2>
+<p>The article’s main simulation evidence is reconstructed from 32 files in <code>paired-comparison/data/</code>, byte-identical to the manuscript’s own data folder:</p>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Files</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>core-cells.csv</code>, <code>core-aggregates.csv</code>, <code>core-paired.csv</code>, <code>core-paired-aggregates.csv</code></td>
+<td>module A: the 32 laws, per cell, per family and paired, for all eight intervals</td>
+</tr>
+<tr class="even">
+<td><code>B-*.csv</code>, <code>C-*.csv</code></td>
+<td>modules B and C: matched N / J contrasts and designated-pair gaps</td>
+</tr>
+<tr class="odd">
+<td><code>draw-*.csv</code></td>
+<td>module D: finite-draw sensitivity with independent inner seeds</td>
+</tr>
+<tr class="even">
+<td><code>srs-*.csv</code>, <code>ppsrs-*</code></td>
+<td>module E and the SRS artifacts, including the 50,000 stored BB draws</td>
+</tr>
+<tr class="odd">
+<td><code>all-status-warning-groups.csv</code>, <code>status-error-messages.csv</code>, <code>warning-messages.csv</code>, <code>package-versions.csv</code></td>
+<td>every status, warning and error, and the package versions that produced them</td>
+</tr>
+<tr class="even">
+<td><code>historical-sf04-*.csv</code>, <code>key_numbers_v3.csv</code>, <code>sf04-gate-spec.csv</code>, <code>cell-efficiency.csv</code>, <code>stress-audit.csv</code>, <code>tail-misses.csv</code></td>
+<td>the confirmatory-stage summaries the article reuses; <code>key_numbers_v3.csv</code> is the same file as <code>outputs/confirmatory-stage/key_numbers.csv</code></td>
+</tr>
+</tbody>
+</table>
+<p>These are summary exports, not samples. Failure rows and undefined quantities are kept, with their scheduled and conditional denominators distinguished, and display rounding happens only when an exhibit is written.</p>
+<p>They are read by the article’s own scripts in <code>paired-comparison/tools/</code>, not through <code>common/R/io.R</code>, and <code>notes/data-manifest-sha256.txt</code> pins all 32 by SHA-256; the article’s audit checks that manifest first. Every file that names a run manifest names one the protocol lock fixed, and every file that names the population truth names the locked truth file — both checked by <code>verify_paired_governance.R</code>. The paired comparison’s <a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/paired-comparison/README.md">README</a> maps each requirement of the article’s two levels of reproduction to the file that answers it.</p>
+</section>
+<section id="what-does-not-ship" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="what-does-not-ship"><span class="header-section-number">3.3</span> What does not ship</h2>
+<p>For the confirmatory stage: scheduling metadata, two transport containers whose contents ship individually, and the 256 MB raw tier of an earlier validation study. Each exclusion has a reason in <code>provenance/publication-boundary.md</code> and a per-file verdict in <code>provenance/ship-ledger.csv</code>.</p>
+<p>For the paired comparison: the module A, B and C production job manifests (158 MB) and the 8.9 GB of per-replication exports. The manifests’ digests are in the protocol lock, its sidecars and <code>provenance/excluded-digests.csv</code>.</p>
 <p><strong>Nothing excluded is an input to a claim.</strong></p>
 
 

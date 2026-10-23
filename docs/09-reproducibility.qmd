@@ -8,21 +8,27 @@ bash verification/cold_start_rehearsal.sh     # runs all of these
 
 | Gate | Asks | Result |
 |---|---|---|
-| `verify_reproduction.R` | did the build reproduce the paper's exhibits? | **16 / 16** |
-| `verify_manuscript_numbers.R` | does the rebuilt ledger agree with the paper? | digest match + **62 / 62** |
-| `verify_semantics.R` | are IDs, exact inputs, axes, claims and the codebook consistent? | **20 / 20** |
-| `verify_governance.R` | does the receipt chain close? | **114 / 114** |
+| `verify_reproduction.R` | did the build reproduce what the article prints, and the confirmatory stage's exhibits? | **28 / 28** + **16 / 16** |
+| `verify_manuscript_numbers_v7.py` | does the rebuilt ledger pass the article's own number audit? | **28 / 28** portable checks |
+| `verify_manuscript_numbers.R` | does the rebuilt confirmatory-stage ledger agree with the paper that first reported it? | digest match + **62 / 62** |
+| `verify_semantics.R` | do registers, inputs, axes, colours and the captions' claims agree with the data? | **48 / 48** |
+| `verify_governance.R` | does the confirmatory stage's receipt chain close? | **114 / 114** |
+| `verify_paired_governance.R` | does the paired comparison's lock chain close? | **10 / 10** |
 | `verify_reobtainment.R` | does an order-independent IRW row set reproduce the archived CSV? | **pass** |
 | `verify_quarantine.py` | can runnable code execute the archival pipeline? | **0 findings** |
 | `disclosure_scan.py` | does the exact release set contain a disclosure or licence defect? | **0 findings** |
 | `oracles/run_oracles.R` | does an independent implementation agree? | **6 / 6** |
-| `negative_controls.sh` | do the gates fail when they should? | **16 / 16** |
-| `cold_start_rehearsal.sh` | does it work from a bare copy? | **15 / 15** |
+| `oracles/package_oracle.R` | does the pinned bayesmokken 0.10.0 give the article's SRS interval? | **12 / 12** |
+| `oracles/stage2_engine_tests.py` | do the paired comparison's deterministic engine tests pass from this copy? | **5 / 5** (198 checks) |
+| `negative_controls.sh` | do the gates fail when they should? | **22 / 22** |
+| `cold_start_rehearsal.sh` | does it work from a bare copy? | **19 / 19** |
 
 ## A gate that cannot fail is not a gate
 
-Every gate above has a negative control that plants one defect in a scratch
-copy and asserts the owning gate turns red.
+Every integrity gate above has a negative control that plants one defect in a scratch
+copy and asserts the owning gate turns red. Each also asserts that its defect
+was actually planted, so an edit that silently matches nothing cannot pass for a
+caught defect.
 
 | Control | Gate |
 |---|---|
@@ -37,6 +43,12 @@ copy and asserts the owning gate turns red.
 | mutate one exhibit's declared input | `verify_semantics` |
 | corrupt a raw endpoint or duplicate a seed | `verify_numeric_basis` |
 | attempt to self-bless a changed output | `build_expected` must refuse |
+| change one saved result of the paired comparison | `verify_manuscript_numbers_v7`, and `verify_reproduction` after a rebuild |
+| delete one float the article prints | `verify_semantics`, `verify_reproduction` |
+| declare a band on Figure 3's display axis | `verify_semantics` |
+| plant an absolute path in a manuscript record | `disclosure_scan` |
+| alter the protocol lock's sidecar digest | `verify_paired_governance` |
+| add an unregistered file to the paired comparison | `disclosure_scan` |
 | **change nothing** | every integrity gate must pass |
 
 The last one is what makes the planted controls mean anything. Without it, every
@@ -46,9 +58,11 @@ development.
 
 The third is the one this project most needed. A chart whose axis mapping and
 caption point in opposite directions has passed type-checking, parity and
-rendering in two sibling projects. `provenance/chart-specs.csv` declares each
-figure's mapping and direction claim as data, and `verify_semantics.R` tests it
-against the frozen numbers.
+rendering in two sibling projects. `provenance/chart-specs.csv` (the article)
+and `chart-specs-confirmatory-stage.csv` declare each figure's mapping and
+direction claim as data, and `verify_semantics.R` tests each against the data
+the figure is drawn from — including that nothing a panel plots falls outside
+its drawn range, which ggplot would drop with nothing but a warning.
 
 ## The independent oracle lane
 
@@ -89,12 +103,17 @@ line first, then render both to PNG and compare by eye before concluding
 anything. Comparing PDF bytes instead is not an option: quartz embeds a creation
 timestamp, so every figure differs on every run regardless.
 
-### This reproduces the analysis snapshot, not the production run
+### This reproduces saved results, not the production runs
 
 The 12-worker confirmatory run is documented, not enabled. Re-running it needs
-the research tree's layout and about 32 core-hours. What is checkable here is
-that the exhibits follow from the snapshot, that the snapshot is what the run's
-own receipts say it is, and that the rules preceded the outcomes.
+the research tree's layout and about 32 core-hours. The paired comparison's
+engine generates samples only on a verified Google Cloud node, and its module
+A, B and C job manifests and its 8.9 GB of per-replication exports are not
+deposited. What is checkable here is that the exhibits follow from the saved
+results, that the saved results are what each run's own locks and receipts say
+they are, and that the rules preceded the outcomes. As the article's
+Appendix H puts it, agreement with saved results alone does not verify
+reproducibility in a fresh run.
 
 ### A regenerated replication reproduces the computation, not the platform
 
@@ -109,14 +128,23 @@ The upstream run took this seriously: the truth-serialization audit found 24 of
 
 `verify_governance.R` verifies references made by v3 confirmatory receipts. The
 ancestry ships as context; its own outward references are out of scope. See
-[governance](08-governance.qmd#where-the-chain-stops-and-why).
+[governance](08-governance.qmd#where-the-chain-stops-and-why). The paired
+comparison's chain starts at its own lock and is checked by
+`verify_paired_governance.R`.
 
 ### The manuscript-text checks live with the manuscript
 
-62 of the manuscript's 63 concordance checks are re-expressed here against the
-rebuilt ledger. The 63rd — that the storyline abstract contains no numerals —
-is a property of the `.tex` and is checked by `make check` in the manuscript
-directory, together with the needle half of every other check.
+The article's audit has 122 checks. Its 7 regeneration and 21 data checks run
+here, as its own code, against the rebuilt ledger; its 77 wording and 17 PDF
+checks grep the manuscript's LaTeX sources and PDFs, and run with the
+manuscript's `make check`. `verify_manuscript_numbers_v7.py` reconciles the
+run against a register of all 122, so a check that should run here and does not
+is a failure, not a silent skip.
+
+For the confirmatory stage, 62 of the 63 concordance checks of the manuscript
+version that first reported it are re-expressed against the rebuilt ledger. The
+63rd — that its storyline abstract contains no numerals — is a property of the
+`.tex`.
 
 ## Two traps worth knowing about
 

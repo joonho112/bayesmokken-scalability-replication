@@ -1,10 +1,25 @@
-# The simulation pipeline
+# The simulation pipelines
 
-The confirmatory study ran once, on one cloud instance, in July 2026. This
-chapter is the short version; `reference-code/PIPELINE.md` is the full one, and
-every figure in both is drawn from a receipt that ships.
+The article's simulation evidence comes from two runs, each fixed by its own
+protocol lock before its outcomes existed:
 
-## What ran
+| Stage | Where it ran | Scheduled | Full record |
+|---|---|---:|---|
+| the confirmatory stage | one AWS instance, July 2026, twelve workers | 108,000 replications | `reference-code/PIPELINE.md` |
+| the paired comparison | Google Cloud, under a lock of 2026-10-06 | 198,001 outer samples | `paired-comparison/README.md` |
+
+This chapter is the short version of each. Every figure in it is drawn from a
+receipt or lock that ships.
+
+## The confirmatory stage
+
+The confirmatory study ran once, on one cloud instance, in July 2026. The
+training and held-out selection that fixed the calibration constant came
+first, on earlier subfamilies; the confirmatory test used fresh subfamilies.
+(A first scheduled attempt, SF03, was sealed without examining its results
+after an infrastructure failure.)
+
+### What ran
 
 | | |
 |---|---|
@@ -18,7 +33,7 @@ and reused unchanged** from the pre-declared protocol. The output root was
 verified absent before the run started, so nothing could be mistaken for a
 previous attempt.
 
-## It did not go smoothly, and that is on the record
+### It did not go smoothly, and that is on the record
 
 `v3-aws-run-completion-marker-v1.txt`:
 
@@ -52,7 +67,7 @@ one does. The failure, the transfer, and the re-verification are all part of
 what makes the final result checkable.
 :::
 
-## A defect was found, confirmed, and bounded — before the gate
+### A defect was found, confirmed, and bounded — before the gate
 
 Before any outcome was evaluated, an audit compared the truth values in the
 launch lock against those serialized into the endpoint files.
@@ -75,7 +90,7 @@ The gate id is `G-V3.0H TRUTH_SERIALIZATION_DEFECT_CONFIRMED` and the status is
 `PASS_DEFECT_CONFIRMED`: real, bounded at 4e-16, and on the record.
 
 ::: {.callout-warning}
-## Two numbers that are easy to conflate
+### Two numbers that are easy to conflate
 
 `3.886e-16` is the **serialization** difference — between two encodings of the
 same truth value.
@@ -85,7 +100,7 @@ values sit from the design's targets. Four orders of magnitude larger, a
 different quantity, and the only one of the two that is a registered ledger key.
 :::
 
-## Then the gate
+### Then the gate
 
 | | |
 |---|---|
@@ -100,7 +115,7 @@ Those three counts are the tiers this package ships, confirmed by a receipt
 written at the time rather than by counting files afterwards. The readers in
 `common/R/io.R` assert the same numbers on every load.
 
-## The reference code
+### The reference code
 
 `reference-code/` holds the pipeline as it ran. The registered runnable layer
 does not source, import, or execute it:
@@ -133,7 +148,7 @@ was changed**: `ARCHIVAL-DIGESTS.csv` records the archival and shipped SHA-256
 for all 52 files, so `tail -n +11 <file> | shasum -a 256` recovers the original
 exactly.
 
-### The `-v1.1` pairs
+#### The `-v1.1` pairs
 
 Several engine and script files exist in a base and a `-v1.1` form. The `-v1.1`
 set produced the shipped evidence; the base set is its predecessor. Both ship
@@ -142,16 +157,82 @@ because the audit scripts that compare them —
 are part of the record. Reading the pair is how you check that the revision
 changed what it said it changed.
 
+## The paired comparison
+
+### The lock
+
+The paired comparison was fixed by the internal protocol lock
+`PAPERA-V4-REVISION-20261006-v1` (`paired-comparison/protocol/lock.json`),
+recorded at 2026-10-06T11:56:18Z — after the confirmatory results were known
+and before any new sample was drawn. It is an internal, time-ordered record,
+not an externally witnessed registration, and the article says so.
+
+The lock names, by SHA-256, everything the run was allowed to use: eight run
+manifests, the 59-condition register, the finite-draw design, the 37-file
+runtime payload and the eight provenance files it was built from.
+`verify_paired_governance.R` walks that chain against what ships
+([governance](08-governance.qmd)).
+
+### What ran
+
+On fresh common samples from the confirmatory stage's 32 population laws, the
+calibrated interval was computed side by side with the five other standard
+intervals and the two screened diagnostics, in five modules:
+
+| Module | What | Conditions | Scheduled outer samples | Draws |
+|---|---|---:|---:|---|
+| A | the paired comparison on the 32 confirmatory laws | 32 | 108,000 (22 regular × 4,000 + 10 stress × 2,000) | B = 2,000 |
+| B | matched N / J contrasts at H = .30 | 10 | 40,000 | B = 2,000 |
+| C | designated-pair gap (tie) sensitivity | 12 | 48,000 | B = 2,000 |
+| D | finite-draw sensitivity with independent inner seeds | 4 | 2,000 | B ∈ {2,000; 10,000; 50,000} |
+| E | the Scientific Reasoning Scale application | 1 | 1 | B ∈ {2,000; 10,000; 50,000} |
+
+In all, 198,001 scheduled scientific outer samples and 1,596,820 endpoint rows.
+The lock also schedules three pilot manifests (37 outer samples), which are
+excluded from every analysis. The confirmatory stage's original response matrices were not
+recovered and shown identical, which is why the paired comparison drew fresh
+common samples under the same laws.
+
+### The cloud environment
+
+| | |
+|---|---|
+| Platform | Google Cloud, Linux x86_64 |
+| Software | R 4.6.0, `mokken` 3.1.2, `boot` 1.3-32 |
+| Environment record | `engine/cloud/package-env.lock.json`: package versions, build strings, source-tarball digests, single-thread settings, and the protocol lock's digest |
+| Parity smoke | `engine/cloud/receipts/gcp-stochastic-smoke.json`: **PASS** on the pilot manifest, with all 37 payload inputs verified |
+
+Every random stream is seeded from one of three domains (sample, BB, NPB) by a
+contiguous allocator; `paired-comparison/engine/run/README.md` documents the
+contract. The engine **refuses** to generate samples or draws anywhere but on a
+verified Google Cloud Linux node. That is a property of `runner.R` and
+`sample-factory.R`, not a configuration, and nothing in this package starts,
+bills or authorizes a cloud resource.
+
+### What ships, and what does not
+
+The protocol, designs and specifications, the lock and its sidecars, the
+module D and E manifests and the three pilot manifests, the engine sources, the
+cloud record, and the 32 saved-result files ship. Two things do not: the module
+A, B and C production job manifests (90.1, 30.2 and 37.4 MB of per-job seed and
+condition rows), whose digests are in the lock, and the 8.9 GB of
+per-replication exports that the saved results aggregate.
+
 ## What you can and cannot re-run
 
-**Cannot:** the pipeline. Documented, not enabled.
+**Cannot:** either stage's stochastic computation. The confirmatory pipeline is
+documented, not enabled; the paired comparison's engine runs only on a verified
+cloud node.
 
-**Can:** everything downstream. `exhibits/00_build_all.R` rebuilds all 15
-exhibits and the ledger in about six seconds.
+**Can:** everything downstream. `exhibits/00_build_all.R` rebuilds the
+article's 27 exhibits, the confirmatory stage's 15, and both ledgers in about
+16 seconds.
 
-**Can, independently:** recompute any coverage number from
-`data-frozen/worker-tiers/endpoints/`. All 648,000 rows are there, with
+**Can, independently:** recompute any coverage number of the confirmatory stage
+from `data-frozen/worker-tiers/endpoints/`. All 648,000 rows are there, with
 `interval_defined` so undefined intervals can be counted as the unconditional
 misses they are. And `replication-features/` carries the seed of every one of
 the 108,000 replications, so an individual replication can be regenerated
-rather than taken on trust — `provenance/seed-tree.md` shows how.
+rather than taken on trust — `provenance/seed-tree.md` shows how. For the paired
+comparison, the article's own scripts also run directly in
+`paired-comparison/`; its README gives the commands.

@@ -170,7 +170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -281,29 +281,72 @@ contract met.</code></pre>
 <section id="rebuild-everything" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="rebuild-everything"><span class="header-section-number">2.3</span> Rebuild everything</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> exhibits/00_build_all.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>About six seconds. It writes 9 figures (PDF + PNG) to <code>outputs/figures/</code>, 6 LaTeX floats to <code>outputs/floats/</code>, and the 196-key ledger to <code>outputs/key_numbers.csv</code>.</p>
-<p><strong>Order matters and the driver enforces it.</strong> <code>01_build_key_numbers.R</code> runs first: it writes the ledger that every other generator asserts its displayed values against, and <code>00_common.R</code> refuses to define <code>kn()</code> without it.</p>
+<p>About 16 seconds, for two layers:</p>
+<table class="table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Written to</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the confirmatory stage</td>
+<td><code>outputs/confirmatory-stage/</code></td>
+<td>9 figures (PDF + PNG), 6 LaTeX floats, the 196-key ledger</td>
+</tr>
+<tr class="even">
+<td>the article</td>
+<td><code>outputs/figures/</code> (with <code>historical/</code>), <code>outputs/floats/</code>, <code>outputs/key_numbers.csv</code></td>
+<td>the 11 figures and 16 floats the article prints, and its 1,402-key ledger</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Order matters and the driver enforces it.</strong> The confirmatory stage’s generators run first, and among them <code>01_build_key_numbers.R</code> runs first: it writes the ledger that every other generator asserts its displayed values against, and <code>00_common.R</code> refuses to define <code>kn()</code> without it. Then <code>10_article_v7.R</code> copies <code>paired-comparison/</code> to a scratch directory, runs the article’s own scripts there unchanged, collects their outputs, and places the six confirmatory-stage exhibits the article prints under their article names. The deposit is never written to.</p>
 </section>
 <section id="check-it-reproduced" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="check-it-reproduced"><span class="header-section-number">2.4</span> Check it reproduced</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_reproduction.R</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<pre><code>16 / 16 exhibits reproduce</code></pre>
-<p>The target is the <strong>published manuscript build</strong>, not this package’s own output — so a pass means the rebuild agrees with print, not merely with itself.</p>
+<pre><code>article (manuscript v7)      28 / 28 exhibits reproduce
+confirmatory stage           16 / 16 exhibits reproduce
+44 / 44 exhibits reproduce across both layers; legacy tables 2 / 2</code></pre>
+<p>The target is the <strong>published manuscript build</strong>, not this package’s own output — so a pass means the rebuild agrees with print, not merely with itself. Each layer counts its ledger as one exhibit. The last line is a check no digest can make: the two confirmatory-stage tables the article prints carry the article’s own layout, so their numeric cells are compared with the tables rebuilt from the frozen snapshot.</p>
 </section>
 <section id="run-everything-from-a-bare-copy" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="run-everything-from-a-bare-copy"><span class="header-section-number">2.5</span> Run everything, from a bare copy</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> verification/cold_start_rehearsal.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>About 19 seconds. It copies the package to a temporary location, deletes the build outputs so the rebuild is genuine, and runs the whole workflow <strong>by absolute path from outside the copy</strong> — which is how a reader actually invokes things, and what catches path handling that only works when the working directory happens to be right.</p>
+<p>About 80 seconds. It copies the package to a temporary location, deletes the build outputs so the rebuild is genuine, and runs the whole workflow <strong>by absolute path from outside the copy</strong> — which is how a reader actually invokes things, and what catches path handling that only works when the working directory happens to be right.</p>
 <p>It deliberately puts the copy under a directory whose name contains a space. That is not decoration: R encodes spaces in the <code>--file=</code> argument as <code>~+~</code>, and an absolute invocation from such a directory silently resolves to a path that does not exist. It broke <code>00_setup.R</code> during development and this test is what found it.</p>
 </section>
 <section id="what-green-looks-like" class="level2" data-number="2.6">
 <h2 data-number="2.6" class="anchored" data-anchor-id="what-green-looks-like"><span class="header-section-number">2.6</span> What green looks like</h2>
-<pre><code>ok  00_setup.R                    1s     ok  verify_governance.R      1s
-ok  exhibits/00_build_all.R       6s     ok  disclosure_scan.py       8s
-ok  verify_reproduction.R         1s     ok  oracles/run_oracles.R    1s
-ok  verify_manuscript_numbers.R   0s
-ok  verify_semantics.R            1s
-8 passed, 0 failed</code></pre>
+<pre><code>ok     00_setup.R                                    1s
+ok     exhibits/00_build_all.R                      16s
+ok     verify_numeric_basis.R                       10s
+ok     verify_reobtainment.R                         0s
+ok     verify_reproduction.R                         3s
+ok     verify_manuscript_numbers_v7.py               1s
+ok     verify_manuscript_numbers.R                   0s
+ok     verify_semantics.R                            0s
+ok     verify_governance.R                           1s
+ok     verify_paired_governance.R                    1s
+ok     verify_quarantine.py                          0s
+ok     without reference-code                       30s
+ok     oracles/run_oracles.R                         0s
+ok     oracles/package_oracle.R                      1s
+ok     oracles/stage2_engine_tests.py                6s
+ok     quarto render docs                            7s
+ok     verify_guide_assets.py                        0s
+ok     check_guide_links.py                          0s
+ok     disclosure_scan.py                            2s
+----------------------------------------------------------------------
+19 passed, 0 failed</code></pre>
 </section>
 <section id="when-it-is-not-green" class="level2" data-number="2.7">
 <h2 data-number="2.7" class="anchored" data-anchor-id="when-it-is-not-green"><span class="header-section-number">2.7</span> When it is not green</h2>
@@ -340,13 +383,15 @@ ok  verify_semantics.R            1s
 </section>
 <section id="running-the-pieces-individually" class="level2" data-number="2.8">
 <h2 data-number="2.8" class="anchored" data-anchor-id="running-the-pieces-individually"><span class="header-section-number">2.8</span> Running the pieces individually</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_manuscript_numbers.R   <span class="co"># ledger digest + 62 predicates</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_semantics.R            <span class="co"># registers, chart specs, codebook</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_governance.R           <span class="co"># the receipt chain</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verification/disclosure_scan.py            <span class="co"># is anything here that shouldn't be</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/oracles/run_oracles.R         <span class="co"># the independent lane</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span>    verification/negative_controls.sh          <span class="co"># do the gates fail when they should</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>negative_controls.sh</code> is the one worth running if you doubt any of the others. It plants a defect in a scratch copy and asserts the owning gate turns red — including a control that changes nothing and requires all five gates to pass.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verification/verify_manuscript_numbers_v7.py  <span class="co"># the article's own audit, 28 checks</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_manuscript_numbers.R      <span class="co"># confirmatory ledger digest + 62 predicates</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_semantics.R               <span class="co"># registers, chart specs, captions, codebook</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_governance.R              <span class="co"># the confirmatory stage's receipt chain</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_paired_governance.R       <span class="co"># the paired comparison's lock chain</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verification/disclosure_scan.py               <span class="co"># is anything here that shouldn't be</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/oracles/run_oracles.R            <span class="co"># the independent lane</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span>    verification/negative_controls.sh             <span class="co"># do the gates fail when they should</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>negative_controls.sh</code> is the one worth running if you doubt any of the others. It plants a defect in a scratch copy and asserts the owning gate turns red — including a control that changes nothing and requires every gate to pass.</p>
 
 
 </section>
@@ -764,8 +809,8 @@ ok  verify_semantics.R            1s
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./03-data.html" class="pagination-link" aria-label="The frozen data">
-        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./03-data.html" class="pagination-link" aria-label="The data">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

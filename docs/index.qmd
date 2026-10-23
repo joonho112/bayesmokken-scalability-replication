@@ -4,51 +4,70 @@ This is the replication guide for
 
 > **A Calibrated Bayesian Bootstrap Confidence Interval for Mokken's
 > Scale-Level Scalability Coefficient.**
-> JoonHo Lee (2026). arXiv preprint (identifier forthcoming).
+> JoonHo Lee and Stefanie A. Wind (2026). Preprint (identifier forthcoming).
 
 It walks through the package that rebuilds every number, figure and table in
-the paper: what is in it, how to run it, what each check proves, and where the
-limits are.
+the article and its Online Supplement: what is in it, how to run it, what each
+check proves, and where the limits are.
 
-**You need no external data.** Clone, run four commands, and all 15 exhibits
-rebuild in about six seconds.
+**You need no external data.** Clone, run four commands, and the 27 exhibits
+the article prints rebuild, together with the 15 of its confirmatory stage, in
+about 16 seconds.
 
 ## Quick start
 
 ```bash
 Rscript 00_setup.R                          # reports what's missing; installs nothing
-Rscript exhibits/00_build_all.R             # 9 figures + 6 floats + the ledger, ~6s
-Rscript verification/verify_reproduction.R  # 16 / 16
-bash verification/cold_start_rehearsal.sh   # everything, from a bare copy, ~12s
+Rscript exhibits/00_build_all.R             # both layers, ~16 s
+Rscript verification/verify_reproduction.R  # 28 / 28 + 16 / 16
+bash verification/cold_start_rehearsal.sh   # everything, from a bare copy, ~80 s
 ```
 
-R ≥ 4.1, ten CRAN packages, and three command-line tools. `00_setup.R` checks
-that exact contract. `bayesmokken` and `mokken` are **optional** — they are
-needed only for the independent oracle lane, not to rebuild a single exhibit.
+macOS, R ≥ 4.1, eleven CRAN packages, and four command-line tools.
+`00_setup.R` checks that exact contract. `bayesmokken` and `mokken` are
+**optional** — they are needed only for the independent oracle lane, not to
+rebuild a single exhibit.
+
+## Two stages, one article
+
+The article's simulation evidence comes in two stages, and this package holds
+both.
+
+| Stage | What it established | Rebuilt from |
+|---|---|---|
+| **Confirmatory stage** | a 32-cell, 108,000-replication test of the calibrated interval against prespecified acceptance criteria — all nine were met | the frozen snapshot in `data-frozen/` |
+| **Paired comparison** | the calibrated interval side by side with six standard intervals on fresh common samples from the same 32 population laws, plus four sensitivity modules | the 32 saved-result files in `paired-comparison/data/` |
+
+The article's main simulation evidence is the paired comparison. Six of the
+exhibits it prints come from the confirmatory stage: Figure 1, three appendix
+figures and two appendix tables.
 
 ## What is reproduced
 
-From a frozen snapshot of a 32-cell, 108,000-replication confirmatory
-simulation and an application to the Scientific Reasoning Scale:
-
-- **All 15 published exhibits** — 9 figures and 6 LaTeX floats. The floats are
-  byte-identical to the ones the paper prints; the figures match on page
-  geometry and a fixed-DPI render hash.
-- **The 196-key number ledger**, byte-identical to the one the manuscript was
-  verified against. Every quantitative claim in the paper is drawn from it.
-- **62 of the manuscript's 63 concordance checks**, re-expressed against the
-  rebuilt ledger rather than the shipped one. The 63rd is a property of the
-  manuscript's text and is checked where the text lives.
+- **All 27 exhibits the article prints** — 11 figures and 16 LaTeX floats, in
+  the manuscript's own layout under `outputs/`. The floats are byte-identical
+  to the published build; the figures match on page geometry and a fixed-DPI
+  render hash.
+- **The article's 1,402-key number ledger**, byte-identical to the one the
+  manuscript was verified against.
+- **The article's own number audit**, run unchanged against the rebuilt
+  ledger: all 28 of its regeneration and data checks pass.
+- **The confirmatory stage on its own** — its 15 exhibits and 196-key ledger
+  under `outputs/confirmatory-stage/`, with 62 of the 63 concordance checks of
+  the manuscript version that first reported it.
 
 ## What is *not* reproduced
 
-The confirmatory run itself. Twelve parallel workers on a 32-core cloud
-instance produced 395 MB of raw output; re-running it is documented rather than
-enabled, in [the pipeline chapter](05-simulation-pipeline.qmd).
+The stochastic computation of either stage. The confirmatory run used twelve
+parallel workers on a 32-core cloud instance and produced 395 MB of raw output;
+re-running it is documented rather than enabled, in
+[the pipeline chapter](05-simulation-pipeline.qmd). The paired comparison ran on
+Google Cloud; its engine ships as source and generates samples only on a
+verified cloud node.
 
-The reasoning is in `provenance/publication-boundary.md`: **395 MB of raw
-output is an input to the claims, not a claim.** What ships instead is the tier
-at which the science happens — and, unusually, the raw tier underneath it as
+The reasoning is in `provenance/publication-boundary.md`: **raw output is an
+input to the claims, not a claim.** What ships instead is the tier at which the
+science happens — and, for the confirmatory stage, the raw tier underneath it as
 well, because it compresses to 34 MB.
 
 ## What you can check
@@ -58,8 +77,8 @@ Three different things, which is the point of the architecture:
 | Question | Where |
 |---|---|
 | Do the exhibits follow from the data? | [Exhibits](06-exhibits.qmd), `verify_reproduction.R` |
-| Does the data follow from a documented pipeline? | [Pipeline](05-simulation-pipeline.qmd), `reference-code/` |
-| Was the pipeline tuned after seeing results? | [Governance](08-governance.qmd), `verify_governance.R` |
+| Does the data follow from a documented pipeline? | [Pipeline](05-simulation-pipeline.qmd), `reference-code/`, `paired-comparison/engine/` |
+| Was anything tuned after seeing results? | [Governance](08-governance.qmd), `verify_governance.R`, `verify_paired_governance.R` |
 
 And one more, which most packages cannot offer: **does an independent
 implementation agree?** The [oracle lane](09-reproducibility.qmd#the-independent-oracle-lane)
@@ -70,12 +89,12 @@ recomputes the coefficient with the `mokken` package and matches to 1e-16.
 Chapters 2 and 3 are practical — get it running, know what the data is.
 Chapter 4 is the method, stated carefully, including what the interval
 deliberately does **not** claim. Chapters 5 to 8 follow the evidence from the
-pipeline through the exhibits to the governance record. Chapter 9 is the honest
-list of what is checked and what is still a limitation.
+two pipelines through the exhibits to the governance record. Chapter 9 is the
+honest list of what is checked and what is still a limitation.
 
 ## Software and licence
 
-`bayesmokken` ≥ 0.9.0 implements the method and is pinned, not vendored:
+`bayesmokken` 0.10.0 implements the method and is pinned, not vendored:
 <https://github.com/joonho112/bayesmokken>.
 
 Code is MIT. Data, exhibits and this guide are CC BY 4.0, with the SRS

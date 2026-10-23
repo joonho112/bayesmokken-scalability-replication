@@ -14,13 +14,14 @@ per public file. **Executable type takes precedence over directory:** every
 | `data-frozen/design/`, `data-frozen/confirmatory/`, `data-frozen/worker-tiers/`, `data-frozen/validation/` | synthetic simulation evidence | [CC BY 4.0](LICENSE-DATA) |
 | `data-frozen/empirical/artifacts/` | derived statistics from the SRS application | [CC BY 4.0](LICENSE-DATA) |
 | `data-frozen/empirical/responses/` | **third-party responses** | CC BY 4.0 **upstream** — Caliciuri et al. (2024), OSF `jk9dp`; see [LICENSE-DATA](LICENSE-DATA) |
-| `outputs/` | rebuilt figures and tables | [CC BY 4.0](LICENSE-DATA) |
+| `outputs/` | rebuilt figures, tables and ledger: the article's (`outputs/figures/`, `outputs/floats/`, `outputs/key_numbers.csv`) and the confirmatory stage's (`outputs/confirmatory-stage/`) | [CC BY 4.0](LICENSE-DATA) |
 | `provenance/` | protocol, receipts, registers (except executable code) | [CC BY 4.0](LICENSE-DATA) |
 | `docs/` | the replication guide | [CC BY 4.0](LICENSE-DATA) |
 | `verification/oracles/` | code | [MIT](LICENSE) |
 | `paired-comparison/tools/`, `paired-comparison/engine/` executables, `paired-comparison/Makefile` | code | [MIT](LICENSE) |
 | `paired-comparison/data/`, `paired-comparison/protocol/`, `paired-comparison/engine/` non-executable files (specifications, locks, manifests, receipts) | revision-stage saved results and protocol record | [CC BY 4.0](LICENSE-DATA) |
 | `paired-comparison/floats/`, `paired-comparison/figures/`, `paired-comparison/tools/key_numbers_v5.csv` | the article's rebuilt tables, figures and ledger | [CC BY 4.0](LICENSE-DATA) |
+| `paired-comparison/manuscript-records/` | the manuscript's reproducibility records, which the supplement cites by path | [CC BY 4.0](LICENSE-DATA) |
 | `paired-comparison/engine/inventory/empirical-X.rds` | **third-party responses** (the SRS matrix as the engine consumed it) | CC BY 4.0 **upstream** — Caliciuri et al. (2024), OSF `jk9dp`; see [LICENSE-DATA](LICENSE-DATA) |
 
 The release-boundary audit rejects an executable whose per-file register does

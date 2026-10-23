@@ -44,13 +44,21 @@ contract met.
 Rscript exhibits/00_build_all.R
 ```
 
-About six seconds. It writes 9 figures (PDF + PNG) to `outputs/figures/`, 6
-LaTeX floats to `outputs/floats/`, and the 196-key ledger to
-`outputs/key_numbers.csv`.
+About 16 seconds, for two layers:
 
-**Order matters and the driver enforces it.** `01_build_key_numbers.R` runs
-first: it writes the ledger that every other generator asserts its displayed
-values against, and `00_common.R` refuses to define `kn()` without it.
+| Layer | Written to | Contents |
+|---|---|---|
+| the confirmatory stage | `outputs/confirmatory-stage/` | 9 figures (PDF + PNG), 6 LaTeX floats, the 196-key ledger |
+| the article | `outputs/figures/` (with `historical/`), `outputs/floats/`, `outputs/key_numbers.csv` | the 11 figures and 16 floats the article prints, and its 1,402-key ledger |
+
+**Order matters and the driver enforces it.** The confirmatory stage's
+generators run first, and among them `01_build_key_numbers.R` runs first: it
+writes the ledger that every other generator asserts its displayed values
+against, and `00_common.R` refuses to define `kn()` without it. Then
+`10_article_v7.R` copies `paired-comparison/` to a scratch directory, runs the
+article's own scripts there unchanged, collects their outputs, and places the
+six confirmatory-stage exhibits the article prints under their article names.
+The deposit is never written to.
 
 ## Check it reproduced
 
@@ -59,11 +67,17 @@ Rscript verification/verify_reproduction.R
 ```
 
 ```
-16 / 16 exhibits reproduce
+article (manuscript v7)      28 / 28 exhibits reproduce
+confirmatory stage           16 / 16 exhibits reproduce
+44 / 44 exhibits reproduce across both layers; legacy tables 2 / 2
 ```
 
 The target is the **published manuscript build**, not this package's own
 output — so a pass means the rebuild agrees with print, not merely with itself.
+Each layer counts its ledger as one exhibit. The last line is a check no digest
+can make: the two confirmatory-stage tables the article prints carry the
+article's own layout, so their numeric cells are compared with the tables
+rebuilt from the frozen snapshot.
 
 ## Run everything, from a bare copy
 
@@ -71,7 +85,7 @@ output — so a pass means the rebuild agrees with print, not merely with itself
 bash verification/cold_start_rehearsal.sh
 ```
 
-About 19 seconds. It copies the package to a temporary location, deletes the
+About 80 seconds. It copies the package to a temporary location, deletes the
 build outputs so the rebuild is genuine, and runs the whole workflow **by
 absolute path from outside the copy** — which is how a reader actually invokes
 things, and what catches path handling that only works when the working
@@ -86,12 +100,27 @@ what found it.
 ## What green looks like
 
 ```
-ok  00_setup.R                    1s     ok  verify_governance.R      1s
-ok  exhibits/00_build_all.R       6s     ok  disclosure_scan.py       8s
-ok  verify_reproduction.R         1s     ok  oracles/run_oracles.R    1s
-ok  verify_manuscript_numbers.R   0s
-ok  verify_semantics.R            1s
-8 passed, 0 failed
+ok     00_setup.R                                    1s
+ok     exhibits/00_build_all.R                      16s
+ok     verify_numeric_basis.R                       10s
+ok     verify_reobtainment.R                         0s
+ok     verify_reproduction.R                         3s
+ok     verify_manuscript_numbers_v7.py               1s
+ok     verify_manuscript_numbers.R                   0s
+ok     verify_semantics.R                            0s
+ok     verify_governance.R                           1s
+ok     verify_paired_governance.R                    1s
+ok     verify_quarantine.py                          0s
+ok     without reference-code                       30s
+ok     oracles/run_oracles.R                         0s
+ok     oracles/package_oracle.R                      1s
+ok     oracles/stage2_engine_tests.py                6s
+ok     quarto render docs                            7s
+ok     verify_guide_assets.py                        0s
+ok     check_guide_links.py                          0s
+ok     disclosure_scan.py                            2s
+----------------------------------------------------------------------
+19 passed, 0 failed
 ```
 
 ## When it is not green
@@ -107,14 +136,16 @@ ok  verify_semantics.R            1s
 ## Running the pieces individually
 
 ```bash
-Rscript verification/verify_manuscript_numbers.R   # ledger digest + 62 predicates
-Rscript verification/verify_semantics.R            # registers, chart specs, codebook
-Rscript verification/verify_governance.R           # the receipt chain
-python3 verification/disclosure_scan.py            # is anything here that shouldn't be
-Rscript verification/oracles/run_oracles.R         # the independent lane
-bash    verification/negative_controls.sh          # do the gates fail when they should
+python3 verification/verify_manuscript_numbers_v7.py  # the article's own audit, 28 checks
+Rscript verification/verify_manuscript_numbers.R      # confirmatory ledger digest + 62 predicates
+Rscript verification/verify_semantics.R               # registers, chart specs, captions, codebook
+Rscript verification/verify_governance.R              # the confirmatory stage's receipt chain
+Rscript verification/verify_paired_governance.R       # the paired comparison's lock chain
+python3 verification/disclosure_scan.py               # is anything here that shouldn't be
+Rscript verification/oracles/run_oracles.R            # the independent lane
+bash    verification/negative_controls.sh             # do the gates fail when they should
 ```
 
 `negative_controls.sh` is the one worth running if you doubt any of the others.
 It plants a defect in a scratch copy and asserts the owning gate turns red —
-including a control that changes nothing and requires all five gates to pass.
+including a control that changes nothing and requires every gate to pass.

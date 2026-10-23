@@ -4,9 +4,9 @@ project:
 
 book:
   title: "A Calibrated Bayesian Bootstrap Interval for Mokken's H"
-  subtitle: "A replication guide — companion to Lee (2026)"
-  author: "JoonHo Lee"
-  date: "2026-08-13"
+  subtitle: "A replication guide — companion to Lee and Wind (2026)"
+  author: ["JoonHo Lee", "Stefanie A. Wind"]
+  date: "2026-10-23"
   date-format: "MMMM YYYY"
   search: true
   page-navigation: true

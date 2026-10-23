@@ -1,16 +1,20 @@
 # Data access
 
-**You need no external data.** Everything the exhibit layer reads ships in
-`data-frozen/`. This document exists so that a reader can verify where it came
-from, and re-obtain it independently if they want to.
+**You need no external data.** Everything the exhibit layer reads ships: the
+confirmatory stage's snapshot in `data-frozen/`, and the paired comparison's
+saved results in `paired-comparison/data/`. This document exists so that a
+reader can verify where they came from, and re-obtain the one third-party input
+independently if they want to.
 
 ## What ships
 
 | Tier | Origin | Redistribution |
 |---|---|---|
-| design, confirmatory, worker tiers, validation | synthetic, generated from the documented seed tree | the authors' own — no upstream terms |
-| `empirical/artifacts/` | statistics derived from the SRS application | the authors' own |
-| `empirical/responses/` | **third-party responses** | redistributed under the depositors' CC BY 4.0 |
+| `data-frozen/`: design, confirmatory, worker tiers, validation | synthetic, generated from the documented seed tree | the authors' own — no upstream terms |
+| `data-frozen/empirical/artifacts/` | statistics derived from the SRS application | the authors' own |
+| `data-frozen/empirical/responses/` | **third-party responses** | redistributed under the depositors' CC BY 4.0 |
+| `paired-comparison/data/`, `protocol/`, `engine/` | the paired comparison's saved results, protocol record and engine: modules A–D summarize synthetic samples from its own seed domains, module E statistics derived from the SRS application | the authors' own — no upstream terms |
+| `paired-comparison/engine/inventory/empirical-X.rds` | **third-party responses**: the same SRS matrix, as the paired comparison's engine consumed it | redistributed under the depositors' CC BY 4.0 |
 
 ## The empirical responses
 
@@ -111,18 +115,26 @@ and can remove none. See [`LICENSE-DATA`](LICENSE-DATA).
 
 ## What does not ship, and why
 
-The confirmatory run's scheduling metadata, the AWS transfer containers, and the
-256 MB raw tier of the earlier Phase 8 validation study. Each exclusion has a
-reason on record in [`provenance/publication-boundary.md`](provenance/publication-boundary.md)
-and a per-file verdict in [`provenance/ship-ledger.csv`](provenance/ship-ledger.csv).
+For the confirmatory stage: the run's scheduling metadata, the AWS transfer
+containers, and the 256 MB raw tier of the earlier Phase 8 validation study.
+Each exclusion has a reason on record in
+[`provenance/publication-boundary.md`](provenance/publication-boundary.md) and a
+per-file verdict in [`provenance/ship-ledger.csv`](provenance/ship-ledger.csv).
+The three worker tiers — every interval endpoint, every threshold score, and the
+seed of every one of the 108,000 replications — do ship.
 
-Nothing excluded is an input to a claim. The three worker tiers — every interval
-endpoint, every threshold score, and the seed of every one of the 108,000
-replications — do ship.
+For the paired comparison: the module A, B and C production job manifests
+(158 MB of per-job seed and condition rows) and the 8.9 GB of per-replication
+exports. The manifests' digests are recorded in `paired-comparison/protocol/lock.json`,
+in their `.sha256` sidecars and in
+[`provenance/excluded-digests.csv`](provenance/excluded-digests.csv); the
+paired comparison's [README](paired-comparison/README.md) lists both with sizes.
+
+Nothing excluded is an input to a claim of the article.
 
 ## The engine
 
 `bayesmokken` is pinned, not vendored: <https://github.com/joonho112/bayesmokken>
-(version 0.9.0). It is **optional** for this package — the exhibit layer rebuilds
-from the frozen snapshot without it — and needed only to run the oracle lane or
-to compute a new interval of your own.
+(version 0.10.0). It is **optional** for this package — the exhibit layer
+rebuilds from the saved results without it — and needed only to run the oracle
+lane or to compute a new interval of your own.

@@ -3,21 +3,39 @@
 An Italian administration of the Scientific Reasoning Scale: **337 complete
 cases, 11 true/false items, 55 item pairs.**
 
+The analysis frame was fixed before any coefficient was computed: the
+dataset, the full item set and the eligibility rules were recorded first, so
+neither the choice of example nor the retention of all 11 items depended on the
+estimates.
+
 ## The result
 
 | | |
 |---|---|
 | Scale H | **0.1302** |
-| Raw equal-tail 95 % interval | [0.10291, 0.16144] |
-| **Calibrated 95 % interval** | **[0.10251, 0.16184]** |
-| Width multiplier | **1.0136** |
 | `mokken::coefH()` scale H | 0.1302059299625**72** |
-| `mokken` standard error | 0.014831 |
+| Width multiplier k~n~ | **1.0136** |
 
-The interval sits far below any conventional scalability threshold — and says
-so *with a margin of error*, which is the point of the exercise. Reporting
-H = 0.13 alone leaves a reader unable to tell a precisely-estimated weak scale
-from a noisy one.
+| Interval | 95 % interval |
+|---|---|
+| Raw equal-tail BB | [.1029, .1614] |
+| **Calibrated BB** | **[.1025, .1618]** |
+| NPB percentile | [.1024, .1613] |
+| NPB BCa | [.1019, .1608] |
+| Wald (analytic SE .0148) | [.1011, .1593] |
+| Range-preserving | [.1006, .1588] |
+
+The BB intervals use 50,000 draws, the NPB intervals 50,000 multinomial
+resamples. Every upper endpoint lies below the conventional .30 reference, and
+the six intervals give the same substantive reading. The article reports that
+comparison descriptively, without a threshold decision — and the point of the
+exercise is that it can say so *with a margin of error*. Reporting H = 0.13
+alone leaves a reader unable to tell a precisely estimated weak scale from a
+noisy one.
+
+The simulation does not certify coverage for this population: the estimate
+lies beneath the smallest simulated target of .15. The example illustrates
+computation and interpretation.
 
 ## Item and pair structure
 
@@ -64,8 +82,12 @@ the agreement it recorded*.
 
 `ppsrs-seed-sensitivity-v1.csv` and `ppsrs-draw-count-sensitivity-v1.csv` record
 how the interval moves with the bootstrap seed and with the number of draws;
-Figure G1 shows it. The spread is small relative to the interval's width, which
-is what makes a single reported interval defensible.
+Table 3 and Table G.1 report it. Across three independent 50,000-draw seeds the
+calibrated endpoints moved by at most .0007, and reversing the item order
+reproduces the interval to numerical precision. The spread is small relative to
+the interval's width, which is what makes a single reported interval
+defensible. (The confirmatory stage's Figure G1 shows the same sensitivity; it
+is rebuilt in `outputs/confirmatory-stage/`.)
 
 ## Provenance
 

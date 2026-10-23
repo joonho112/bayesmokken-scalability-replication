@@ -1,7 +1,17 @@
-# The frozen data
+# The data
 
-Six tiers, 120 evidence files, 36 MB. Everything the exhibit layer reads lives in
-`data-frozen/` and nothing else does.
+The exhibits read from two places and nowhere else:
+
+| Stage | Where | What |
+|---|---|---|
+| the confirmatory stage | `data-frozen/` | the frozen snapshot: six tiers, 120 evidence files, 36 MB |
+| the paired comparison | `paired-comparison/data/` | 32 saved-result files, 3.0 MB |
+
+Most of this chapter is about the first, because its raw tier is large and
+unusual. [The paired comparison's saved results](#the-paired-comparisons-saved-results)
+follow at the end.
+
+## The confirmatory stage's frozen snapshot
 
 | Tier | Files | Size | What |
 |---|---:|---:|---|
@@ -15,7 +25,7 @@ Six tiers, 120 evidence files, 36 MB. Everything the exhibit layer reads lives i
 Full column-level documentation is in `data-frozen/CODEBOOK.md`; the raw tiers
 have their own `data-frozen/worker-tiers/SCHEMA.md`.
 
-## Reading it
+### Reading it
 
 Exhibit reads go through `common/R/io.R`; named readers assert the dimensions
 and required columns declared in `config.yml`:
@@ -34,7 +44,7 @@ A tier copied incompletely fails here, with a named contract violation, rather
 than silently producing a figure with missing rows.
 
 ::: {.callout-warning}
-## Never hand a `.gz` path to `fread()`
+### Never hand a `.gz` path to `fread()`
 
 `data.table::fread()` given a `.gz` path **decompresses it in place**, mutating
 the frozen snapshot. The readers here open `gzfile()` connections instead. This
@@ -42,14 +52,14 @@ is not hypothetical — it cost a sibling package real work.
 :::
 
 ::: {.callout-note}
-## Doubles are C99 hex floats
+### Doubles are C99 hex floats
 
 Locked CSVs store doubles as `0x1.b99…p-1` so they round-trip exactly. Parse
 with `hx()`. `as.numeric()` handles them natively, but only if nothing coerces
 the column to factor first.
 :::
 
-## The design tier
+### The design tier
 
 `v3-restart-sf04-truth-lock-v1.csv`, 32 rows:
 
@@ -63,7 +73,7 @@ Its integrity claim: `max |truth_h − target_h|` = **6.100303595602e-11** acros
 all 32 cells — how far the realised population values sit from the design's
 targets.
 
-## The confirmatory tier
+### The confirmatory tier
 
 The twelve workers' output, aggregated and locked. **All seven interval methods
 appear here**, including the proposed calibrated one.
@@ -75,7 +85,7 @@ appear here**, including the proposed calibrated one.
 | `stress_evidence-v1.csv` | 70 (7 × 10) |
 | plus efficiency, eligibility, integrity checks, gate criteria, the gate verdict, the result lock, and the independent validator's 14 checks | |
 
-## The worker tiers — the raw evidence
+### The worker tiers — the raw evidence
 
 392 MB of upstream CSV, shipped gzipped at 34.42 MB:
 
@@ -85,7 +95,7 @@ appear here**, including the proposed calibrated one.
 | `threshold-scores/` | **324,000** | 19 | the probability-calibration evidence |
 | `replication-features/` | **108,000** | 33 | one row per replication, **carrying its seeds** |
 
-### Why six methods and not seven
+#### Why six methods and not seven
 
 A reader counting `method_id` values in `endpoints/` finds **six**, and the
 paper reports seven. Nothing is missing.
@@ -99,7 +109,7 @@ tier, where all seven are present.
 This was verified against the upstream tree before it was documented: the
 six-method structure is how the run wrote its output.
 
-### The seeds
+#### The seeds
 
 `replication-features/` holds one row per replication — 108,000, exactly the
 design total — with `dgp_scalar_seed`, `bb_outer_scalar_seed`,
@@ -116,12 +126,12 @@ file is **not** a contiguous slice of the design, which is why per-cell summarie
 must bind all twelve. `verify_numeric_basis.R` checks every within-cell stride,
 all seed offsets, and the complete bound key set.
 
-## The empirical tier
+### The empirical tier
 
 The Italian administration of the Scientific Reasoning Scale — **337 complete
 cases, 11 true/false items, 55 pairs** — plus 34 locked analysis artifacts.
 
-### Where the responses come from
+#### Where the responses come from
 
 ```
 OSF jk9dp  ──►  Item Response Warehouse  ──►  data-frozen/empirical/responses/
@@ -155,14 +165,14 @@ ship here rather than being left as a download instruction. `DATA_ACCESS.md`
 carries the digests and the re-obtaining procedure.
 
 ::: {.callout-important}
-## The mirror is a hard dependency
+### The mirror is a hard dependency
 
 `01_fig1_concept.R` draws Figure 1's observed-data panel from the response
 matrix itself. Without the mirror that figure cannot be rebuilt at all. Shipping
 it is not a convenience.
 :::
 
-### One redaction in the frozen data
+#### One redaction in the frozen data
 
 `ppsrs-source-lock-v1.csv` recorded the four files it verified **by absolute
 path on the authoring machine**. Those paths were rewritten project-relative
@@ -174,11 +184,43 @@ recorded rather than absorbed: `provenance/redactions.csv` carries both
 digests, and `verify_governance.R` accepts the upstream one so the receipt
 chain still closes.
 
+## The paired comparison's saved results
+
+The article's main simulation evidence is reconstructed from 32 files in
+`paired-comparison/data/`, byte-identical to the manuscript's own data folder:
+
+| Files | What |
+|---|---|
+| `core-cells.csv`, `core-aggregates.csv`, `core-paired.csv`, `core-paired-aggregates.csv` | module A: the 32 laws, per cell, per family and paired, for all eight intervals |
+| `B-*.csv`, `C-*.csv` | modules B and C: matched N / J contrasts and designated-pair gaps |
+| `draw-*.csv` | module D: finite-draw sensitivity with independent inner seeds |
+| `srs-*.csv`, `ppsrs-*` | module E and the SRS artifacts, including the 50,000 stored BB draws |
+| `all-status-warning-groups.csv`, `status-error-messages.csv`, `warning-messages.csv`, `package-versions.csv` | every status, warning and error, and the package versions that produced them |
+| `historical-sf04-*.csv`, `key_numbers_v3.csv`, `sf04-gate-spec.csv`, `cell-efficiency.csv`, `stress-audit.csv`, `tail-misses.csv` | the confirmatory-stage summaries the article reuses; `key_numbers_v3.csv` is the same file as `outputs/confirmatory-stage/key_numbers.csv` |
+
+These are summary exports, not samples. Failure rows and undefined quantities
+are kept, with their scheduled and conditional denominators distinguished, and
+display rounding happens only when an exhibit is written.
+
+They are read by the article's own scripts in `paired-comparison/tools/`, not
+through `common/R/io.R`, and `notes/data-manifest-sha256.txt` pins all 32 by
+SHA-256; the article's audit checks that manifest first. Every file that names
+a run manifest names one the protocol lock fixed, and every file that names the
+population truth names the locked truth file — both checked by
+`verify_paired_governance.R`. The paired comparison's
+[README](https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/paired-comparison/README.md)
+maps each requirement of the article's two levels of reproduction to the file
+that answers it.
+
 ## What does not ship
 
-Scheduling metadata, two transport containers whose contents ship individually,
-and the 256 MB raw tier of an earlier validation study. Each exclusion has a
-reason in `provenance/publication-boundary.md` and a per-file verdict in
-`provenance/ship-ledger.csv`.
+For the confirmatory stage: scheduling metadata, two transport containers whose
+contents ship individually, and the 256 MB raw tier of an earlier validation
+study. Each exclusion has a reason in `provenance/publication-boundary.md` and
+a per-file verdict in `provenance/ship-ledger.csv`.
+
+For the paired comparison: the module A, B and C production job manifests
+(158 MB) and the 8.9 GB of per-replication exports. The manifests' digests are
+in the protocol lock, its sidecars and `provenance/excluded-digests.csv`.
 
 **Nothing excluded is an input to a claim.**
