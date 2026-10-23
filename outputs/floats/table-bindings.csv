@@ -1,0 +1,1793 @@
+output,source_csv,row,column,raw,display,note
+tab1_family,core-aggregates.csv,27,coverage,0.9481666666666666,.9482,
+tab1_family,core-aggregates.csv,27,coverage_mcse,0.0014307713901365701,.0014,
+tab1_family,core-aggregates.csv,19,coverage,0.94741666666666657,.9474,
+tab1_family,core-aggregates.csv,19,coverage_mcse,0.0014406698143186345,.0014,
+tab1_family,core-aggregates.csv,3,coverage,0.95024999999999993,.9502,
+tab1_family,core-aggregates.csv,3,coverage_mcse,0.0014031168800804398,.0014,
+tab1_family,core-aggregates.csv,11,coverage,0.94506250000000003,.9451,
+tab1_family,core-aggregates.csv,11,coverage_mcse,0.0018005508597197409,.0018,
+tab1_family,core-aggregates.csv,27,defined_length_mean,0.22306779275208855,0.223,
+tab1_family,core-aggregates.csv,19,defined_length_mean,0.24495714686922102,0.245,
+tab1_family,core-aggregates.csv,3,defined_length_mean,0.21839193080429475,0.218,
+tab1_family,core-aggregates.csv,11,defined_length_mean,0.31631067092162723,0.316,
+tab1_family,core-aggregates.csv,26,coverage,0.94399999999999995,.9440,
+tab1_family,core-aggregates.csv,26,coverage_mcse,0.0014836814900405307,.0015,
+tab1_family,core-aggregates.csv,18,coverage,0.94341666666666657,.9434,
+tab1_family,core-aggregates.csv,18,coverage_mcse,0.0014911789239837494,.0015,
+tab1_family,core-aggregates.csv,2,coverage,0.94658333333333333,.9466,
+tab1_family,core-aggregates.csv,2,coverage_mcse,0.0014509695034700075,.0015,
+tab1_family,core-aggregates.csv,10,coverage,0.94062500000000004,.9406,
+tab1_family,core-aggregates.csv,10,coverage_mcse,0.0018672909228679394,.0019,
+tab1_family,core-aggregates.csv,26,defined_length_mean,0.21769640738929602,0.218,
+tab1_family,core-aggregates.csv,18,defined_length_mean,0.23894110088019493,0.239,
+tab1_family,core-aggregates.csv,2,defined_length_mean,0.21314581725754028,0.213,
+tab1_family,core-aggregates.csv,10,defined_length_mean,0.30815088393821438,0.308,
+tab1_family,core-aggregates.csv,28,coverage,0.94562499999999994,.9456,
+tab1_family,core-aggregates.csv,28,coverage_mcse,0.0014635189055169581,.0015,
+tab1_family,core-aggregates.csv,20,coverage,0.94562499999999994,.9456,
+tab1_family,core-aggregates.csv,20,coverage_mcse,0.001463658877275637,.0015,
+tab1_family,core-aggregates.csv,4,coverage,0.94874999999999998,.9487,
+tab1_family,core-aggregates.csv,4,coverage_mcse,0.0014231054657567255,.0014,
+tab1_family,core-aggregates.csv,12,coverage,0.94350000000000001,.9435,
+tab1_family,core-aggregates.csv,12,coverage_mcse,0.0018248635436999123,.0018,
+tab1_family,core-aggregates.csv,28,defined_length_mean,0.22678635672315173,0.227,
+tab1_family,core-aggregates.csv,20,defined_length_mean,0.25117192182056863,0.251,
+tab1_family,core-aggregates.csv,4,defined_length_mean,0.22175299569889065,0.222,
+tab1_family,core-aggregates.csv,12,defined_length_mean,0.32437686209092753,0.324,
+tab1_family,core-aggregates.csv,29,coverage,0.95204166666666667,.9520,
+tab1_family,core-aggregates.csv,29,coverage_mcse,0.0013790510084938036,.0014,
+tab1_family,core-aggregates.csv,21,coverage,0.95158333333333323,.9516,
+tab1_family,core-aggregates.csv,21,coverage_mcse,0.0013850378554794492,.0014,
+tab1_family,core-aggregates.csv,5,coverage,0.953125,.9531,
+tab1_family,core-aggregates.csv,5,coverage_mcse,0.0013641743980131148,.0014,
+tab1_family,core-aggregates.csv,13,coverage,0.95374999999999999,.9537,
+tab1_family,core-aggregates.csv,13,coverage_mcse,0.0016596174493313208,.0017,
+tab1_family,core-aggregates.csv,29,defined_length_mean,0.22773522331251422,0.228,
+tab1_family,core-aggregates.csv,21,defined_length_mean,0.25250463258992245,0.253,
+tab1_family,core-aggregates.csv,5,defined_length_mean,0.22264140752509665,0.223,
+tab1_family,core-aggregates.csv,13,defined_length_mean,0.32623609219601696,0.326,
+tab1_family,core-aggregates.csv,30,coverage,0.94249999999999989,.9425,
+tab1_family,core-aggregates.csv,30,coverage_mcse,0.0015016273001684241,.0015,
+tab1_family,core-aggregates.csv,22,coverage,0.94091666666666662,.9409,
+tab1_family,core-aggregates.csv,22,coverage_mcse,0.0015210399403040016,.0015,
+tab1_family,core-aggregates.csv,6,coverage,0.9431666666666666,.9432,
+tab1_family,core-aggregates.csv,6,coverage_mcse,0.0014933835557031036,.0015,
+tab1_family,core-aggregates.csv,14,coverage,0.93587500000000001,.9359,
+tab1_family,core-aggregates.csv,14,coverage_mcse,0.0019341392223027791,.0019,
+tab1_family,core-aggregates.csv,30,defined_length_mean,0.22293060128437875,0.223,
+tab1_family,core-aggregates.csv,22,defined_length_mean,0.24508114995340013,0.245,
+tab1_family,core-aggregates.csv,6,defined_length_mean,0.21799315506694378,0.218,
+tab1_family,core-aggregates.csv,14,defined_length_mean,0.31738472256017075,0.317,
+tab1_family,core-aggregates.csv,31,coverage,0.94354166666666661,.9435,
+tab1_family,core-aggregates.csv,31,coverage_mcse,0.0014890621174361175,.0015,
+tab1_family,core-aggregates.csv,23,coverage,0.94191666666666662,.9419,
+tab1_family,core-aggregates.csv,23,coverage_mcse,0.0015095971914903508,.0015,
+tab1_family,core-aggregates.csv,7,coverage,0.94495833333333323,.9450,
+tab1_family,core-aggregates.csv,7,coverage_mcse,0.001471210557150887,.0015,
+tab1_family,core-aggregates.csv,15,coverage,0.93812499999999999,.9381,
+tab1_family,core-aggregates.csv,15,coverage_mcse,0.0019036380671296213,.0019,
+tab1_family,core-aggregates.csv,31,defined_length_mean,0.22677377011561822,0.227,
+tab1_family,core-aggregates.csv,23,defined_length_mean,0.25130561796773787,0.251,
+tab1_family,core-aggregates.csv,7,defined_length_mean,0.22147922063429931,0.221,
+tab1_family,core-aggregates.csv,15,defined_length_mean,0.32488642901336995,0.325,
+tab2_paired,core-paired-aggregates.csv,17,coverage_difference,0.0041666666666666666,0.42,x100
+tab2_paired,core-paired-aggregates.csv,17,coverage_difference_mcse,0.00041562343351572419,0.04,x100
+tab2_paired,core-paired-aggregates.csv,12,coverage_difference,0.0040000000000000001,0.40,x100
+tab2_paired,core-paired-aggregates.csv,12,coverage_difference_mcse,0.00040733592651292854,0.04,x100
+tab2_paired,core-paired-aggregates.csv,2,coverage_difference,0.0036666666666666662,0.37,x100
+tab2_paired,core-paired-aggregates.csv,2,coverage_difference_mcse,0.00039012310252007775,0.04,x100
+tab2_paired,core-paired-aggregates.csv,7,coverage_difference,0.0044375000000000005,0.44,x100
+tab2_paired,core-paired-aggregates.csv,7,coverage_difference_mcse,0.00052543292828679091,0.05,x100
+tab2_paired,core-paired-aggregates.csv,22,coverage_difference,0.0040677083333333329,0.41,x100
+tab2_paired,core-paired-aggregates.csv,22,coverage_difference_mcse,0.00021893794679707032,0.02,x100
+tab2_paired,core-paired-aggregates.csv,22,common_length_ratio,1.0253527605865671,1.025,
+tab2_paired,core-paired-aggregates.csv,18,coverage_difference,0.0025416666666666665,0.25,x100
+tab2_paired,core-paired-aggregates.csv,18,coverage_difference_mcse,0.00060211498779826056,0.06,x100
+tab2_paired,core-paired-aggregates.csv,13,coverage_difference,0.0017916666666666667,0.18,x100
+tab2_paired,core-paired-aggregates.csv,13,coverage_difference_mcse,0.00059640993588267084,0.06,x100
+tab2_paired,core-paired-aggregates.csv,3,coverage_difference,0.0014999999999999998,0.15,x100
+tab2_paired,core-paired-aggregates.csv,3,coverage_difference_mcse,0.00058616348659684182,0.06,x100
+tab2_paired,core-paired-aggregates.csv,8,coverage_difference,0.0015625000000000001,0.16,x100
+tab2_paired,core-paired-aggregates.csv,8,coverage_difference_mcse,0.00071505565095207071,0.07,x100
+tab2_paired,core-paired-aggregates.csv,23,coverage_difference,0.0018489583333333333,0.18,x100
+tab2_paired,core-paired-aggregates.csv,23,coverage_difference_mcse,0.0003135621436741773,0.03,x100
+tab2_paired,core-paired-aggregates.csv,23,common_length_ratio,0.97914183923389386,0.979,
+tab2_paired,core-paired-aggregates.csv,19,coverage_difference,-0.003875,$-$0.39,x100
+tab2_paired,core-paired-aggregates.csv,19,coverage_difference_mcse,0.00071606453116855595,0.07,x100
+tab2_paired,core-paired-aggregates.csv,14,coverage_difference,-0.0041666666666666666,$-$0.42,x100
+tab2_paired,core-paired-aggregates.csv,14,coverage_difference_mcse,0.00070742290067625849,0.07,x100
+tab2_paired,core-paired-aggregates.csv,4,coverage_difference,-0.002875,$-$0.29,x100
+tab2_paired,core-paired-aggregates.csv,4,coverage_difference_mcse,0.00070903230545213229,0.07,x100
+tab2_paired,core-paired-aggregates.csv,9,coverage_difference,-0.008687499999999999,$-$0.87,x100
+tab2_paired,core-paired-aggregates.csv,9,coverage_difference_mcse,0.00096709052805818809,0.10,x100
+tab2_paired,core-paired-aggregates.csv,24,coverage_difference,-0.0049010416666666664,$-$0.49,x100
+tab2_paired,core-paired-aggregates.csv,24,coverage_difference_mcse,0.00039140663580487859,0.04,x100
+tab2_paired,core-paired-aggregates.csv,24,common_length_ratio,0.97438775410426115,0.974,
+tab2_paired,core-paired-aggregates.csv,20,coverage_difference,0.0056666666666666662,0.57,x100
+tab2_paired,core-paired-aggregates.csv,20,coverage_difference_mcse,0.00064109916079959023,0.06,x100
+tab2_paired,core-paired-aggregates.csv,15,coverage_difference,0.0064999999999999997,0.65,x100
+tab2_paired,core-paired-aggregates.csv,15,coverage_difference_mcse,0.00063211991610890553,0.06,x100
+tab2_paired,core-paired-aggregates.csv,5,coverage_difference,0.007083333333333333,0.71,x100
+tab2_paired,core-paired-aggregates.csv,5,coverage_difference_mcse,0.00061868212103771269,0.06,x100
+tab2_paired,core-paired-aggregates.csv,10,coverage_difference,0.0091874999999999995,0.92,x100
+tab2_paired,core-paired-aggregates.csv,10,coverage_difference_mcse,0.00083625842438243196,0.08,x100
+tab2_paired,core-paired-aggregates.csv,25,coverage_difference,0.0071093749999999994,0.71,x100
+tab2_paired,core-paired-aggregates.csv,25,coverage_difference_mcse,0.00034393671670470311,0.03,x100
+tab2_paired,core-paired-aggregates.csv,25,common_length_ratio,0.99926028183404902,0.999,
+tab2_paired,core-paired-aggregates.csv,21,coverage_difference,0.0046249999999999998,0.46,x100
+tab2_paired,core-paired-aggregates.csv,21,coverage_difference_mcse,0.00098100654431444788,0.10,x100
+tab2_paired,core-paired-aggregates.csv,16,coverage_difference,0.0054999999999999997,0.55,x100
+tab2_paired,core-paired-aggregates.csv,16,coverage_difference_mcse,0.00097651530737433091,0.10,x100
+tab2_paired,core-paired-aggregates.csv,6,coverage_difference,0.0052916666666666667,0.53,x100
+tab2_paired,core-paired-aggregates.csv,6,coverage_difference_mcse,0.00093560577299270711,0.09,x100
+tab2_paired,core-paired-aggregates.csv,11,coverage_difference,0.0069375000000000001,0.69,x100
+tab2_paired,core-paired-aggregates.csv,11,coverage_difference_mcse,0.0013492724664554167,0.13,x100
+tab2_paired,core-paired-aggregates.csv,26,coverage_difference,0.0055885416666666661,0.56,x100
+tab2_paired,core-paired-aggregates.csv,26,coverage_difference_mcse,0.00053688047649803558,0.05,x100
+tab2_paired,core-paired-aggregates.csv,26,common_length_ratio,0.97875356281942716,0.979,
+tab3_srs,srs-comparison.csv,15,point_estimate,0.13020592996257657,.1302,
+tab3_srs,srs-comparison.csv,18,upper,0.15927388062663245,0.0148,SE = (upper-lower)/(2 z.975)
+tab3_srs,srs-comparison.csv,15,lower,0.10251168264425019,.1025,
+tab3_srs,srs-comparison.csv,15,upper,0.16184161946871498,.1618,
+tab3_srs,srs-comparison.csv,15,interval_length,0.059329936824464788,.0593,
+tab3_srs,srs-comparison.csv,14,lower,0.10291024334766455,.1029,
+tab3_srs,srs-comparison.csv,14,upper,0.1614430587653006,.1614,
+tab3_srs,srs-comparison.csv,14,interval_length,0.058532815417636053,.0585,
+tab3_srs,srs-comparison.csv,16,lower,0.10238266613645369,.1024,
+tab3_srs,srs-comparison.csv,16,upper,0.16133728963313876,.1613,
+tab3_srs,srs-comparison.csv,16,interval_length,0.058954623496685066,.0590,
+tab3_srs,srs-comparison.csv,17,lower,0.10193763783516917,.1019,
+tab3_srs,srs-comparison.csv,17,upper,0.16077438544621289,.1608,
+tab3_srs,srs-comparison.csv,17,interval_length,0.058836747611043724,.0588,
+tab3_srs,srs-comparison.csv,18,lower,0.10113797929851172,.1011,
+tab3_srs,srs-comparison.csv,18,upper,0.15927388062663245,.1593,
+tab3_srs,srs-comparison.csv,18,interval_length,0.058135901328120729,.0581,
+tab3_srs,srs-comparison.csv,19,lower,0.10064680703953954,.1006,
+tab3_srs,srs-comparison.csv,19,upper,0.1587935305128394,.1588,
+tab3_srs,srs-comparison.csv,19,interval_length,0.058146723473299855,.0581,
+tab3_srs,srs-comparison.csv,15/14,interval_length,1.0136183677675712,1.0136,k_n = 1 + .25/sqrt(337); equals the calibrated/raw interval_length ratio within 1e-9
+tab3_srs,ppsrs-seed-sensitivity-v1.csv,2,calibrated_lower,0.10251168264425,.1025,
+tab3_srs,ppsrs-seed-sensitivity-v1.csv,2,calibrated_upper,0.161841619468715,.1618,
+tab3_srs,ppsrs-seed-sensitivity-v1.csv,3,calibrated_lower,0.102538728689713,.1025,
+tab3_srs,ppsrs-seed-sensitivity-v1.csv,3,calibrated_upper,0.161133728446599,.1611,
+tab3_srs,ppsrs-seed-sensitivity-v1.csv,4,calibrated_lower,0.102774088780768,.1028,
+tab3_srs,ppsrs-seed-sensitivity-v1.csv,4,calibrated_upper,0.161665052805579,.1617,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,2,calibrated_lower,0.101750847345825,.1018,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,2,calibrated_upper,0.16143846881033,.1614,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,3,calibrated_lower,0.102603882851724,.1026,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,3,calibrated_upper,0.161450868630351,.1615,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,4,calibrated_lower,0.102692775483747,.1027,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,4,calibrated_upper,0.161597976765171,.1616,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,5,calibrated_lower,0.10260366655285,.1026,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,5,calibrated_upper,0.161482850685237,.1615,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,6,calibrated_lower,0.10251168264425,.1025,
+tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,6,calibrated_upper,0.161841619468715,.1618,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,186,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,186,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,186,unconditional_coverage,0x1.def9db22d0e56p-1,.9355,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,186,conditional_mean_length,0x1.48a8d916d27e7p-1,0.6419,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,218,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,218,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,218,unconditional_coverage,0x1.e3126e978d4fep-1,.9435,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,218,conditional_mean_length,0x1.53445a6493ca5p-1,0.6626,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,189,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,189,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,189,unconditional_coverage,0x1.df1a9fbe76c8bp-1,.9357,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,189,conditional_mean_length,0x1.ee2e8fcac38aep-3,0.2413,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,221,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,221,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,221,unconditional_coverage,0x1.e2b020c49ba5ep-1,.9427,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,221,conditional_mean_length,0x1.f975c1cd37fbap-3,0.2468,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,190,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,190,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,190,unconditional_coverage,0x1.e53f7ced91687p-1,.9477,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,190,conditional_mean_length,0x1.5a1c607a3e043p-3,0.1690,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,222,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,222,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,222,unconditional_coverage,0x1.e6c8b43958106p-1,.9507,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,222,conditional_mean_length,0x1.5f9555c758c3p-3,0.1717,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,191,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,191,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,191,unconditional_coverage,0x1.e3d70a3d70a3dp-1,.9450,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,191,conditional_mean_length,0x1.bef01df6ebce2p-4,0.1091,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,223,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,223,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,223,unconditional_coverage,0x1.e5a1cac083127p-1,.9485,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,223,conditional_mean_length,0x1.c60131d816b9cp-4,0.1108,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,192,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,192,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,192,unconditional_coverage,0x1.e4fdf3b645a1dp-1,.9473,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,192,conditional_mean_length,0x1.416111861c20bp-4,0.0785,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,224,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,224,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,224,unconditional_coverage,0x1.e666666666666p-1,.9500,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,224,conditional_mean_length,0x1.44f8e8c94b151p-4,0.0793,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,193,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,193,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,193,unconditional_coverage,0x1.ea1cac083126fp-1,.9573,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,193,conditional_mean_length,0x1.12b93a26f95e3p-4,0.0671,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,225,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,225,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,225,unconditional_coverage,0x1.eb22d0e560419p-1,.9593,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,225,conditional_mean_length,0x1.15cb8825691b6p-4,0.0678,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,178,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,178,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,178,unconditional_coverage,0x1.dcccccccccccdp-1,.9313,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,178,conditional_mean_length,0x1.7b58abaee5202p-1,0.7409,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,210,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,210,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,210,unconditional_coverage,0x1.e24dd2f1a9fbep-1,.9420,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,210,conditional_mean_length,0x1.8796f7f67c11cp-1,0.7648,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,181,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,181,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,181,unconditional_coverage,0x1.e26e978d4fdf4p-1,.9423,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,181,conditional_mean_length,0x1.1034bbe02fbddp-2,0.2658,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,213,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,213,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,213,unconditional_coverage,0x1.e5c28f5c28f5cp-1,.9487,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,213,conditional_mean_length,0x1.166b102644eb1p-2,0.2719,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,182,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,182,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,182,unconditional_coverage,0x1.e7ef9db22d0e5p-1,.9530,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,182,conditional_mean_length,0x1.85360cc302566p-3,0.1900,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,214,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,214,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,214,unconditional_coverage,0x1.e9db22d0e5604p-1,.9567,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,214,conditional_mean_length,0x1.8b5d773b26c66p-3,0.1930,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,183,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,183,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,183,unconditional_coverage,0x1.e4fdf3b645a1dp-1,.9473,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,183,conditional_mean_length,0x1.b648277f699ap-4,0.1070,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,215,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,215,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,215,unconditional_coverage,0x1.e5e353f7ced91p-1,.9490,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,215,conditional_mean_length,0x1.bd3631ca68c91p-4,0.1087,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,184,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,184,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,184,unconditional_coverage,0x1.e76c8b439581p-1,.9520,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,184,conditional_mean_length,0x1.3c1b6235375e6p-4,0.0772,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,216,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,216,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,216,unconditional_coverage,0x1.e8f5c28f5c28fp-1,.9550,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,216,conditional_mean_length,0x1.3fa422726967dp-4,0.0780,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,185,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,185,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,185,unconditional_coverage,0x1.e645a1cac0831p-1,.9497,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,185,conditional_mean_length,0x1.ba0ef83b30133p-5,0.0540,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,217,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,217,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,217,unconditional_coverage,0x1.e78d4fdf3b646p-1,.9523,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,217,conditional_mean_length,0x1.bf0036ff9dc24p-5,0.0546,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,162,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,162,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,162,unconditional_coverage,0x1.df3b645a1cac1p-1,.9360,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,162,conditional_mean_length,0x1.3d63e1c33a2b2p-1,0.6199,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,194,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,194,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,194,unconditional_coverage,0x1.e3b645a1cac08p-1,.9447,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,194,conditional_mean_length,0x1.47a2466cbdbd9p-1,0.6399,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,165,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,165,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,165,unconditional_coverage,0x1.e2f1a9fbe76c9p-1,.9433,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,165,conditional_mean_length,0x1.ee255de07ed32p-3,0.2413,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,197,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,197,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,197,unconditional_coverage,0x1.e6872b020c49cp-1,.9503,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,197,conditional_mean_length,0x1.f96c5a2a7f78cp-3,0.2468,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,166,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,166,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,166,unconditional_coverage,0x1.e4bc6a7ef9db2p-1,.9467,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,166,conditional_mean_length,0x1.5f20d6975c217p-3,0.1714,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,198,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,198,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,198,unconditional_coverage,0x1.e604189374bc7p-1,.9493,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,198,conditional_mean_length,0x1.64ae1b06ccb66p-3,0.1742,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,167,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,167,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,167,unconditional_coverage,0x1.e4dd2f1a9fbe7p-1,.9470,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,167,conditional_mean_length,0x1.b12370217505bp-4,0.1057,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,199,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,199,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,199,unconditional_coverage,0x1.e70a3d70a3d71p-1,.9513,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,199,conditional_mean_length,0x1.b7fca8bb1b7bcp-4,0.1074,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,168,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,168,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,168,unconditional_coverage,0x1.e3d70a3d70a3dp-1,.9450,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,168,conditional_mean_length,0x1.3a10adf6d832bp-4,0.0767,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,200,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,200,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,200,unconditional_coverage,0x1.e49ba5e353f7dp-1,.9465,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,200,conditional_mean_length,0x1.3d9396230cf02p-4,0.0775,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,169,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,169,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,169,unconditional_coverage,0x1.e353f7ced9168p-1,.9440,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,169,conditional_mean_length,0x1.033285f94477bp-4,0.0633,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,201,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,201,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,201,unconditional_coverage,0x1.e5810624dd2f2p-1,.9483,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,201,conditional_mean_length,0x1.061863b39127cp-4,0.0640,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,170,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,170,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,170,unconditional_coverage,0x1.dcccccccccccdp-1,.9313,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,170,conditional_mean_length,0x1.60c6817eaa271p-1,0.6890,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,202,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,202,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,202,unconditional_coverage,0x1.e0c49ba5e353fp-1,.9390,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,202,conditional_mean_length,0x1.6c2943cf4668ep-1,0.7113,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,173,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,173,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,173,unconditional_coverage,0x1.e147ae147ae14p-1,.9400,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,173,conditional_mean_length,0x1.0633399ca3d6fp-2,0.2561,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,205,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,205,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,205,unconditional_coverage,0x1.e374bc6a7ef9ep-1,.9443,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,205,conditional_mean_length,0x1.0c2f1897d5ca9p-2,0.2619,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,174,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,174,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,174,unconditional_coverage,0x1.e4dd2f1a9fbe7p-1,.9470,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,174,conditional_mean_length,0x1.762fbcd807c97p-3,0.1827,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,206,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,206,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,206,unconditional_coverage,0x1.e6e978d4fdf3bp-1,.9510,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,206,conditional_mean_length,0x1.7c1a56893ecb1p-3,0.1856,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,175,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,175,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,175,unconditional_coverage,0x1.e3126e978d4fep-1,.9435,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,175,conditional_mean_length,0x1.a8d7d7df06405p-4,0.1037,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,207,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,207,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,207,unconditional_coverage,0x1.e4dd2f1a9fbe7p-1,.9470,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,207,conditional_mean_length,0x1.af8f7cc39f198p-4,0.1054,
+tabF4_fresh_coverage,core-cells.csv,195,target_H,0.14999999999999999,.150,
+tabF4_fresh_coverage,core-cells.csv,195,coverage,0.93974999999999997,.9397,
+tabF4_fresh_coverage,core-cells.csv,194,coverage,0.93225000000000002,.9323,
+tabF4_fresh_coverage,core-cells.csv,196,coverage,0.9395,.9395,
+tabF4_fresh_coverage,core-cells.csv,197,coverage,0.96025000000000005,.9603,
+tabF4_fresh_coverage,core-cells.csv,198,coverage,0.92400000000000004,.9240,
+tabF4_fresh_coverage,core-cells.csv,199,coverage,0.92825000000000002,.9283,
+tabF4_fresh_coverage,core-cells.csv,203,target_H,0.29999999999999999,.300,
+tabF4_fresh_coverage,core-cells.csv,203,coverage,0.93400000000000005,.9340,
+tabF4_fresh_coverage,core-cells.csv,202,coverage,0.92149999999999999,.9215,
+tabF4_fresh_coverage,core-cells.csv,204,coverage,0.9335,.9335,
+tabF4_fresh_coverage,core-cells.csv,205,coverage,0.94999999999999996,.9500,
+tabF4_fresh_coverage,core-cells.csv,206,coverage,0.92849999999999999,.9285,
+tabF4_fresh_coverage,core-cells.csv,207,coverage,0.93600000000000005,.9360,
+tabF4_fresh_coverage,core-cells.csv,211,target_H,0.32000000000000001,.320,
+tabF4_fresh_coverage,core-cells.csv,211,coverage,0.95599999999999996,.9560,
+tabF4_fresh_coverage,core-cells.csv,210,coverage,0.94999999999999996,.9500,
+tabF4_fresh_coverage,core-cells.csv,212,coverage,0.95199999999999996,.9520,
+tabF4_fresh_coverage,core-cells.csv,213,coverage,0.96499999999999997,.9650,
+tabF4_fresh_coverage,core-cells.csv,214,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,215,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,219,target_H,0.25,.250,
+tabF4_fresh_coverage,core-cells.csv,219,coverage,0.94699999999999995,.9470,
+tabF4_fresh_coverage,core-cells.csv,218,coverage,0.94374999999999998,.9437,
+tabF4_fresh_coverage,core-cells.csv,220,coverage,0.94350000000000001,.9435,
+tabF4_fresh_coverage,core-cells.csv,221,coverage,0.94950000000000001,.9495,
+tabF4_fresh_coverage,core-cells.csv,222,coverage,0.94099999999999995,.9410,
+tabF4_fresh_coverage,core-cells.csv,223,coverage,0.9415,.9415,
+tabF4_fresh_coverage,core-cells.csv,227,target_H,0.29499999999999998,.295,
+tabF4_fresh_coverage,core-cells.csv,227,coverage,0.95050000000000001,.9505,
+tabF4_fresh_coverage,core-cells.csv,226,coverage,0.94625000000000004,.9463,
+tabF4_fresh_coverage,core-cells.csv,228,coverage,0.94725000000000004,.9473,
+tabF4_fresh_coverage,core-cells.csv,229,coverage,0.95050000000000001,.9505,
+tabF4_fresh_coverage,core-cells.csv,230,coverage,0.94625000000000004,.9463,
+tabF4_fresh_coverage,core-cells.csv,231,coverage,0.94650000000000001,.9465,
+tabF4_fresh_coverage,core-cells.csv,235,target_H,0.28000000000000003,.280,
+tabF4_fresh_coverage,core-cells.csv,235,coverage,0.94999999999999996,.9500,
+tabF4_fresh_coverage,core-cells.csv,234,coverage,0.94374999999999998,.9437,
+tabF4_fresh_coverage,core-cells.csv,236,coverage,0.94699999999999995,.9470,
+tabF4_fresh_coverage,core-cells.csv,237,coverage,0.95025000000000004,.9503,
+tabF4_fresh_coverage,core-cells.csv,238,coverage,0.94550000000000001,.9455,
+tabF4_fresh_coverage,core-cells.csv,239,coverage,0.94574999999999998,.9457,
+tabF4_fresh_coverage,core-cells.csv,243,target_H,0.30499999999999999,.305,
+tabF4_fresh_coverage,core-cells.csv,243,coverage,0.95025000000000004,.9503,
+tabF4_fresh_coverage,core-cells.csv,242,coverage,0.94799999999999995,.9480,
+tabF4_fresh_coverage,core-cells.csv,244,coverage,0.94525000000000003,.9453,
+tabF4_fresh_coverage,core-cells.csv,245,coverage,0.94850000000000001,.9485,
+tabF4_fresh_coverage,core-cells.csv,246,coverage,0.94774999999999998,.9477,
+tabF4_fresh_coverage,core-cells.csv,247,coverage,0.94774999999999998,.9477,
+tabF4_fresh_coverage,core-cells.csv,251,target_H,0.45000000000000001,.450,
+tabF4_fresh_coverage,core-cells.csv,251,coverage,0.95150000000000001,.9515,
+tabF4_fresh_coverage,core-cells.csv,250,coverage,0.94999999999999996,.9500,
+tabF4_fresh_coverage,core-cells.csv,252,coverage,0.95125000000000004,.9513,
+tabF4_fresh_coverage,core-cells.csv,253,coverage,0.95325000000000004,.9533,
+tabF4_fresh_coverage,core-cells.csv,254,coverage,0.95050000000000001,.9505,
+tabF4_fresh_coverage,core-cells.csv,255,coverage,0.95150000000000001,.9515,
+tabF4_fresh_coverage,core-cells.csv,131,target_H,0.14999999999999999,.150,
+tabF4_fresh_coverage,core-cells.csv,131,coverage,0.9425,.9425,
+tabF4_fresh_coverage,core-cells.csv,130,coverage,0.93500000000000005,.9350,
+tabF4_fresh_coverage,core-cells.csv,132,coverage,0.94274999999999998,.9427,
+tabF4_fresh_coverage,core-cells.csv,133,coverage,0.96299999999999997,.9630,
+tabF4_fresh_coverage,core-cells.csv,134,coverage,0.92274999999999996,.9227,
+tabF4_fresh_coverage,core-cells.csv,135,coverage,0.93325000000000002,.9333,
+tabF4_fresh_coverage,core-cells.csv,139,target_H,0.29999999999999999,.300,
+tabF4_fresh_coverage,core-cells.csv,139,coverage,0.9365,.9365,
+tabF4_fresh_coverage,core-cells.csv,138,coverage,0.92949999999999999,.9295,
+tabF4_fresh_coverage,core-cells.csv,140,coverage,0.93899999999999995,.9390,
+tabF4_fresh_coverage,core-cells.csv,141,coverage,0.95099999999999996,.9510,
+tabF4_fresh_coverage,core-cells.csv,142,coverage,0.9355,.9355,
+tabF4_fresh_coverage,core-cells.csv,143,coverage,0.93899999999999995,.9390,
+tabF4_fresh_coverage,core-cells.csv,147,target_H,0.32000000000000001,.320,
+tabF4_fresh_coverage,core-cells.csv,147,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,146,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,148,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,149,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,150,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,151,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,155,target_H,0.25,.250,
+tabF4_fresh_coverage,core-cells.csv,155,coverage,0.94825000000000004,.9483,
+tabF4_fresh_coverage,core-cells.csv,154,coverage,0.94425000000000003,.9443,
+tabF4_fresh_coverage,core-cells.csv,156,coverage,0.94525000000000003,.9453,
+tabF4_fresh_coverage,core-cells.csv,157,coverage,0.95374999999999999,.9537,
+tabF4_fresh_coverage,core-cells.csv,158,coverage,0.94274999999999998,.9427,
+tabF4_fresh_coverage,core-cells.csv,159,coverage,0.9425,.9425,
+tabF4_fresh_coverage,core-cells.csv,163,target_H,0.29499999999999998,.295,
+tabF4_fresh_coverage,core-cells.csv,163,coverage,0.94974999999999998,.9497,
+tabF4_fresh_coverage,core-cells.csv,162,coverage,0.94550000000000001,.9455,
+tabF4_fresh_coverage,core-cells.csv,164,coverage,0.94550000000000001,.9455,
+tabF4_fresh_coverage,core-cells.csv,165,coverage,0.95074999999999998,.9507,
+tabF4_fresh_coverage,core-cells.csv,166,coverage,0.94399999999999995,.9440,
+tabF4_fresh_coverage,core-cells.csv,167,coverage,0.94174999999999998,.9417,
+tabF4_fresh_coverage,core-cells.csv,171,target_H,0.28000000000000003,.280,
+tabF4_fresh_coverage,core-cells.csv,171,coverage,0.94850000000000001,.9485,
+tabF4_fresh_coverage,core-cells.csv,170,coverage,0.94574999999999998,.9457,
+tabF4_fresh_coverage,core-cells.csv,172,coverage,0.94874999999999998,.9487,
+tabF4_fresh_coverage,core-cells.csv,173,coverage,0.94774999999999998,.9477,
+tabF4_fresh_coverage,core-cells.csv,174,coverage,0.94574999999999998,.9457,
+tabF4_fresh_coverage,core-cells.csv,175,coverage,0.94525000000000003,.9453,
+tabF4_fresh_coverage,core-cells.csv,179,target_H,0.30499999999999999,.305,
+tabF4_fresh_coverage,core-cells.csv,179,coverage,0.94874999999999998,.9487,
+tabF4_fresh_coverage,core-cells.csv,178,coverage,0.94625000000000004,.9463,
+tabF4_fresh_coverage,core-cells.csv,180,coverage,0.94499999999999995,.9450,
+tabF4_fresh_coverage,core-cells.csv,181,coverage,0.94874999999999998,.9487,
+tabF4_fresh_coverage,core-cells.csv,182,coverage,0.94550000000000001,.9455,
+tabF4_fresh_coverage,core-cells.csv,183,coverage,0.94425000000000003,.9443,
+tabF4_fresh_coverage,core-cells.csv,187,target_H,0.45000000000000001,.450,
+tabF4_fresh_coverage,core-cells.csv,187,coverage,0.94674999999999998,.9467,
+tabF4_fresh_coverage,core-cells.csv,186,coverage,0.94374999999999998,.9437,
+tabF4_fresh_coverage,core-cells.csv,188,coverage,0.94650000000000001,.9465,
+tabF4_fresh_coverage,core-cells.csv,189,coverage,0.94550000000000001,.9455,
+tabF4_fresh_coverage,core-cells.csv,190,coverage,0.94474999999999998,.9447,
+tabF4_fresh_coverage,core-cells.csv,191,coverage,0.94450000000000001,.9445,
+tabF4_fresh_coverage,core-cells.csv,3,target_H,0.14999999999999999,.150,
+tabF4_fresh_coverage,core-cells.csv,3,coverage,0.93974999999999997,.9397,
+tabF4_fresh_coverage,core-cells.csv,2,coverage,0.93425000000000002,.9343,
+tabF4_fresh_coverage,core-cells.csv,4,coverage,0.9415,.9415,
+tabF4_fresh_coverage,core-cells.csv,5,coverage,0.95874999999999999,.9587,
+tabF4_fresh_coverage,core-cells.csv,6,coverage,0.92474999999999996,.9247,
+tabF4_fresh_coverage,core-cells.csv,7,coverage,0.92774999999999996,.9277,
+tabF4_fresh_coverage,core-cells.csv,11,target_H,0.29999999999999999,.300,
+tabF4_fresh_coverage,core-cells.csv,11,coverage,0.9375,.9375,
+tabF4_fresh_coverage,core-cells.csv,10,coverage,0.93049999999999999,.9305,
+tabF4_fresh_coverage,core-cells.csv,12,coverage,0.9425,.9425,
+tabF4_fresh_coverage,core-cells.csv,13,coverage,0.95350000000000001,.9535,
+tabF4_fresh_coverage,core-cells.csv,14,coverage,0.9395,.9395,
+tabF4_fresh_coverage,core-cells.csv,15,coverage,0.94450000000000001,.9445,
+tabF4_fresh_coverage,core-cells.csv,19,target_H,0.32000000000000001,.320,
+tabF4_fresh_coverage,core-cells.csv,19,coverage,0.95399999999999996,.9540,
+tabF4_fresh_coverage,core-cells.csv,18,coverage,0.94899999999999995,.9490,
+tabF4_fresh_coverage,core-cells.csv,20,coverage,0.94899999999999995,.9490,
+tabF4_fresh_coverage,core-cells.csv,21,coverage,0.96450000000000002,.9645,
+tabF4_fresh_coverage,core-cells.csv,22,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,23,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,27,target_H,0.25,.250,
+tabF4_fresh_coverage,core-cells.csv,27,coverage,0.94999999999999996,.9500,
+tabF4_fresh_coverage,core-cells.csv,26,coverage,0.94525000000000003,.9453,
+tabF4_fresh_coverage,core-cells.csv,28,coverage,0.94725000000000004,.9473,
+tabF4_fresh_coverage,core-cells.csv,29,coverage,0.95050000000000001,.9505,
+tabF4_fresh_coverage,core-cells.csv,30,coverage,0.94125000000000003,.9413,
+tabF4_fresh_coverage,core-cells.csv,31,coverage,0.94399999999999995,.9440,
+tabF4_fresh_coverage,core-cells.csv,35,target_H,0.29499999999999998,.295,
+tabF4_fresh_coverage,core-cells.csv,35,coverage,0.95399999999999996,.9540,
+tabF4_fresh_coverage,core-cells.csv,34,coverage,0.95074999999999998,.9507,
+tabF4_fresh_coverage,core-cells.csv,36,coverage,0.95274999999999999,.9527,
+tabF4_fresh_coverage,core-cells.csv,37,coverage,0.95574999999999999,.9557,
+tabF4_fresh_coverage,core-cells.csv,38,coverage,0.94874999999999998,.9487,
+tabF4_fresh_coverage,core-cells.csv,39,coverage,0.95025000000000004,.9503,
+tabF4_fresh_coverage,core-cells.csv,43,target_H,0.28000000000000003,.280,
+tabF4_fresh_coverage,core-cells.csv,43,coverage,0.95450000000000002,.9545,
+tabF4_fresh_coverage,core-cells.csv,42,coverage,0.95099999999999996,.9510,
+tabF4_fresh_coverage,core-cells.csv,44,coverage,0.95174999999999998,.9517,
+tabF4_fresh_coverage,core-cells.csv,45,coverage,0.95374999999999999,.9537,
+tabF4_fresh_coverage,core-cells.csv,46,coverage,0.94974999999999998,.9497,
+tabF4_fresh_coverage,core-cells.csv,47,coverage,0.94999999999999996,.9500,
+tabF4_fresh_coverage,core-cells.csv,51,target_H,0.30499999999999999,.305,
+tabF4_fresh_coverage,core-cells.csv,51,coverage,0.94999999999999996,.9500,
+tabF4_fresh_coverage,core-cells.csv,50,coverage,0.94674999999999998,.9467,
+tabF4_fresh_coverage,core-cells.csv,52,coverage,0.94599999999999995,.9460,
+tabF4_fresh_coverage,core-cells.csv,53,coverage,0.94674999999999998,.9467,
+tabF4_fresh_coverage,core-cells.csv,54,coverage,0.94399999999999995,.9440,
+tabF4_fresh_coverage,core-cells.csv,55,coverage,0.94674999999999998,.9467,
+tabF4_fresh_coverage,core-cells.csv,59,target_H,0.45000000000000001,.450,
+tabF4_fresh_coverage,core-cells.csv,59,coverage,0.95325000000000004,.9533,
+tabF4_fresh_coverage,core-cells.csv,58,coverage,0.95150000000000001,.9515,
+tabF4_fresh_coverage,core-cells.csv,60,coverage,0.95325000000000004,.9533,
+tabF4_fresh_coverage,core-cells.csv,61,coverage,0.95325000000000004,.9533,
+tabF4_fresh_coverage,core-cells.csv,62,coverage,0.95050000000000001,.9505,
+tabF4_fresh_coverage,core-cells.csv,63,coverage,0.95099999999999996,.9510,
+tabF4_fresh_coverage,core-cells.csv,67,target_H,0.14999999999999999,.150,
+tabF4_fresh_coverage,core-cells.csv,67,coverage,0.93400000000000005,.9340,
+tabF4_fresh_coverage,core-cells.csv,66,coverage,0.92774999999999996,.9277,
+tabF4_fresh_coverage,core-cells.csv,68,coverage,0.93574999999999997,.9357,
+tabF4_fresh_coverage,core-cells.csv,69,coverage,0.96399999999999997,.9640,
+tabF4_fresh_coverage,core-cells.csv,70,coverage,0.91425000000000001,.9143,
+tabF4_fresh_coverage,core-cells.csv,71,coverage,0.92449999999999999,.9245,
+tabF4_fresh_coverage,core-cells.csv,75,target_H,0.29999999999999999,.300,
+tabF4_fresh_coverage,core-cells.csv,75,coverage,0.95250000000000001,.9525,
+tabF4_fresh_coverage,core-cells.csv,74,coverage,0.94550000000000001,.9455,
+tabF4_fresh_coverage,core-cells.csv,76,coverage,0.94950000000000001,.9495,
+tabF4_fresh_coverage,core-cells.csv,77,coverage,0.95850000000000002,.9585,
+tabF4_fresh_coverage,core-cells.csv,78,coverage,0.94399999999999995,.9440,
+tabF4_fresh_coverage,core-cells.csv,79,coverage,0.94799999999999995,.9480,
+tabF4_fresh_coverage,core-cells.csv,83,target_H,0.32000000000000001,.320,
+tabF4_fresh_coverage,core-cells.csv,83,coverage,0.91300000000000003,.9130,
+tabF4_fresh_coverage,core-cells.csv,82,coverage,0.91000000000000003,.9100,
+tabF4_fresh_coverage,core-cells.csv,84,coverage,0.91349999999999998,.9135,
+tabF4_fresh_coverage,core-cells.csv,85,coverage,0.92700000000000005,.9270,
+tabF4_fresh_coverage,core-cells.csv,86,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,87,coverage,0,.0000,
+tabF4_fresh_coverage,core-cells.csv,91,target_H,0.25,.250,
+tabF4_fresh_coverage,core-cells.csv,91,coverage,0.95125000000000004,.9513,
+tabF4_fresh_coverage,core-cells.csv,90,coverage,0.94625000000000004,.9463,
+tabF4_fresh_coverage,core-cells.csv,92,coverage,0.94599999999999995,.9460,
+tabF4_fresh_coverage,core-cells.csv,93,coverage,0.95325000000000004,.9533,
+tabF4_fresh_coverage,core-cells.csv,94,coverage,0.94225000000000003,.9423,
+tabF4_fresh_coverage,core-cells.csv,95,coverage,0.93974999999999997,.9397,
+tabF4_fresh_coverage,core-cells.csv,99,target_H,0.29499999999999998,.295,
+tabF4_fresh_coverage,core-cells.csv,99,coverage,0.94450000000000001,.9445,
+tabF4_fresh_coverage,core-cells.csv,98,coverage,0.94099999999999995,.9410,
+tabF4_fresh_coverage,core-cells.csv,100,coverage,0.94274999999999998,.9427,
+tabF4_fresh_coverage,core-cells.csv,101,coverage,0.94625000000000004,.9463,
+tabF4_fresh_coverage,core-cells.csv,102,coverage,0.94125000000000003,.9413,
+tabF4_fresh_coverage,core-cells.csv,103,coverage,0.94425000000000003,.9443,
+tabF4_fresh_coverage,core-cells.csv,107,target_H,0.28000000000000003,.280,
+tabF4_fresh_coverage,core-cells.csv,107,coverage,0.95050000000000001,.9505,
+tabF4_fresh_coverage,core-cells.csv,106,coverage,0.94750000000000001,.9475,
+tabF4_fresh_coverage,core-cells.csv,108,coverage,0.94950000000000001,.9495,
+tabF4_fresh_coverage,core-cells.csv,109,coverage,0.95150000000000001,.9515,
+tabF4_fresh_coverage,core-cells.csv,110,coverage,0.94574999999999998,.9457,
+tabF4_fresh_coverage,core-cells.csv,111,coverage,0.94399999999999995,.9440,
+tabF4_fresh_coverage,core-cells.csv,115,target_H,0.30499999999999999,.305,
+tabF4_fresh_coverage,core-cells.csv,115,coverage,0.94599999999999995,.9460,
+tabF4_fresh_coverage,core-cells.csv,114,coverage,0.94550000000000001,.9455,
+tabF4_fresh_coverage,core-cells.csv,116,coverage,0.94750000000000001,.9475,
+tabF4_fresh_coverage,core-cells.csv,117,coverage,0.94550000000000001,.9455,
+tabF4_fresh_coverage,core-cells.csv,118,coverage,0.94750000000000001,.9475,
+tabF4_fresh_coverage,core-cells.csv,119,coverage,0.94550000000000001,.9455,
+tabF4_fresh_coverage,core-cells.csv,123,target_H,0.45000000000000001,.450,
+tabF4_fresh_coverage,core-cells.csv,123,coverage,0.95050000000000001,.9505,
+tabF4_fresh_coverage,core-cells.csv,122,coverage,0.94699999999999995,.9470,
+tabF4_fresh_coverage,core-cells.csv,124,coverage,0.95050000000000001,.9505,
+tabF4_fresh_coverage,core-cells.csv,125,coverage,0.95350000000000001,.9535,
+tabF4_fresh_coverage,core-cells.csv,126,coverage,0.94850000000000001,.9485,
+tabF4_fresh_coverage,core-cells.csv,127,coverage,0.95199999999999996,.9520,
+tabF5_fresh_yield,core-cells.csv,195,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,194,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,196,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,197,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,198,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,199,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,203,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,202,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,204,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,205,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,206,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,207,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,211,target_H,0.32000000000000001,.320,
+tabF5_fresh_yield,core-cells.csv,211,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,210,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,212,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,213,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,214,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,215,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,219,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,218,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,220,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,221,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,222,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,223,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,227,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,226,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,228,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,229,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,230,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,231,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,235,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,234,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,236,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,237,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,238,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,239,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,243,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,242,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,244,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,245,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,246,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,247,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,251,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,250,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,252,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,253,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,254,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,255,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,131,target_H,0.14999999999999999,.150,
+tabF5_fresh_yield,core-cells.csv,131,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,130,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,132,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,133,interval_yield,0.99975000000000003,.9998,
+tabF5_fresh_yield,core-cells.csv,134,interval_yield,0.99875000000000003,.9988,
+tabF5_fresh_yield,core-cells.csv,135,interval_yield,0.99850000000000005,.9985,
+tabF5_fresh_yield,core-cells.csv,139,target_H,0.29999999999999999,.300,
+tabF5_fresh_yield,core-cells.csv,139,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,138,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,140,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,141,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,142,interval_yield,0.99850000000000005,.9985,
+tabF5_fresh_yield,core-cells.csv,143,interval_yield,0.99850000000000005,.9985,
+tabF5_fresh_yield,core-cells.csv,147,target_H,0.32000000000000001,.320,
+tabF5_fresh_yield,core-cells.csv,147,interval_yield,0.00050000000000000001,.0005,
+tabF5_fresh_yield,core-cells.csv,146,interval_yield,0.00050000000000000001,.0005,
+tabF5_fresh_yield,core-cells.csv,148,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,149,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,150,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,151,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,155,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,154,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,156,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,157,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,158,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,159,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,163,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,162,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,164,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,165,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,166,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,167,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,171,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,170,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,172,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,173,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,174,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,175,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,179,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,178,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,180,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,181,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,182,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,183,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,187,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,186,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,188,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,189,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,190,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,191,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,3,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,2,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,4,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,5,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,6,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,7,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,11,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,10,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,12,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,13,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,14,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,15,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,19,target_H,0.32000000000000001,.320,
+tabF5_fresh_yield,core-cells.csv,19,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,18,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,20,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,21,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,22,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,23,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,27,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,26,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,28,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,29,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,30,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,31,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,35,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,34,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,36,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,37,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,38,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,39,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,43,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,42,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,44,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,45,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,46,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,47,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,51,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,50,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,52,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,53,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,54,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,55,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,59,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,58,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,60,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,61,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,62,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,63,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,67,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,66,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,68,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,69,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,70,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,71,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,75,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,74,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,76,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,77,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,78,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,79,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,83,target_H,0.32000000000000001,.320,
+tabF5_fresh_yield,core-cells.csv,83,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,82,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,84,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,85,interval_yield,0.93999999999999995,.9400,
+tabF5_fresh_yield,core-cells.csv,86,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,87,interval_yield,0,.0000,
+tabF5_fresh_yield,core-cells.csv,91,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,90,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,92,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,93,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,94,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,95,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,99,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,98,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,100,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,101,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,102,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,103,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,107,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,106,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,108,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,109,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,110,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,111,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,115,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,114,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,116,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,117,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,118,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,119,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,123,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,122,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,124,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,125,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,126,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,127,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF6_fresh_length,core-cells.csv,195,target_H,0.14999999999999999,.150,
+tabF6_fresh_length,core-cells.csv,195,defined_length_mean,0.66194937011331667,0.6619,
+tabF6_fresh_length,core-cells.csv,194,defined_length_mean,0.64125301795300638,0.6413,
+tabF6_fresh_length,core-cells.csv,196,defined_length_mean,0.68761555076531811,0.6876,
+tabF6_fresh_length,core-cells.csv,197,defined_length_mean,0.69161458912689211,0.6916,
+tabF6_fresh_length,core-cells.csv,198,defined_length_mean,0.66722418912943382,0.6672,
+tabF6_fresh_length,core-cells.csv,199,defined_length_mean,0.68853028081411416,0.6885,
+tabF6_fresh_length,core-cells.csv,203,target_H,0.29999999999999999,.300,
+tabF6_fresh_length,core-cells.csv,203,defined_length_mean,0.183826699179785,0.1838,
+tabF6_fresh_length,core-cells.csv,202,defined_length_mean,0.1780792171600635,0.1781,
+tabF6_fresh_length,core-cells.csv,204,defined_length_mean,0.18399224235340797,0.1840,
+tabF6_fresh_length,core-cells.csv,205,defined_length_mean,0.18370373907896267,0.1837,
+tabF6_fresh_length,core-cells.csv,206,defined_length_mean,0.1790935812334262,0.1791,
+tabF6_fresh_length,core-cells.csv,207,defined_length_mean,0.17961791153450238,0.1796,
+tabF6_fresh_length,core-cells.csv,211,target_H,0.32000000000000001,.320,
+tabF6_fresh_length,core-cells.csv,211,defined_length_mean,0.60288363507992182,0.6029,
+tabF6_fresh_length,core-cells.csv,210,defined_length_mean,0.58943175718328877,0.5894,
+tabF6_fresh_length,core-cells.csv,212,defined_length_mean,0.61658449826098238,0.6166,
+tabF6_fresh_length,core-cells.csv,213,defined_length_mean,0.62184902062832659,0.6218,
+tabF6_fresh_length,core-cells.csv,214,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,215,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,219,target_H,0.25,.250,
+tabF6_fresh_length,core-cells.csv,219,defined_length_mean,0.24699431839405847,0.2470,
+tabF6_fresh_length,core-cells.csv,218,defined_length_mean,0.24148324259290735,0.2415,
+tabF6_fresh_length,core-cells.csv,220,defined_length_mean,0.2464686781553507,0.2465,
+tabF6_fresh_length,core-cells.csv,221,defined_length_mean,0.24733402958251513,0.2473,
+tabF6_fresh_length,core-cells.csv,222,defined_length_mean,0.24489434157696732,0.2449,
+tabF6_fresh_length,core-cells.csv,223,defined_length_mean,0.2460353975852376,0.2460,
+tabF6_fresh_length,core-cells.csv,227,target_H,0.29499999999999998,.295,
+tabF6_fresh_length,core-cells.csv,227,defined_length_mean,0.17164677730346117,0.1716,
+tabF6_fresh_length,core-cells.csv,226,defined_length_mean,0.16897504721873266,0.1690,
+tabF6_fresh_length,core-cells.csv,228,defined_length_mean,0.17055270382501875,0.1706,
+tabF6_fresh_length,core-cells.csv,229,defined_length_mean,0.17093313381167949,0.1709,
+tabF6_fresh_length,core-cells.csv,230,defined_length_mean,0.17028645153297858,0.1703,
+tabF6_fresh_length,core-cells.csv,231,defined_length_mean,0.17070727516464396,0.1707,
+tabF6_fresh_length,core-cells.csv,235,target_H,0.28000000000000003,.280,
+tabF6_fresh_length,core-cells.csv,235,defined_length_mean,0.11057884193111384,0.1106,
+tabF6_fresh_length,core-cells.csv,234,defined_length_mean,0.10885765133631765,0.1089,
+tabF6_fresh_length,core-cells.csv,236,defined_length_mean,0.10987095091674125,0.1099,
+tabF6_fresh_length,core-cells.csv,237,defined_length_mean,0.11007413934041023,0.1101,
+tabF6_fresh_length,core-cells.csv,238,defined_length_mean,0.1093480941771937,0.1093,
+tabF6_fresh_length,core-cells.csv,239,defined_length_mean,0.10945490214572873,0.1095,
+tabF6_fresh_length,core-cells.csv,243,target_H,0.30499999999999999,.305,
+tabF6_fresh_length,core-cells.csv,243,defined_length_mean,0.079387345501851891,0.0794,
+tabF6_fresh_length,core-cells.csv,242,defined_length_mean,0.07850958169408663,0.0785,
+tabF6_fresh_length,core-cells.csv,244,defined_length_mean,0.078796537981044384,0.0788,
+tabF6_fresh_length,core-cells.csv,245,defined_length_mean,0.078942452222554263,0.0789,
+tabF6_fresh_length,core-cells.csv,246,defined_length_mean,0.078674524313530114,0.0787,
+tabF6_fresh_length,core-cells.csv,247,defined_length_mean,0.078716815002903381,0.0787,
+tabF6_fresh_length,core-cells.csv,251,target_H,0.45000000000000001,.450,
+tabF6_fresh_length,core-cells.csv,251,defined_length_mean,0.067850103268729214,0.0679,
+tabF6_fresh_length,core-cells.csv,250,defined_length_mean,0.067099903540725495,0.0671,
+tabF6_fresh_length,core-cells.csv,252,defined_length_mean,0.067413718695437191,0.0674,
+tabF6_fresh_length,core-cells.csv,253,defined_length_mean,0.06751299579103423,0.0675,
+tabF6_fresh_length,core-cells.csv,254,defined_length_mean,0.06715600697616908,0.0672,
+tabF6_fresh_length,core-cells.csv,255,defined_length_mean,0.067197949981081612,0.0672,
+tabF6_fresh_length,core-cells.csv,131,target_H,0.14999999999999999,.150,
+tabF6_fresh_length,core-cells.csv,131,defined_length_mean,0.76318935932648801,0.7632,
+tabF6_fresh_length,core-cells.csv,130,defined_length_mean,0.7393276616517569,0.7393,
+tabF6_fresh_length,core-cells.csv,132,defined_length_mean,0.80337144484528966,0.8034,
+tabF6_fresh_length,core-cells.csv,133,defined_length_mean,0.80918843805242202,0.8092,
+tabF6_fresh_length,core-cells.csv,134,defined_length_mean,0.76898803884707589,0.7690,
+tabF6_fresh_length,core-cells.csv,135,defined_length_mean,0.80400988015207941,0.8040,
+tabF6_fresh_length,core-cells.csv,139,target_H,0.29999999999999999,.300,
+tabF6_fresh_length,core-cells.csv,139,defined_length_mean,0.15326976357498823,0.1533,
+tabF6_fresh_length,core-cells.csv,138,defined_length_mean,0.14847766746357044,0.1485,
+tabF6_fresh_length,core-cells.csv,140,defined_length_mean,0.15331847863574263,0.1533,
+tabF6_fresh_length,core-cells.csv,141,defined_length_mean,0.1533603986655537,0.1534,
+tabF6_fresh_length,core-cells.csv,142,defined_length_mean,0.14813306778952565,0.1481,
+tabF6_fresh_length,core-cells.csv,143,defined_length_mean,0.14842902594795443,0.1484,
+tabF6_fresh_length,core-cells.csv,147,target_H,0.32000000000000001,.320,
+tabF6_fresh_length,core-cells.csv,147,defined_length_mean,0,0.0000,
+tabF6_fresh_length,core-cells.csv,146,defined_length_mean,0,0.0000,
+tabF6_fresh_length,core-cells.csv,148,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,149,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,150,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,151,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,155,target_H,0.25,.250,
+tabF6_fresh_length,core-cells.csv,155,defined_length_mean,0.27188460162340228,0.2719,
+tabF6_fresh_length,core-cells.csv,154,defined_length_mean,0.26581815985885199,0.2658,
+tabF6_fresh_length,core-cells.csv,156,defined_length_mean,0.2717905586610303,0.2718,
+tabF6_fresh_length,core-cells.csv,157,defined_length_mean,0.27297484714553533,0.2730,
+tabF6_fresh_length,core-cells.csv,158,defined_length_mean,0.2706289027593175,0.2706,
+tabF6_fresh_length,core-cells.csv,159,defined_length_mean,0.27218131243465199,0.2722,
+tabF6_fresh_length,core-cells.csv,163,target_H,0.29499999999999998,.295,
+tabF6_fresh_length,core-cells.csv,163,defined_length_mean,0.19322814777666689,0.1932,
+tabF6_fresh_length,core-cells.csv,162,defined_length_mean,0.190220497625924,0.1902,
+tabF6_fresh_length,core-cells.csv,164,defined_length_mean,0.19223522859240649,0.1922,
+tabF6_fresh_length,core-cells.csv,165,defined_length_mean,0.19267665303520004,0.1927,
+tabF6_fresh_length,core-cells.csv,166,defined_length_mean,0.19191527549556137,0.1919,
+tabF6_fresh_length,core-cells.csv,167,defined_length_mean,0.19252383530500841,0.1925,
+tabF6_fresh_length,core-cells.csv,171,target_H,0.28000000000000003,.280,
+tabF6_fresh_length,core-cells.csv,171,defined_length_mean,0.10889133232970626,0.1089,
+tabF6_fresh_length,core-cells.csv,170,defined_length_mean,0.1071964082937187,0.1072,
+tabF6_fresh_length,core-cells.csv,172,defined_length_mean,0.10807757762675453,0.1081,
+tabF6_fresh_length,core-cells.csv,173,defined_length_mean,0.10837518231703798,0.1084,
+tabF6_fresh_length,core-cells.csv,174,defined_length_mean,0.10769554166353726,0.1077,
+tabF6_fresh_length,core-cells.csv,175,defined_length_mean,0.10779765029961745,0.1078,
+tabF6_fresh_length,core-cells.csv,179,target_H,0.30499999999999999,.305,
+tabF6_fresh_length,core-cells.csv,179,defined_length_mean,0.077986031603943087,0.0780,
+tabF6_fresh_length,core-cells.csv,178,defined_length_mean,0.077123761734350565,0.0771,
+tabF6_fresh_length,core-cells.csv,180,defined_length_mean,0.077398149211940465,0.0774,
+tabF6_fresh_length,core-cells.csv,181,defined_length_mean,0.077557361314290807,0.0776,
+tabF6_fresh_length,core-cells.csv,182,defined_length_mean,0.077310228141482654,0.0773,
+tabF6_fresh_length,core-cells.csv,183,defined_length_mean,0.077350376263334158,0.0774,
+tabF6_fresh_length,core-cells.csv,187,target_H,0.45000000000000001,.450,
+tabF6_fresh_length,core-cells.csv,187,defined_length_mean,0.054563408555119798,0.0546,
+tabF6_fresh_length,core-cells.csv,186,defined_length_mean,0.053960116116567661,0.0540,
+tabF6_fresh_length,core-cells.csv,188,defined_length_mean,0.054158571985990472,0.0542,
+tabF6_fresh_length,core-cells.csv,189,defined_length_mean,0.054255313675048586,0.0543,
+tabF6_fresh_length,core-cells.csv,190,defined_length_mean,0.053948912813426397,0.0539,
+tabF6_fresh_length,core-cells.csv,191,defined_length_mean,0.053970653351735995,0.0540,
+tabF6_fresh_length,core-cells.csv,3,target_H,0.14999999999999999,.150,
+tabF6_fresh_length,core-cells.csv,3,defined_length_mean,0.64012471273709837,0.6401,
+tabF6_fresh_length,core-cells.csv,2,defined_length_mean,0.62011072514306742,0.6201,
+tabF6_fresh_length,core-cells.csv,4,defined_length_mean,0.66367316778493202,0.6637,
+tabF6_fresh_length,core-cells.csv,5,defined_length_mean,0.66699435304149679,0.6670,
+tabF6_fresh_length,core-cells.csv,6,defined_length_mean,0.64324751100266186,0.6432,
+tabF6_fresh_length,core-cells.csv,7,defined_length_mean,0.66239639910179382,0.6624,
+tabF6_fresh_length,core-cells.csv,11,target_H,0.29999999999999999,.300,
+tabF6_fresh_length,core-cells.csv,11,defined_length_mean,0.16771325005602294,0.1677,
+tabF6_fresh_length,core-cells.csv,10,defined_length_mean,0.16246956731860235,0.1625,
+tabF6_fresh_length,core-cells.csv,12,defined_length_mean,0.16766208351418219,0.1677,
+tabF6_fresh_length,core-cells.csv,13,defined_length_mean,0.16720889508316636,0.1672,
+tabF6_fresh_length,core-cells.csv,14,defined_length_mean,0.16327692671462948,0.1633,
+tabF6_fresh_length,core-cells.csv,15,defined_length_mean,0.16367354099333603,0.1637,
+tabF6_fresh_length,core-cells.csv,19,target_H,0.32000000000000001,.320,
+tabF6_fresh_length,core-cells.csv,19,defined_length_mean,0.61630510829739105,0.6163,
+tabF6_fresh_length,core-cells.csv,18,defined_length_mean,0.6025537629605936,0.6026,
+tabF6_fresh_length,core-cells.csv,20,defined_length_mean,0.63741531655491868,0.6374,
+tabF6_fresh_length,core-cells.csv,21,defined_length_mean,0.64276223042930636,0.6428,
+tabF6_fresh_length,core-cells.csv,22,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,23,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,27,target_H,0.25,.250,
+tabF6_fresh_length,core-cells.csv,27,defined_length_mean,0.24721862011229753,0.2472,
+tabF6_fresh_length,core-cells.csv,26,defined_length_mean,0.24170253956537097,0.2417,
+tabF6_fresh_length,core-cells.csv,28,defined_length_mean,0.24667006981324641,0.2467,
+tabF6_fresh_length,core-cells.csv,29,defined_length_mean,0.24771713070096379,0.2477,
+tabF6_fresh_length,core-cells.csv,30,defined_length_mean,0.24530805987540522,0.2453,
+tabF6_fresh_length,core-cells.csv,31,defined_length_mean,0.24645864363953163,0.2465,
+tabF6_fresh_length,core-cells.csv,35,target_H,0.29499999999999998,.295,
+tabF6_fresh_length,core-cells.csv,35,defined_length_mean,0.17400148297584644,0.1740,
+tabF6_fresh_length,core-cells.csv,34,defined_length_mean,0.17129310123890273,0.1713,
+tabF6_fresh_length,core-cells.csv,36,defined_length_mean,0.17299598296438384,0.1730,
+tabF6_fresh_length,core-cells.csv,37,defined_length_mean,0.17344068723503747,0.1734,
+tabF6_fresh_length,core-cells.csv,38,defined_length_mean,0.17273212914509356,0.1727,
+tabF6_fresh_length,core-cells.csv,39,defined_length_mean,0.1731760140614674,0.1732,
+tabF6_fresh_length,core-cells.csv,43,target_H,0.28000000000000003,.280,
+tabF6_fresh_length,core-cells.csv,43,defined_length_mean,0.1075804781963791,0.1076,
+tabF6_fresh_length,core-cells.csv,42,defined_length_mean,0.10590595797151878,0.1059,
+tabF6_fresh_length,core-cells.csv,44,defined_length_mean,0.10670771818063239,0.1067,
+tabF6_fresh_length,core-cells.csv,45,defined_length_mean,0.1069642655742056,0.1070,
+tabF6_fresh_length,core-cells.csv,46,defined_length_mean,0.10639471274671448,0.1064,
+tabF6_fresh_length,core-cells.csv,47,defined_length_mean,0.10649296674247742,0.1065,
+tabF6_fresh_length,core-cells.csv,51,target_H,0.30499999999999999,.305,
+tabF6_fresh_length,core-cells.csv,51,defined_length_mean,0.077451028294607122,0.0775,
+tabF6_fresh_length,core-cells.csv,50,defined_length_mean,0.076594673807863098,0.0766,
+tabF6_fresh_length,core-cells.csv,52,defined_length_mean,0.076933252755686451,0.0769,
+tabF6_fresh_length,core-cells.csv,53,defined_length_mean,0.07710296814457876,0.0771,
+tabF6_fresh_length,core-cells.csv,54,defined_length_mean,0.076881025437784148,0.0769,
+tabF6_fresh_length,core-cells.csv,55,defined_length_mean,0.076920556251790562,0.0769,
+tabF6_fresh_length,core-cells.csv,59,target_H,0.45000000000000001,.450,
+tabF6_fresh_length,core-cells.csv,59,defined_length_mean,0.063975262509540123,0.0640,
+tabF6_fresh_length,core-cells.csv,58,defined_length_mean,0.063267905818518808,0.0633,
+tabF6_fresh_length,core-cells.csv,60,defined_length_mean,0.063537782694462794,0.0635,
+tabF6_fresh_length,core-cells.csv,61,defined_length_mean,0.063629040454297445,0.0636,
+tabF6_fresh_length,core-cells.csv,62,defined_length_mean,0.063395492194003339,0.0634,
+tabF6_fresh_length,core-cells.csv,63,defined_length_mean,0.063430744008735052,0.0634,
+tabF6_fresh_length,core-cells.csv,67,target_H,0.14999999999999999,.150,
+tabF6_fresh_length,core-cells.csv,67,defined_length_mean,0.71187128046416848,0.7119,
+tabF6_fresh_length,core-cells.csv,66,defined_length_mean,0.68961408168357996,0.6896,
+tabF6_fresh_length,core-cells.csv,68,defined_length_mean,0.74636433337197028,0.7464,
+tabF6_fresh_length,core-cells.csv,69,defined_length_mean,0.75191614980357568,0.7519,
+tabF6_fresh_length,core-cells.csv,70,defined_length_mean,0.72014318280795808,0.7201,
+tabF6_fresh_length,core-cells.csv,71,defined_length_mean,0.74813167665384661,0.7481,
+tabF6_fresh_length,core-cells.csv,75,target_H,0.29999999999999999,.300,
+tabF6_fresh_length,core-cells.csv,75,defined_length_mean,0.14959524682986342,0.1496,
+tabF6_fresh_length,core-cells.csv,74,defined_length_mean,0.14491803728833999,0.1449,
+tabF6_fresh_length,core-cells.csv,76,defined_length_mean,0.14930896262321106,0.1493,
+tabF6_fresh_length,core-cells.csv,77,defined_length_mean,0.14902408460299815,0.1490,
+tabF6_fresh_length,core-cells.csv,78,defined_length_mean,0.14469835294694497,0.1447,
+tabF6_fresh_length,core-cells.csv,79,defined_length_mean,0.14497115252917339,0.1450,
+tabF6_fresh_length,core-cells.csv,83,target_H,0.32000000000000001,.320,
+tabF6_fresh_length,core-cells.csv,83,defined_length_mean,1.2503270102223272,1.2503,
+tabF6_fresh_length,core-cells.csv,82,defined_length_mean,1.222429012509811,1.2224,
+tabF6_fresh_length,core-cells.csv,84,defined_length_mean,1.3234346908642063,1.3234,
+tabF6_fresh_length,core-cells.csv,85,defined_length_mean,1.630354940231969,1.6304,
+tabF6_fresh_length,core-cells.csv,86,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,87,defined_length_mean,NA,--,
+tabF6_fresh_length,core-cells.csv,91,target_H,0.25,.250,
+tabF6_fresh_length,core-cells.csv,91,defined_length_mean,0.26211572079437812,0.2621,
+tabF6_fresh_length,core-cells.csv,90,defined_length_mean,0.25626724777943799,0.2563,
+tabF6_fresh_length,core-cells.csv,92,defined_length_mean,0.26188871481752257,0.2619,
+tabF6_fresh_length,core-cells.csv,93,defined_length_mean,0.26305195011215982,0.2631,
+tabF6_fresh_length,core-cells.csv,94,defined_length_mean,0.26076897200240928,0.2608,
+tabF6_fresh_length,core-cells.csv,95,defined_length_mean,0.26215521893245919,0.2622,
+tabF6_fresh_length,core-cells.csv,99,target_H,0.29499999999999998,.295,
+tabF6_fresh_length,core-cells.csv,99,defined_length_mean,0.18597844592067728,0.1860,
+tabF6_fresh_length,core-cells.csv,98,defined_length_mean,0.18308363940648992,0.1831,
+tabF6_fresh_length,core-cells.csv,100,defined_length_mean,0.18491370983192698,0.1849,
+tabF6_fresh_length,core-cells.csv,101,defined_length_mean,0.18536082043313812,0.1854,
+tabF6_fresh_length,core-cells.csv,102,defined_length_mean,0.18455328774060475,0.1846,
+tabF6_fresh_length,core-cells.csv,103,defined_length_mean,0.18509330160798915,0.1851,
+tabF6_fresh_length,core-cells.csv,107,target_H,0.28000000000000003,.280,
+tabF6_fresh_length,core-cells.csv,107,defined_length_mean,0.10527723650728502,0.1053,
+tabF6_fresh_length,core-cells.csv,106,defined_length_mean,0.10363856688334959,0.1036,
+tabF6_fresh_length,core-cells.csv,108,defined_length_mean,0.10434069034229038,0.1043,
+tabF6_fresh_length,core-cells.csv,109,defined_length_mean,0.1046154484351942,0.1046,
+tabF6_fresh_length,core-cells.csv,110,defined_length_mean,0.10407344768971095,0.1041,
+tabF6_fresh_length,core-cells.csv,111,defined_length_mean,0.10416551885918492,0.1042,
+tabF6_fresh_length,core-cells.csv,115,target_H,0.30499999999999999,.305,
+tabF6_fresh_length,core-cells.csv,115,defined_length_mean,0.075736678934752374,0.0757,
+tabF6_fresh_length,core-cells.csv,114,defined_length_mean,0.074899279532252991,0.0749,
+tabF6_fresh_length,core-cells.csv,116,defined_length_mean,0.075128403711855349,0.0751,
+tabF6_fresh_length,core-cells.csv,117,defined_length_mean,0.075322630018155645,0.0753,
+tabF6_fresh_length,core-cells.csv,118,defined_length_mean,0.075122502958268458,0.0751,
+tabF6_fresh_length,core-cells.csv,119,defined_length_mean,0.075159356111847209,0.0752,
+tabF6_fresh_length,core-cells.csv,123,target_H,0.45000000000000001,.450,
+tabF6_fresh_length,core-cells.csv,123,defined_length_mean,0.053183617712457922,0.0532,
+tabF6_fresh_length,core-cells.csv,122,defined_length_mean,0.052595581237640535,0.0526,
+tabF6_fresh_length,core-cells.csv,124,defined_length_mean,0.052774996684193332,0.0528,
+tabF6_fresh_length,core-cells.csv,125,defined_length_mean,0.052860597997172021,0.0529,
+tabF6_fresh_length,core-cells.csv,126,defined_length_mean,0.052602953852539561,0.0526,
+tabF6_fresh_length,core-cells.csv,127,defined_length_mean,0.052623116961573263,0.0526,
+tabF4b_fresh_diagnostics,core-cells.csv,195,target_H,0.14999999999999999,.150,
+tabF4b_fresh_diagnostics,core-cells.csv,200,coverage,0.92574999999999996,.9257,
+tabF4b_fresh_diagnostics,core-cells.csv,200,interval_yield,0.99950000000000006,.9995,
+tabF4b_fresh_diagnostics,core-cells.csv,201,coverage,0.96050000000000002,.9605,
+tabF4b_fresh_diagnostics,core-cells.csv,201,interval_yield,0.99924999999999997,.9992,
+tabF4b_fresh_diagnostics,core-cells.csv,203,target_H,0.29999999999999999,.300,
+tabF4b_fresh_diagnostics,core-cells.csv,208,coverage,0.00050000000000000001,.0005,
+tabF4b_fresh_diagnostics,core-cells.csv,208,interval_yield,0.00050000000000000001,.0005,
+tabF4b_fresh_diagnostics,core-cells.csv,209,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,209,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,211,target_H,0.32000000000000001,.320,
+tabF4b_fresh_diagnostics,core-cells.csv,216,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,216,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,217,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,217,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,219,target_H,0.25,.250,
+tabF4b_fresh_diagnostics,core-cells.csv,224,coverage,0.92025000000000001,.9203,
+tabF4b_fresh_diagnostics,core-cells.csv,224,interval_yield,0.97650000000000003,.9765,
+tabF4b_fresh_diagnostics,core-cells.csv,225,coverage,0.87675000000000003,.8768,
+tabF4b_fresh_diagnostics,core-cells.csv,225,interval_yield,0.92449999999999999,.9245,
+tabF4b_fresh_diagnostics,core-cells.csv,227,target_H,0.29499999999999998,.295,
+tabF4b_fresh_diagnostics,core-cells.csv,232,coverage,0.94599999999999995,.9460,
+tabF4b_fresh_diagnostics,core-cells.csv,232,interval_yield,0.99850000000000005,.9985,
+tabF4b_fresh_diagnostics,core-cells.csv,233,coverage,0.94225000000000003,.9423,
+tabF4b_fresh_diagnostics,core-cells.csv,233,interval_yield,0.99224999999999997,.9922,
+tabF4b_fresh_diagnostics,core-cells.csv,235,target_H,0.28000000000000003,.280,
+tabF4b_fresh_diagnostics,core-cells.csv,240,coverage,0.80474999999999997,.8047,
+tabF4b_fresh_diagnostics,core-cells.csv,240,interval_yield,0.85275000000000001,.8528,
+tabF4b_fresh_diagnostics,core-cells.csv,241,coverage,0.57599999999999996,.5760,
+tabF4b_fresh_diagnostics,core-cells.csv,241,interval_yield,0.60850000000000004,.6085,
+tabF4b_fresh_diagnostics,core-cells.csv,243,target_H,0.30499999999999999,.305,
+tabF4b_fresh_diagnostics,core-cells.csv,248,coverage,0.90225,.9022,
+tabF4b_fresh_diagnostics,core-cells.csv,248,interval_yield,0.95125000000000004,.9513,
+tabF4b_fresh_diagnostics,core-cells.csv,249,coverage,0.81599999999999995,.8160,
+tabF4b_fresh_diagnostics,core-cells.csv,249,interval_yield,0.85950000000000004,.8595,
+tabF4b_fresh_diagnostics,core-cells.csv,251,target_H,0.45000000000000001,.450,
+tabF4b_fresh_diagnostics,core-cells.csv,256,coverage,0.48599999999999999,.4860,
+tabF4b_fresh_diagnostics,core-cells.csv,256,interval_yield,0.50975000000000004,.5098,
+tabF4b_fresh_diagnostics,core-cells.csv,257,coverage,0.111,.1110,
+tabF4b_fresh_diagnostics,core-cells.csv,257,interval_yield,0.11550000000000001,.1155,
+tabF4b_fresh_diagnostics,core-cells.csv,131,target_H,0.14999999999999999,.150,
+tabF4b_fresh_diagnostics,core-cells.csv,136,coverage,0.92374999999999996,.9237,
+tabF4b_fresh_diagnostics,core-cells.csv,136,interval_yield,0.99875000000000003,.9988,
+tabF4b_fresh_diagnostics,core-cells.csv,137,coverage,0.95050000000000001,.9505,
+tabF4b_fresh_diagnostics,core-cells.csv,137,interval_yield,0.98399999999999999,.9840,
+tabF4b_fresh_diagnostics,core-cells.csv,139,target_H,0.29999999999999999,.300,
+tabF4b_fresh_diagnostics,core-cells.csv,144,coverage,0.0089999999999999993,.0090,
+tabF4b_fresh_diagnostics,core-cells.csv,144,interval_yield,0.010500000000000001,.0105,
+tabF4b_fresh_diagnostics,core-cells.csv,145,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,145,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,147,target_H,0.32000000000000001,.320,
+tabF4b_fresh_diagnostics,core-cells.csv,152,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,152,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,153,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,153,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,155,target_H,0.25,.250,
+tabF4b_fresh_diagnostics,core-cells.csv,160,coverage,0.94125000000000003,.9413,
+tabF4b_fresh_diagnostics,core-cells.csv,160,interval_yield,0.99750000000000005,.9975,
+tabF4b_fresh_diagnostics,core-cells.csv,161,coverage,0.94174999999999998,.9417,
+tabF4b_fresh_diagnostics,core-cells.csv,161,interval_yield,0.99150000000000005,.9915,
+tabF4b_fresh_diagnostics,core-cells.csv,163,target_H,0.29499999999999998,.295,
+tabF4b_fresh_diagnostics,core-cells.csv,168,coverage,0.94450000000000001,.9445,
+tabF4b_fresh_diagnostics,core-cells.csv,168,interval_yield,1,1.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,169,coverage,0.94999999999999996,.9500,
+tabF4b_fresh_diagnostics,core-cells.csv,169,interval_yield,1,1.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,171,target_H,0.28000000000000003,.280,
+tabF4b_fresh_diagnostics,core-cells.csv,176,coverage,0.89300000000000002,.8930,
+tabF4b_fresh_diagnostics,core-cells.csv,176,interval_yield,0.94550000000000001,.9455,
+tabF4b_fresh_diagnostics,core-cells.csv,177,coverage,0.78574999999999995,.7857,
+tabF4b_fresh_diagnostics,core-cells.csv,177,interval_yield,0.83325000000000005,.8333,
+tabF4b_fresh_diagnostics,core-cells.csv,179,target_H,0.30499999999999999,.305,
+tabF4b_fresh_diagnostics,core-cells.csv,184,coverage,0.94025000000000003,.9403,
+tabF4b_fresh_diagnostics,core-cells.csv,184,interval_yield,0.99450000000000005,.9945,
+tabF4b_fresh_diagnostics,core-cells.csv,185,coverage,0.92574999999999996,.9257,
+tabF4b_fresh_diagnostics,core-cells.csv,185,interval_yield,0.97950000000000004,.9795,
+tabF4b_fresh_diagnostics,core-cells.csv,187,target_H,0.45000000000000001,.450,
+tabF4b_fresh_diagnostics,core-cells.csv,192,coverage,0.73299999999999998,.7330,
+tabF4b_fresh_diagnostics,core-cells.csv,192,interval_yield,0.77500000000000002,.7750,
+tabF4b_fresh_diagnostics,core-cells.csv,193,coverage,0.43824999999999997,.4382,
+tabF4b_fresh_diagnostics,core-cells.csv,193,interval_yield,0.46375,.4637,
+tabF4b_fresh_diagnostics,core-cells.csv,3,target_H,0.14999999999999999,.150,
+tabF4b_fresh_diagnostics,core-cells.csv,8,coverage,0.92649999999999999,.9265,
+tabF4b_fresh_diagnostics,core-cells.csv,8,interval_yield,0.99950000000000006,.9995,
+tabF4b_fresh_diagnostics,core-cells.csv,9,coverage,0.95874999999999999,.9587,
+tabF4b_fresh_diagnostics,core-cells.csv,9,interval_yield,0.997,.9970,
+tabF4b_fresh_diagnostics,core-cells.csv,11,target_H,0.29999999999999999,.300,
+tabF4b_fresh_diagnostics,core-cells.csv,16,coverage,0.0025000000000000001,.0025,
+tabF4b_fresh_diagnostics,core-cells.csv,16,interval_yield,0.0030000000000000001,.0030,
+tabF4b_fresh_diagnostics,core-cells.csv,17,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,17,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,19,target_H,0.32000000000000001,.320,
+tabF4b_fresh_diagnostics,core-cells.csv,24,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,24,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,25,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,25,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,27,target_H,0.25,.250,
+tabF4b_fresh_diagnostics,core-cells.csv,32,coverage,0.92649999999999999,.9265,
+tabF4b_fresh_diagnostics,core-cells.csv,32,interval_yield,0.98324999999999996,.9832,
+tabF4b_fresh_diagnostics,core-cells.csv,33,coverage,0.89875000000000005,.8988,
+tabF4b_fresh_diagnostics,core-cells.csv,33,interval_yield,0.94474999999999998,.9447,
+tabF4b_fresh_diagnostics,core-cells.csv,35,target_H,0.29499999999999998,.295,
+tabF4b_fresh_diagnostics,core-cells.csv,40,coverage,0.94950000000000001,.9495,
+tabF4b_fresh_diagnostics,core-cells.csv,40,interval_yield,1,1.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,41,coverage,0.95250000000000001,.9525,
+tabF4b_fresh_diagnostics,core-cells.csv,41,interval_yield,0.999,.9990,
+tabF4b_fresh_diagnostics,core-cells.csv,43,target_H,0.28000000000000003,.280,
+tabF4b_fresh_diagnostics,core-cells.csv,48,coverage,0.83174999999999999,.8317,
+tabF4b_fresh_diagnostics,core-cells.csv,48,interval_yield,0.87549999999999994,.8755,
+tabF4b_fresh_diagnostics,core-cells.csv,49,coverage,0.62975000000000003,.6298,
+tabF4b_fresh_diagnostics,core-cells.csv,49,interval_yield,0.65974999999999995,.6597,
+tabF4b_fresh_diagnostics,core-cells.csv,51,target_H,0.30499999999999999,.305,
+tabF4b_fresh_diagnostics,core-cells.csv,56,coverage,0.91825000000000001,.9183,
+tabF4b_fresh_diagnostics,core-cells.csv,56,interval_yield,0.97250000000000003,.9725,
+tabF4b_fresh_diagnostics,core-cells.csv,57,coverage,0.85899999999999999,.8590,
+tabF4b_fresh_diagnostics,core-cells.csv,57,interval_yield,0.91074999999999995,.9107,
+tabF4b_fresh_diagnostics,core-cells.csv,59,target_H,0.45000000000000001,.450,
+tabF4b_fresh_diagnostics,core-cells.csv,64,coverage,0.58525000000000005,.5853,
+tabF4b_fresh_diagnostics,core-cells.csv,64,interval_yield,0.61524999999999996,.6152,
+tabF4b_fresh_diagnostics,core-cells.csv,65,coverage,0.21375,.2137,
+tabF4b_fresh_diagnostics,core-cells.csv,65,interval_yield,0.222,.2220,
+tabF4b_fresh_diagnostics,core-cells.csv,67,target_H,0.14999999999999999,.150,
+tabF4b_fresh_diagnostics,core-cells.csv,72,coverage,0.91749999999999998,.9175,
+tabF4b_fresh_diagnostics,core-cells.csv,72,interval_yield,1,1.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,73,coverage,0.96250000000000002,.9625,
+tabF4b_fresh_diagnostics,core-cells.csv,73,interval_yield,0.99875000000000003,.9988,
+tabF4b_fresh_diagnostics,core-cells.csv,75,target_H,0.29999999999999999,.300,
+tabF4b_fresh_diagnostics,core-cells.csv,80,coverage,0.0080000000000000002,.0080,
+tabF4b_fresh_diagnostics,core-cells.csv,80,interval_yield,0.0089999999999999993,.0090,
+tabF4b_fresh_diagnostics,core-cells.csv,81,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,81,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,83,target_H,0.32000000000000001,.320,
+tabF4b_fresh_diagnostics,core-cells.csv,88,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,88,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,89,coverage,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,89,interval_yield,0,.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,91,target_H,0.25,.250,
+tabF4b_fresh_diagnostics,core-cells.csv,96,coverage,0.93799999999999994,.9380,
+tabF4b_fresh_diagnostics,core-cells.csv,96,interval_yield,0.995,.9950,
+tabF4b_fresh_diagnostics,core-cells.csv,97,coverage,0.93525000000000003,.9353,
+tabF4b_fresh_diagnostics,core-cells.csv,97,interval_yield,0.98324999999999996,.9832,
+tabF4b_fresh_diagnostics,core-cells.csv,99,target_H,0.29499999999999998,.295,
+tabF4b_fresh_diagnostics,core-cells.csv,104,coverage,0.9415,.9415,
+tabF4b_fresh_diagnostics,core-cells.csv,104,interval_yield,1,1.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,105,coverage,0.94550000000000001,.9455,
+tabF4b_fresh_diagnostics,core-cells.csv,105,interval_yield,1,1.0000,
+tabF4b_fresh_diagnostics,core-cells.csv,107,target_H,0.28000000000000003,.280,
+tabF4b_fresh_diagnostics,core-cells.csv,112,coverage,0.88124999999999998,.8812,
+tabF4b_fresh_diagnostics,core-cells.csv,112,interval_yield,0.93049999999999999,.9305,
+tabF4b_fresh_diagnostics,core-cells.csv,113,coverage,0.77049999999999996,.7705,
+tabF4b_fresh_diagnostics,core-cells.csv,113,interval_yield,0.80925000000000002,.8093,
+tabF4b_fresh_diagnostics,core-cells.csv,115,target_H,0.30499999999999999,.305,
+tabF4b_fresh_diagnostics,core-cells.csv,120,coverage,0.9375,.9375,
+tabF4b_fresh_diagnostics,core-cells.csv,120,interval_yield,0.98950000000000005,.9895,
+tabF4b_fresh_diagnostics,core-cells.csv,121,coverage,0.92049999999999998,.9205,
+tabF4b_fresh_diagnostics,core-cells.csv,121,interval_yield,0.97099999999999997,.9710,
+tabF4b_fresh_diagnostics,core-cells.csv,123,target_H,0.45000000000000001,.450,
+tabF4b_fresh_diagnostics,core-cells.csv,128,coverage,0.72199999999999998,.7220,
+tabF4b_fresh_diagnostics,core-cells.csv,128,interval_yield,0.75900000000000001,.7590,
+tabF4b_fresh_diagnostics,core-cells.csv,129,coverage,0.42249999999999999,.4225,
+tabF4b_fresh_diagnostics,core-cells.csv,129,interval_yield,0.44600000000000001,.4460,
+tabF7_paired_aggregates,core-paired-aggregates.csv,17,coverage_difference,0.0041666666666666666,0.417,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,17,coverage_difference_mcse,0.00041562343351572419,0.042,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,17,common_length_ratio,1.0246737437112921,1.0247,
+tabF7_paired_aggregates,core-paired-aggregates.csv,17,absolute_nominal_error_difference,-0.0041666666666666519,$-$0.417,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,18,coverage_difference,0.0025416666666666665,0.254,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,18,coverage_difference_mcse,0.00060211498779826056,0.060,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,18,common_length_ratio,0.98360322893849117,0.9836,
+tabF7_paired_aggregates,core-paired-aggregates.csv,18,absolute_nominal_error_difference,-0.0025416666666666643,$-$0.254,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,19,coverage_difference,-0.003875,$-$0.388,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,19,coverage_difference_mcse,0.00071606453116855595,0.072,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,19,common_length_ratio,0.97950501247661326,0.9795,
+tabF7_paired_aggregates,core-paired-aggregates.csv,19,absolute_nominal_error_difference,-0.0002083333333333659,$-$0.021,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,20,coverage_difference,0.0056666666666666662,0.567,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,20,coverage_difference_mcse,0.00064109916079959023,0.064,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,20,common_length_ratio,1.0006153998909051,1.0006,
+tabF7_paired_aggregates,core-paired-aggregates.csv,20,absolute_nominal_error_difference,-0.0056666666666667087,$-$0.567,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,21,coverage_difference,0.0046249999999999998,0.462,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,21,coverage_difference_mcse,0.00098100654431444788,0.098,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,21,common_length_ratio,0.98365782179464489,0.9837,
+tabF7_paired_aggregates,core-paired-aggregates.csv,21,absolute_nominal_error_difference,-0.0046249999999999902,$-$0.462,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,12,coverage_difference,0.0040000000000000001,0.400,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,12,coverage_difference_mcse,0.00040733592651292854,0.041,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,12,common_length_ratio,1.0251779453884853,1.0252,
+tabF7_paired_aggregates,core-paired-aggregates.csv,12,absolute_nominal_error_difference,-0.0040000000000000036,$-$0.400,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,13,coverage_difference,0.0017916666666666667,0.179,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,13,coverage_difference_mcse,0.00059640993588267084,0.060,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,13,common_length_ratio,0.975256888165281,0.9753,
+tabF7_paired_aggregates,core-paired-aggregates.csv,13,absolute_nominal_error_difference,-0.0017916666666666359,$-$0.179,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,14,coverage_difference,-0.0041666666666666666,$-$0.417,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,14,coverage_difference_mcse,0.00070742290067625849,0.071,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,14,common_length_ratio,0.9702354838598487,0.9702,
+tabF7_paired_aggregates,core-paired-aggregates.csv,14,absolute_nominal_error_difference,0.0010000000000001119,0.100,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,15,coverage_difference,0.0064999999999999997,0.650,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,15,coverage_difference_mcse,0.00063211991610890553,0.063,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,15,common_length_ratio,0.99916704690444669,0.9992,
+tabF7_paired_aggregates,core-paired-aggregates.csv,15,absolute_nominal_error_difference,-0.0064999999999999503,$-$0.650,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,16,coverage_difference,0.0054999999999999997,0.550,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,16,coverage_difference_mcse,0.00097651530737433091,0.098,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,16,common_length_ratio,0.97454580639480237,0.9745,
+tabF7_paired_aggregates,core-paired-aggregates.csv,16,absolute_nominal_error_difference,-0.0054999999999999494,$-$0.550,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,2,coverage_difference,0.0036666666666666662,0.367,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,2,coverage_difference_mcse,0.00039012310252007775,0.039,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,2,common_length_ratio,1.0246127914413432,1.0246,
+tabF7_paired_aggregates,core-paired-aggregates.csv,2,absolute_nominal_error_difference,-0.003166666666666651,$-$0.317,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,3,coverage_difference,0.0014999999999999998,0.150,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,3,coverage_difference_mcse,0.00058616348659684182,0.059,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,3,common_length_ratio,0.98484320410642956,0.9848,
+tabF7_paired_aggregates,core-paired-aggregates.csv,3,absolute_nominal_error_difference,-0.0010000000000000009,$-$0.100,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,4,coverage_difference,-0.002875,$-$0.287,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,4,coverage_difference_mcse,0.00070903230545213229,0.071,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,4,common_length_ratio,0.98091335853451755,0.9809,
+tabF7_paired_aggregates,core-paired-aggregates.csv,4,absolute_nominal_error_difference,-0.0028750000000000719,$-$0.288,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,5,coverage_difference,0.007083333333333333,0.708,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,5,coverage_difference_mcse,0.00061868212103771269,0.062,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,5,common_length_ratio,1.0018293039395136,1.0018,
+tabF7_paired_aggregates,core-paired-aggregates.csv,5,absolute_nominal_error_difference,-0.0065833333333333854,$-$0.658,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,6,coverage_difference,0.0052916666666666667,0.529,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,6,coverage_difference_mcse,0.00093560577299270711,0.094,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,6,common_length_ratio,0.98606058924551565,0.9861,
+tabF7_paired_aggregates,core-paired-aggregates.csv,6,absolute_nominal_error_difference,-0.0047916666666667496,$-$0.479,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,7,coverage_difference,0.0044375000000000005,0.444,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,7,coverage_difference_mcse,0.00052543292828679091,0.053,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,7,common_length_ratio,1.0264798428585684,1.0265,
+tabF7_paired_aggregates,core-paired-aggregates.csv,7,absolute_nominal_error_difference,-0.0044374999999999831,$-$0.444,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,8,coverage_difference,0.0015625000000000001,0.156,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,8,coverage_difference_mcse,0.00071505565095207071,0.072,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,8,common_length_ratio,0.97513327209189404,0.9751,
+tabF7_paired_aggregates,core-paired-aggregates.csv,8,absolute_nominal_error_difference,-0.0015625000000000222,$-$0.156,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,9,coverage_difference,-0.008687499999999999,$-$0.869,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,9,coverage_difference_mcse,0.00096709052805818809,0.097,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,9,common_length_ratio,0.96957595584357936,0.9696,
+tabF7_paired_aggregates,core-paired-aggregates.csv,9,absolute_nominal_error_difference,0.001187499999999897,0.119,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,10,coverage_difference,0.0091874999999999995,0.919,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,10,coverage_difference_mcse,0.00083625842438243196,0.084,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,10,common_length_ratio,0.99661593151088146,0.9966,
+tabF7_paired_aggregates,core-paired-aggregates.csv,10,absolute_nominal_error_difference,-0.0091875000000000151,$-$0.919,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,11,coverage_difference,0.0069375000000000001,0.694,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,11,coverage_difference_mcse,0.0013492724664554167,0.135,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,11,common_length_ratio,0.97360382790445887,0.9736,
+tabF7_paired_aggregates,core-paired-aggregates.csv,11,absolute_nominal_error_difference,-0.0069375000000000409,$-$0.694,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,22,coverage_difference,0.0040677083333333329,0.407,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,22,coverage_difference_mcse,0.00021893794679707032,0.022,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,22,common_length_ratio,1.0253527605865671,1.0254,
+tabF7_paired_aggregates,core-paired-aggregates.csv,22,absolute_nominal_error_difference,-0.0040677083333333641,$-$0.407,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,23,coverage_difference,0.0018489583333333333,0.185,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,23,coverage_difference_mcse,0.0003135621436741773,0.031,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,23,common_length_ratio,0.97914183923389386,0.9791,
+tabF7_paired_aggregates,core-paired-aggregates.csv,23,absolute_nominal_error_difference,-0.0018489583333334281,$-$0.185,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,24,coverage_difference,-0.0049010416666666664,$-$0.490,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,24,coverage_difference_mcse,0.00039140663580487859,0.039,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,24,common_length_ratio,0.97438775410426115,0.9744,
+tabF7_paired_aggregates,core-paired-aggregates.csv,24,absolute_nominal_error_difference,-0.00034895833333337123,$-$0.035,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,25,coverage_difference,0.0071093749999999994,0.711,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,25,coverage_difference_mcse,0.00034393671670470311,0.034,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,25,common_length_ratio,0.99926028183404902,0.9993,
+tabF7_paired_aggregates,core-paired-aggregates.csv,25,absolute_nominal_error_difference,-0.0071093750000000844,$-$0.711,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,26,coverage_difference,0.0055885416666666661,0.559,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,26,coverage_difference_mcse,0.00053688047649803558,0.054,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,26,common_length_ratio,0.97875356281942716,0.9788,
+tabF7_paired_aggregates,core-paired-aggregates.csv,26,absolute_nominal_error_difference,-0.0055885416666666687,$-$0.559,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,42,coverage_difference,0.0092500000000000013,0.925,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,42,coverage_difference_mcse,0.001513146905220504,0.151,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,42,common_length_ratio,1.0250150949734376,1.0250,
+tabF7_paired_aggregates,core-paired-aggregates.csv,42,absolute_nominal_error_difference,-0.0092500000000000915,$-$0.925,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,43,coverage_difference,0.0022500000000000003,0.225,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,43,coverage_difference_mcse,0.0015609891394711155,0.156,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,43,common_length_ratio,0.98267947886664564,0.9827,
+tabF7_paired_aggregates,core-paired-aggregates.csv,43,absolute_nominal_error_difference,-0.0022500000000000853,$-$0.225,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,44,coverage_difference,-0.012500000000000001,$-$1.250,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,44,coverage_difference_mcse,0.0022271854834271872,0.223,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,44,common_length_ratio,0.97660932171043757,0.9766,
+tabF7_paired_aggregates,core-paired-aggregates.csv,44,absolute_nominal_error_difference,-0.0025000000000001688,$-$0.250,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,45,coverage_difference,0.48074999999999996,48.075,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,45,coverage_difference_mcse,0.0028628336763300037,0.286,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,45,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,45,absolute_nominal_error_difference,-0.48075000000000007,$-$48.075,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,46,coverage_difference,0.47699999999999998,47.700,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,46,coverage_difference_mcse,0.003222994546524003,0.322,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,46,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,46,absolute_nominal_error_difference,-0.47700000000000004,$-$47.700,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,37,coverage_difference,0.0035000000000000001,0.350,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,37,coverage_difference_mcse,0.00093236776801185791,0.093,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,37,common_length_ratio,1.0322748612183954,1.0323,
+tabF7_paired_aggregates,core-paired-aggregates.csv,37,absolute_nominal_error_difference,-0.0035000000000000031,$-$0.350,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,38,coverage_difference,-0.00125,$-$0.125,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,38,coverage_difference_mcse,0.0010306550707862784,0.103,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,38,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,38,absolute_nominal_error_difference,0.0012499999999999734,0.125,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,39,coverage_difference,-0.0072500000000000004,$-$0.725,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,39,coverage_difference_mcse,0.0018474104071933512,0.185,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,39,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,39,absolute_nominal_error_difference,0.0072499999999999787,0.725,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,40,coverage_difference,0.00050000000000000001,0.050,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,40,coverage_difference_mcse,0.0017324478889259331,0.173,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,40,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,40,absolute_nominal_error_difference,-0.00050000000000000044,$-$0.050,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,41,coverage_difference,-0.00125,$-$0.125,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,41,coverage_difference_mcse,0.0021068787860504825,0.211,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,41,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,41,absolute_nominal_error_difference,0.0012499999999999734,0.125,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,27,coverage_difference,0.0060000000000000001,0.600,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,27,coverage_difference_mcse,0.0012212680900907616,0.122,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,27,common_length_ratio,1.0248293448348635,1.0248,
+tabF7_paired_aggregates,core-paired-aggregates.csv,27,absolute_nominal_error_difference,-0.0060000000000000053,$-$0.600,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,28,coverage_difference,0,0.000,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,28,coverage_difference_mcse,0.0014559566974853601,0.146,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,28,common_length_ratio,0.97384221478098942,0.9738,
+tabF7_paired_aggregates,core-paired-aggregates.csv,28,absolute_nominal_error_difference,0,0.000,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,29,coverage_difference,-0.013250000000000001,$-$1.325,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,29,coverage_difference_mcse,0.0022122761656078243,0.221,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,29,common_length_ratio,0.96795840451394066,0.9680,
+tabF7_paired_aggregates,core-paired-aggregates.csv,29,absolute_nominal_error_difference,-0.004750000000000143,$-$0.475,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,30,coverage_difference,0.47599999999999998,47.600,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,30,coverage_difference_mcse,0.0028920895717535313,0.289,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,30,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,30,absolute_nominal_error_difference,-0.47599999999999998,$-$47.600,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,31,coverage_difference,0.47349999999999998,47.350,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,31,coverage_difference_mcse,0.0031598049280915736,0.316,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,31,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,31,absolute_nominal_error_difference,-0.47349999999999998,$-$47.350,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,32,coverage_difference,0.0035000000000000001,0.350,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,32,coverage_difference_mcse,0.00065993532434334662,0.066,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,32,common_length_ratio,1.0227453103174209,1.0227,
+tabF7_paired_aggregates,core-paired-aggregates.csv,32,absolute_nominal_error_difference,-0.0034999999999999476,$-$0.350,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,33,coverage_difference,0.00025000000000000001,0.025,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,33,coverage_difference_mcse,0.0011040833868248047,0.110,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,33,common_length_ratio,0.95514032902515622,0.9551,
+tabF7_paired_aggregates,core-paired-aggregates.csv,33,absolute_nominal_error_difference,-0.00024999999999997247,$-$0.025,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,34,coverage_difference,-0.0056249999999999998,$-$0.562,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,34,coverage_difference_mcse,0.0012904140892600639,0.129,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,34,common_length_ratio,0.84330178914539089,0.8433,
+tabF7_paired_aggregates,core-paired-aggregates.csv,34,absolute_nominal_error_difference,0.0056249999999999911,0.562,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,35,coverage_difference,0.23050000000000001,23.050,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,35,coverage_difference_mcse,0.0018574823674459703,0.186,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,35,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,35,absolute_nominal_error_difference,-0.23050000000000004,$-$23.050,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,36,coverage_difference,0.229125,22.912,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,36,coverage_difference_mcse,0.0020153569520861957,0.202,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,36,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,36,absolute_nominal_error_difference,-0.22912500000000002,$-$22.913,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,47,coverage_difference,0.0055624999999999997,0.556,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,47,coverage_difference_mcse,0.00056380036314926548,0.056,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,47,common_length_ratio,1.0247018581372271,1.0247,
+tabF7_paired_aggregates,core-paired-aggregates.csv,47,absolute_nominal_error_difference,-0.0055625000000000258,$-$0.556,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,48,coverage_difference,0.00031250000000000001,0.031,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,48,coverage_difference_mcse,0.00065372715058057904,0.065,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,48,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,48,absolute_nominal_error_difference,-0.00031250000000004885,$-$0.031,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,49,coverage_difference,-0.0096562499999999999,$-$0.966,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,49,coverage_difference_mcse,0.00096606853874584237,0.097,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,49,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,49,absolute_nominal_error_difference,0.0096562499999999218,0.966,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,50,coverage_difference,0.29693749999999997,29.694,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,50,coverage_difference_mcse,0.0011992605842401209,0.120,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,50,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,50,absolute_nominal_error_difference,-0.29693750000000008,$-$29.694,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,51,coverage_difference,0.29459374999999999,29.459,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,51,coverage_difference_mcse,0.0013433322116556596,0.134,x100
+tabF7_paired_aggregates,core-paired-aggregates.csv,51,common_length_ratio,NA,--,
+tabF7_paired_aggregates,core-paired-aggregates.csv,51,absolute_nominal_error_difference,-0.29459374999999999,$-$29.459,x100
+tabF8_matched,B-all-method-cells.csv,3,coverage,0.95025000000000004,.9503,
+tabF8_matched,B-all-method-cells.csv,2,coverage,0.94550000000000001,.9455,
+tabF8_matched,B-all-method-cells.csv,4,coverage,0.94699999999999995,.9470,
+tabF8_matched,B-all-method-cells.csv,5,coverage,0.95574999999999999,.9557,
+tabF8_matched,B-all-method-cells.csv,6,coverage,0.9405,.9405,
+tabF8_matched,B-all-method-cells.csv,7,coverage,0.9375,.9375,
+tabF8_matched,B-calibrated-paired-contrasts.csv,2,coverage_difference,0.0047499999999999999,0.475,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,2,coverage_difference_mcse,0.001087269476132036,0.109,x100
+tabF8_matched,B-all-method-cells.csv,11,coverage,0.94350000000000001,.9435,
+tabF8_matched,B-all-method-cells.csv,10,coverage,0.93874999999999997,.9387,
+tabF8_matched,B-all-method-cells.csv,12,coverage,0.9415,.9415,
+tabF8_matched,B-all-method-cells.csv,13,coverage,0.94725000000000004,.9473,
+tabF8_matched,B-all-method-cells.csv,14,coverage,0.94074999999999998,.9407,
+tabF8_matched,B-all-method-cells.csv,15,coverage,0.93825000000000003,.9383,
+tabF8_matched,B-calibrated-paired-contrasts.csv,7,coverage_difference,0.0047499999999999999,0.475,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,7,coverage_difference_mcse,0.001087269476132036,0.109,x100
+tabF8_matched,B-all-method-cells.csv,19,coverage,0.94674999999999998,.9467,
+tabF8_matched,B-all-method-cells.csv,18,coverage,0.94474999999999998,.9447,
+tabF8_matched,B-all-method-cells.csv,20,coverage,0.94499999999999995,.9450,
+tabF8_matched,B-all-method-cells.csv,21,coverage,0.94599999999999995,.9460,
+tabF8_matched,B-all-method-cells.csv,22,coverage,0.94399999999999995,.9440,
+tabF8_matched,B-all-method-cells.csv,23,coverage,0.94299999999999995,.9430,
+tabF8_matched,B-calibrated-paired-contrasts.csv,12,coverage_difference,0.002,0.200,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,12,coverage_difference_mcse,0.00070648763697272066,0.071,x100
+tabF8_matched,B-all-method-cells.csv,27,coverage,0.95025000000000004,.9503,
+tabF8_matched,B-all-method-cells.csv,26,coverage,0.94674999999999998,.9467,
+tabF8_matched,B-all-method-cells.csv,28,coverage,0.94650000000000001,.9465,
+tabF8_matched,B-all-method-cells.csv,29,coverage,0.95150000000000001,.9515,
+tabF8_matched,B-all-method-cells.csv,30,coverage,0.94350000000000001,.9435,
+tabF8_matched,B-all-method-cells.csv,31,coverage,0.94550000000000001,.9455,
+tabF8_matched,B-calibrated-paired-contrasts.csv,17,coverage_difference,0.0035000000000000001,0.350,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,17,coverage_difference_mcse,0.00093389268060346266,0.093,x100
+tabF8_matched,B-all-method-cells.csv,35,coverage,0.94850000000000001,.9485,
+tabF8_matched,B-all-method-cells.csv,34,coverage,0.94499999999999995,.9450,
+tabF8_matched,B-all-method-cells.csv,36,coverage,0.94950000000000001,.9495,
+tabF8_matched,B-all-method-cells.csv,37,coverage,0.95125000000000004,.9513,
+tabF8_matched,B-all-method-cells.csv,38,coverage,0.94850000000000001,.9485,
+tabF8_matched,B-all-method-cells.csv,39,coverage,0.94899999999999995,.9490,
+tabF8_matched,B-calibrated-paired-contrasts.csv,22,coverage_difference,0.0035000000000000001,0.350,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,22,coverage_difference_mcse,0.00093389268060346266,0.093,x100
+tabF8_matched,B-all-method-cells.csv,43,coverage,0.94574999999999998,.9457,
+tabF8_matched,B-all-method-cells.csv,42,coverage,0.9375,.9375,
+tabF8_matched,B-all-method-cells.csv,44,coverage,0.94550000000000001,.9455,
+tabF8_matched,B-all-method-cells.csv,45,coverage,0.95225000000000004,.9523,
+tabF8_matched,B-all-method-cells.csv,46,coverage,0.93625000000000003,.9363,
+tabF8_matched,B-all-method-cells.csv,47,coverage,0.9365,.9365,
+tabF8_matched,B-calibrated-paired-contrasts.csv,27,coverage_difference,0.0082500000000000004,0.825,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,27,coverage_difference_mcse,0.0014303831213938775,0.143,x100
+tabF8_matched,B-all-method-cells.csv,51,coverage,0.95174999999999998,.9517,
+tabF8_matched,B-all-method-cells.csv,50,coverage,0.94574999999999998,.9457,
+tabF8_matched,B-all-method-cells.csv,52,coverage,0.94799999999999995,.9480,
+tabF8_matched,B-all-method-cells.csv,53,coverage,0.95050000000000001,.9505,
+tabF8_matched,B-all-method-cells.csv,54,coverage,0.94499999999999995,.9450,
+tabF8_matched,B-all-method-cells.csv,55,coverage,0.94325000000000003,.9433,
+tabF8_matched,B-calibrated-paired-contrasts.csv,32,coverage_difference,0.0060000000000000001,0.600,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,32,coverage_difference_mcse,0.0012212177705924537,0.122,x100
+tabF8_matched,B-all-method-cells.csv,59,coverage,0.95250000000000001,.9525,
+tabF8_matched,B-all-method-cells.csv,58,coverage,0.95050000000000001,.9505,
+tabF8_matched,B-all-method-cells.csv,60,coverage,0.95150000000000001,.9515,
+tabF8_matched,B-all-method-cells.csv,61,coverage,0.95050000000000001,.9505,
+tabF8_matched,B-all-method-cells.csv,62,coverage,0.95099999999999996,.9510,
+tabF8_matched,B-all-method-cells.csv,63,coverage,0.94725000000000004,.9473,
+tabF8_matched,B-calibrated-paired-contrasts.csv,37,coverage_difference,0.002,0.200,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,37,coverage_difference_mcse,0.00070648763697272066,0.071,x100
+tabF8_matched,B-all-method-cells.csv,67,coverage,0.94925000000000004,.9493,
+tabF8_matched,B-all-method-cells.csv,66,coverage,0.94625000000000004,.9463,
+tabF8_matched,B-all-method-cells.csv,68,coverage,0.94925000000000004,.9493,
+tabF8_matched,B-all-method-cells.csv,69,coverage,0.95599999999999996,.9560,
+tabF8_matched,B-all-method-cells.csv,70,coverage,0.9405,.9405,
+tabF8_matched,B-all-method-cells.csv,71,coverage,0.94750000000000001,.9475,
+tabF8_matched,B-calibrated-paired-contrasts.csv,42,coverage_difference,0.0030000000000000001,0.300,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,42,coverage_difference_mcse,0.00086483350088098552,0.086,x100
+tabF8_matched,B-all-method-cells.csv,75,coverage,0.94450000000000001,.9445,
+tabF8_matched,B-all-method-cells.csv,74,coverage,0.94174999999999998,.9417,
+tabF8_matched,B-all-method-cells.csv,76,coverage,0.94325000000000003,.9433,
+tabF8_matched,B-all-method-cells.csv,77,coverage,0.94625000000000004,.9463,
+tabF8_matched,B-all-method-cells.csv,78,coverage,0.9415,.9415,
+tabF8_matched,B-all-method-cells.csv,79,coverage,0.94074999999999998,.9407,
+tabF8_matched,B-calibrated-paired-contrasts.csv,47,coverage_difference,0.0027499999999999998,0.275,x100
+tabF8_matched,B-calibrated-paired-contrasts.csv,47,coverage_difference_mcse,0.00082811884425186891,0.083,x100
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,2,sample_exact_tie_proportion,0.43175000000000002,.432,
+tabF9_ties,C-all-method-cells.csv,3,coverage,0.94350000000000001,.9435,
+tabF9_ties,C-all-method-cells.csv,2,coverage,0.93999999999999995,.9400,
+tabF9_ties,C-all-method-cells.csv,4,coverage,0.94125000000000003,.9413,
+tabF9_ties,C-all-method-cells.csv,5,coverage,0.94774999999999998,.9477,
+tabF9_ties,C-all-method-cells.csv,6,coverage,0.9385,.9385,
+tabF9_ties,C-all-method-cells.csv,7,coverage,0.9405,.9405,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,3,sample_exact_tie_proportion,0.43075000000000002,.431,
+tabF9_ties,C-all-method-cells.csv,11,coverage,0.94725000000000004,.9473,
+tabF9_ties,C-all-method-cells.csv,10,coverage,0.93974999999999997,.9397,
+tabF9_ties,C-all-method-cells.csv,12,coverage,0.94474999999999998,.9447,
+tabF9_ties,C-all-method-cells.csv,13,coverage,0.95299999999999996,.9530,
+tabF9_ties,C-all-method-cells.csv,14,coverage,0.93999999999999995,.9400,
+tabF9_ties,C-all-method-cells.csv,15,coverage,0.94025000000000003,.9403,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,4,sample_exact_tie_proportion,0.47075,.471,
+tabF9_ties,C-all-method-cells.csv,19,coverage,0.94899999999999995,.9490,
+tabF9_ties,C-all-method-cells.csv,18,coverage,0.94225000000000003,.9423,
+tabF9_ties,C-all-method-cells.csv,20,coverage,0.94850000000000001,.9485,
+tabF9_ties,C-all-method-cells.csv,21,coverage,0.95250000000000001,.9525,
+tabF9_ties,C-all-method-cells.csv,22,coverage,0.94299999999999995,.9430,
+tabF9_ties,C-all-method-cells.csv,23,coverage,0.94399999999999995,.9440,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,5,sample_exact_tie_proportion,0.071249999999999994,.071,
+tabF9_ties,C-all-method-cells.csv,27,coverage,0.95099999999999996,.9510,
+tabF9_ties,C-all-method-cells.csv,26,coverage,0.94774999999999998,.9477,
+tabF9_ties,C-all-method-cells.csv,28,coverage,0.94925000000000004,.9493,
+tabF9_ties,C-all-method-cells.csv,29,coverage,0.95174999999999998,.9517,
+tabF9_ties,C-all-method-cells.csv,30,coverage,0.94899999999999995,.9490,
+tabF9_ties,C-all-method-cells.csv,31,coverage,0.95074999999999998,.9507,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,6,sample_exact_tie_proportion,0.061499999999999999,.061,
+tabF9_ties,C-all-method-cells.csv,35,coverage,0.95699999999999996,.9570,
+tabF9_ties,C-all-method-cells.csv,34,coverage,0.95499999999999996,.9550,
+tabF9_ties,C-all-method-cells.csv,36,coverage,0.95350000000000001,.9535,
+tabF9_ties,C-all-method-cells.csv,37,coverage,0.95650000000000002,.9565,
+tabF9_ties,C-all-method-cells.csv,38,coverage,0.95425000000000004,.9543,
+tabF9_ties,C-all-method-cells.csv,39,coverage,0.95325000000000004,.9533,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,7,sample_exact_tie_proportion,0.051749999999999997,.052,
+tabF9_ties,C-all-method-cells.csv,43,coverage,0.95050000000000001,.9505,
+tabF9_ties,C-all-method-cells.csv,42,coverage,0.94750000000000001,.9475,
+tabF9_ties,C-all-method-cells.csv,44,coverage,0.94825000000000004,.9483,
+tabF9_ties,C-all-method-cells.csv,45,coverage,0.94899999999999995,.9490,
+tabF9_ties,C-all-method-cells.csv,46,coverage,0.94650000000000001,.9465,
+tabF9_ties,C-all-method-cells.csv,47,coverage,0.94550000000000001,.9455,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,8,sample_exact_tie_proportion,0.32874999999999999,.329,
+tabF9_ties,C-all-method-cells.csv,51,coverage,0.94850000000000001,.9485,
+tabF9_ties,C-all-method-cells.csv,50,coverage,0.94425000000000003,.9443,
+tabF9_ties,C-all-method-cells.csv,52,coverage,0.94825000000000004,.9483,
+tabF9_ties,C-all-method-cells.csv,53,coverage,0.95199999999999996,.9520,
+tabF9_ties,C-all-method-cells.csv,54,coverage,0.94525000000000003,.9453,
+tabF9_ties,C-all-method-cells.csv,55,coverage,0.94650000000000001,.9465,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,9,sample_exact_tie_proportion,0.31424999999999997,.314,
+tabF9_ties,C-all-method-cells.csv,59,coverage,0.94699999999999995,.9470,
+tabF9_ties,C-all-method-cells.csv,58,coverage,0.94174999999999998,.9417,
+tabF9_ties,C-all-method-cells.csv,60,coverage,0.94399999999999995,.9440,
+tabF9_ties,C-all-method-cells.csv,61,coverage,0.94974999999999998,.9497,
+tabF9_ties,C-all-method-cells.csv,62,coverage,0.93974999999999997,.9397,
+tabF9_ties,C-all-method-cells.csv,63,coverage,0.9375,.9375,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,10,sample_exact_tie_proportion,0.31075000000000003,.311,
+tabF9_ties,C-all-method-cells.csv,67,coverage,0.94674999999999998,.9467,
+tabF9_ties,C-all-method-cells.csv,66,coverage,0.93874999999999997,.9387,
+tabF9_ties,C-all-method-cells.csv,68,coverage,0.94199999999999995,.9420,
+tabF9_ties,C-all-method-cells.csv,69,coverage,0.94799999999999995,.9480,
+tabF9_ties,C-all-method-cells.csv,70,coverage,0.94099999999999995,.9410,
+tabF9_ties,C-all-method-cells.csv,71,coverage,0.94174999999999998,.9417,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,11,sample_exact_tie_proportion,0.035000000000000003,.035,
+tabF9_ties,C-all-method-cells.csv,75,coverage,0.95350000000000001,.9535,
+tabF9_ties,C-all-method-cells.csv,74,coverage,0.94950000000000001,.9495,
+tabF9_ties,C-all-method-cells.csv,76,coverage,0.94750000000000001,.9475,
+tabF9_ties,C-all-method-cells.csv,77,coverage,0.94850000000000001,.9485,
+tabF9_ties,C-all-method-cells.csv,78,coverage,0.94774999999999998,.9477,
+tabF9_ties,C-all-method-cells.csv,79,coverage,0.94850000000000001,.9485,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,12,sample_exact_tie_proportion,0.033000000000000002,.033,
+tabF9_ties,C-all-method-cells.csv,83,coverage,0.94999999999999996,.9500,
+tabF9_ties,C-all-method-cells.csv,82,coverage,0.94774999999999998,.9477,
+tabF9_ties,C-all-method-cells.csv,84,coverage,0.94925000000000004,.9493,
+tabF9_ties,C-all-method-cells.csv,85,coverage,0.94974999999999998,.9497,
+tabF9_ties,C-all-method-cells.csv,86,coverage,0.94850000000000001,.9485,
+tabF9_ties,C-all-method-cells.csv,87,coverage,0.95125000000000004,.9513,
+tabF9_ties,C-sample-exact-tie-diagnostics.csv,13,sample_exact_tie_proportion,0.017000000000000001,.017,
+tabF9_ties,C-all-method-cells.csv,91,coverage,0.94899999999999995,.9490,
+tabF9_ties,C-all-method-cells.csv,90,coverage,0.94625000000000004,.9463,
+tabF9_ties,C-all-method-cells.csv,92,coverage,0.94725000000000004,.9473,
+tabF9_ties,C-all-method-cells.csv,93,coverage,0.94750000000000001,.9475,
+tabF9_ties,C-all-method-cells.csv,94,coverage,0.94599999999999995,.9460,
+tabF9_ties,C-all-method-cells.csv,95,coverage,0.94674999999999998,.9467,
+tabF10_draws,draw-sensitivity.csv,14,coverage,0.94599999999999995,.9460,
+tabF10_draws,draw-sensitivity.csv,14,coverage_mcse,0.010107818755794947,.0101,
+tabF10_draws,draw-sensitivity.csv,14,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,14,defined_length_mean,0.64498044178312908,0.6450,
+tabF10_draws,draw-sensitivity.csv,18,coverage,0.94599999999999995,.9460,
+tabF10_draws,draw-sensitivity.csv,18,coverage_mcse,0.010107818755794947,.0101,
+tabF10_draws,draw-sensitivity.csv,18,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,18,defined_length_mean,0.64498315003381035,0.6450,
+tabF10_draws,draw-sensitivity.csv,22,coverage,0.94399999999999995,.9440,
+tabF10_draws,draw-sensitivity.csv,22,coverage_mcse,0.010282412168358165,.0103,
+tabF10_draws,draw-sensitivity.csv,22,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,22,defined_length_mean,0.64473732053668031,0.6447,
+tabF10_draws,draw-sensitivity.csv,15,coverage,0.94999999999999996,.9500,
+tabF10_draws,draw-sensitivity.csv,15,coverage_mcse,0.0097467943448089692,.0097,
+tabF10_draws,draw-sensitivity.csv,15,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,15,defined_length_mean,0.66579709603025883,0.6658,
+tabF10_draws,draw-sensitivity.csv,19,coverage,0.95199999999999996,.9520,
+tabF10_draws,draw-sensitivity.csv,19,coverage_mcse,0.0095599163176253842,.0096,
+tabF10_draws,draw-sensitivity.csv,19,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,19,defined_length_mean,0.66579989168935494,0.6658,
+tabF10_draws,draw-sensitivity.csv,23,coverage,0.95199999999999996,.9520,
+tabF10_draws,draw-sensitivity.csv,23,coverage_mcse,0.0095599163176253842,.0096,
+tabF10_draws,draw-sensitivity.csv,23,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,23,defined_length_mean,0.66554612807932156,0.6655,
+tabF10_draws,draw-sensitivity.csv,16,coverage,0.94999999999999996,.9500,
+tabF10_draws,draw-sensitivity.csv,16,coverage_mcse,0.0097467943448089692,.0097,
+tabF10_draws,draw-sensitivity.csv,16,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,16,defined_length_mean,0.69150996628974604,0.6915,
+tabF10_draws,draw-sensitivity.csv,20,coverage,0.94799999999999995,.9480,
+tabF10_draws,draw-sensitivity.csv,20,coverage_mcse,0.009929350431926557,.0099,
+tabF10_draws,draw-sensitivity.csv,20,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,20,defined_length_mean,0.69113462984346996,0.6911,
+tabF10_draws,draw-sensitivity.csv,24,coverage,0.94999999999999996,.9500,
+tabF10_draws,draw-sensitivity.csv,24,coverage_mcse,0.0097467943448089692,.0097,
+tabF10_draws,draw-sensitivity.csv,24,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,24,defined_length_mean,0.69163251860297981,0.6916,
+tabF10_draws,draw-sensitivity.csv,17,coverage,0.95999999999999996,.9600,
+tabF10_draws,draw-sensitivity.csv,17,coverage_mcse,0.0087635609200826612,.0088,
+tabF10_draws,draw-sensitivity.csv,17,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,17,defined_length_mean,0.69472364978484991,0.6947,
+tabF10_draws,draw-sensitivity.csv,21,coverage,0.96399999999999997,.9640,
+tabF10_draws,draw-sensitivity.csv,21,coverage_mcse,0.008331146379700699,.0083,
+tabF10_draws,draw-sensitivity.csv,21,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,21,defined_length_mean,0.69362714377141133,0.6936,
+tabF10_draws,draw-sensitivity.csv,25,coverage,0.96399999999999997,.9640,
+tabF10_draws,draw-sensitivity.csv,25,coverage_mcse,0.008331146379700699,.0083,
+tabF10_draws,draw-sensitivity.csv,25,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,25,defined_length_mean,0.69392223956767152,0.6939,
+tabF10_draws,draw-sensitivity.csv,26,coverage,0.95399999999999996,.9540,
+tabF10_draws,draw-sensitivity.csv,26,coverage_mcse,0.0093684577172552831,.0094,
+tabF10_draws,draw-sensitivity.csv,26,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,26,defined_length_mean,0.097527506884447987,0.0975,
+tabF10_draws,draw-sensitivity.csv,30,coverage,0.95199999999999996,.9520,
+tabF10_draws,draw-sensitivity.csv,30,coverage_mcse,0.0095599163176253842,.0096,
+tabF10_draws,draw-sensitivity.csv,30,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,30,defined_length_mean,0.09756652268882518,0.0976,
+tabF10_draws,draw-sensitivity.csv,34,coverage,0.95199999999999996,.9520,
+tabF10_draws,draw-sensitivity.csv,34,coverage_mcse,0.0095599163176253842,.0096,
+tabF10_draws,draw-sensitivity.csv,34,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,34,defined_length_mean,0.097530064981854542,0.0975,
+tabF10_draws,draw-sensitivity.csv,27,coverage,0.95399999999999996,.9540,
+tabF10_draws,draw-sensitivity.csv,27,coverage_mcse,0.0093684577172552831,.0094,
+tabF10_draws,draw-sensitivity.csv,27,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,27,defined_length_mean,0.099251565921203252,0.0993,
+tabF10_draws,draw-sensitivity.csv,31,coverage,0.95399999999999996,.9540,
+tabF10_draws,draw-sensitivity.csv,31,coverage_mcse,0.0093684577172552831,.0094,
+tabF10_draws,draw-sensitivity.csv,31,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,31,defined_length_mean,0.099291271434076664,0.0993,
+tabF10_draws,draw-sensitivity.csv,35,coverage,0.95399999999999996,.9540,
+tabF10_draws,draw-sensitivity.csv,35,coverage_mcse,0.0093684577172552831,.0094,
+tabF10_draws,draw-sensitivity.csv,35,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,35,defined_length_mean,0.099254169239810383,0.0993,
+tabF10_draws,draw-sensitivity.csv,28,coverage,0.95399999999999996,.9540,
+tabF10_draws,draw-sensitivity.csv,28,coverage_mcse,0.0093684577172552831,.0094,
+tabF10_draws,draw-sensitivity.csv,28,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,28,defined_length_mean,0.098466822371691409,0.0985,
+tabF10_draws,draw-sensitivity.csv,32,coverage,0.95799999999999996,.9580,
+tabF10_draws,draw-sensitivity.csv,32,coverage_mcse,0.0089706187077592398,.0090,
+tabF10_draws,draw-sensitivity.csv,32,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,32,defined_length_mean,0.098486213808288134,0.0985,
+tabF10_draws,draw-sensitivity.csv,36,coverage,0.95599999999999996,.9560,
+tabF10_draws,draw-sensitivity.csv,36,coverage_mcse,0.0091721317042441162,.0092,
+tabF10_draws,draw-sensitivity.csv,36,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,36,defined_length_mean,0.098493635290922449,0.0985,
+tabF10_draws,draw-sensitivity.csv,29,coverage,0.96199999999999997,.9620,
+tabF10_draws,draw-sensitivity.csv,29,coverage_mcse,0.0085505555375074947,.0086,
+tabF10_draws,draw-sensitivity.csv,29,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,29,defined_length_mean,0.098556283418717291,0.0986,
+tabF10_draws,draw-sensitivity.csv,33,coverage,0.96199999999999997,.9620,
+tabF10_draws,draw-sensitivity.csv,33,coverage_mcse,0.0085505555375074947,.0086,
+tabF10_draws,draw-sensitivity.csv,33,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,33,defined_length_mean,0.098392960167116669,0.0984,
+tabF10_draws,draw-sensitivity.csv,37,coverage,0.95799999999999996,.9580,
+tabF10_draws,draw-sensitivity.csv,37,coverage_mcse,0.0089706187077592398,.0090,
+tabF10_draws,draw-sensitivity.csv,37,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,37,defined_length_mean,0.098392811597168575,0.0984,
+tabF10_draws,draw-sensitivity.csv,38,coverage,0.93400000000000005,.9340,
+tabF10_draws,draw-sensitivity.csv,38,coverage_mcse,0.011103512957618409,.0111,
+tabF10_draws,draw-sensitivity.csv,38,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,38,defined_length_mean,0.17328258129225077,0.1733,
+tabF10_draws,draw-sensitivity.csv,42,coverage,0.92400000000000004,.9240,
+tabF10_draws,draw-sensitivity.csv,42,coverage_mcse,0.01185107590052481,.0119,
+tabF10_draws,draw-sensitivity.csv,42,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,42,defined_length_mean,0.17337711427522751,0.1734,
+tabF10_draws,draw-sensitivity.csv,46,coverage,0.93000000000000005,.9300,
+tabF10_draws,draw-sensitivity.csv,46,coverage_mcse,0.011410521460476728,.0114,
+tabF10_draws,draw-sensitivity.csv,46,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,46,defined_length_mean,0.17338575630043193,0.1734,
+tabF10_draws,draw-sensitivity.csv,39,coverage,0.93799999999999994,.9380,
+tabF10_draws,draw-sensitivity.csv,39,coverage_mcse,0.010784804124322337,.0108,
+tabF10_draws,draw-sensitivity.csv,39,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,39,defined_length_mean,0.17761464582455702,0.1776,
+tabF10_draws,draw-sensitivity.csv,43,coverage,0.93799999999999994,.9380,
+tabF10_draws,draw-sensitivity.csv,43,coverage_mcse,0.010784804124322337,.0108,
+tabF10_draws,draw-sensitivity.csv,43,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,43,defined_length_mean,0.17771154213210821,0.1777,
+tabF10_draws,draw-sensitivity.csv,47,coverage,0.93799999999999994,.9380,
+tabF10_draws,draw-sensitivity.csv,47,coverage_mcse,0.010784804124322337,.0108,
+tabF10_draws,draw-sensitivity.csv,47,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,47,defined_length_mean,0.17772040020794269,0.1777,
+tabF10_draws,draw-sensitivity.csv,40,coverage,0.93200000000000005,.9320,
+tabF10_draws,draw-sensitivity.csv,40,coverage_mcse,0.011258419071965651,.0113,
+tabF10_draws,draw-sensitivity.csv,40,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,40,defined_length_mean,0.17731457980090723,0.1773,
+tabF10_draws,draw-sensitivity.csv,44,coverage,0.93000000000000005,.9300,
+tabF10_draws,draw-sensitivity.csv,44,coverage_mcse,0.011410521460476728,.0114,
+tabF10_draws,draw-sensitivity.csv,44,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,44,defined_length_mean,0.17713711268205382,0.1771,
+tabF10_draws,draw-sensitivity.csv,48,coverage,0.93000000000000005,.9300,
+tabF10_draws,draw-sensitivity.csv,48,coverage_mcse,0.011410521460476728,.0114,
+tabF10_draws,draw-sensitivity.csv,48,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,48,defined_length_mean,0.17711416495919155,0.1771,
+tabF10_draws,draw-sensitivity.csv,41,coverage,0.94599999999999995,.9460,
+tabF10_draws,draw-sensitivity.csv,41,coverage_mcse,0.010107818755794947,.0101,
+tabF10_draws,draw-sensitivity.csv,41,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,41,defined_length_mean,0.17757675636987819,0.1776,
+tabF10_draws,draw-sensitivity.csv,45,coverage,0.94599999999999995,.9460,
+tabF10_draws,draw-sensitivity.csv,45,coverage_mcse,0.010107818755794947,.0101,
+tabF10_draws,draw-sensitivity.csv,45,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,45,defined_length_mean,0.17712867732708357,0.1771,
+tabF10_draws,draw-sensitivity.csv,49,coverage,0.94799999999999995,.9480,
+tabF10_draws,draw-sensitivity.csv,49,coverage_mcse,0.009929350431926557,.0099,
+tabF10_draws,draw-sensitivity.csv,49,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,49,defined_length_mean,0.1770986865343423,0.1771,
+tabF10_draws,draw-sensitivity.csv,2,coverage,0.92800000000000005,.9280,
+tabF10_draws,draw-sensitivity.csv,2,coverage_mcse,0.0115599307956406,.0116,
+tabF10_draws,draw-sensitivity.csv,2,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,2,defined_length_mean,1.2023957852587561,1.2024,
+tabF10_draws,draw-sensitivity.csv,6,coverage,0.92800000000000005,.9280,
+tabF10_draws,draw-sensitivity.csv,6,coverage_mcse,0.0115599307956406,.0116,
+tabF10_draws,draw-sensitivity.csv,6,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,6,defined_length_mean,1.2024735428001097,1.2025,
+tabF10_draws,draw-sensitivity.csv,10,coverage,0.93000000000000005,.9300,
+tabF10_draws,draw-sensitivity.csv,10,coverage_mcse,0.011410521460476728,.0114,
+tabF10_draws,draw-sensitivity.csv,10,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,10,defined_length_mean,1.2021463800631773,1.2021,
+tabF10_draws,draw-sensitivity.csv,3,coverage,0.92800000000000005,.9280,
+tabF10_draws,draw-sensitivity.csv,3,coverage_mcse,0.0115599307956406,.0116,
+tabF10_draws,draw-sensitivity.csv,3,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,3,defined_length_mean,1.2298365892018961,1.2298,
+tabF10_draws,draw-sensitivity.csv,7,coverage,0.92800000000000005,.9280,
+tabF10_draws,draw-sensitivity.csv,7,coverage_mcse,0.0115599307956406,.0116,
+tabF10_draws,draw-sensitivity.csv,7,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,7,defined_length_mean,1.2299161213082253,1.2299,
+tabF10_draws,draw-sensitivity.csv,11,coverage,0.93000000000000005,.9300,
+tabF10_draws,draw-sensitivity.csv,11,coverage_mcse,0.011410521460476728,.0114,
+tabF10_draws,draw-sensitivity.csv,11,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,11,defined_length_mean,1.2295814921375012,1.2296,
+tabF10_draws,draw-sensitivity.csv,4,coverage,0.92800000000000005,.9280,
+tabF10_draws,draw-sensitivity.csv,4,coverage_mcse,0.0115599307956406,.0116,
+tabF10_draws,draw-sensitivity.csv,4,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,4,defined_length_mean,1.2983258834305196,1.2983,
+tabF10_draws,draw-sensitivity.csv,8,coverage,0.93200000000000005,.9320,
+tabF10_draws,draw-sensitivity.csv,8,coverage_mcse,0.011258419071965651,.0113,
+tabF10_draws,draw-sensitivity.csv,8,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,8,defined_length_mean,1.2980585534807301,1.2981,
+tabF10_draws,draw-sensitivity.csv,12,coverage,0.93000000000000005,.9300,
+tabF10_draws,draw-sensitivity.csv,12,coverage_mcse,0.011410521460476728,.0114,
+tabF10_draws,draw-sensitivity.csv,12,interval_yield,1,1.0000,
+tabF10_draws,draw-sensitivity.csv,12,defined_length_mean,1.2971794685666942,1.2972,
+tabF10_draws,draw-sensitivity.csv,5,coverage,0.95799999999999996,.9580,
+tabF10_draws,draw-sensitivity.csv,5,coverage_mcse,0.0089706187077592398,.0090,
+tabF10_draws,draw-sensitivity.csv,5,interval_yield,0.96199999999999997,.9620,
+tabF10_draws,draw-sensitivity.csv,5,defined_length_mean,1.564559507097647,1.5646,
+tabF10_draws,draw-sensitivity.csv,9,coverage,0.95599999999999996,.9560,
+tabF10_draws,draw-sensitivity.csv,9,coverage_mcse,0.0091721317042441162,.0092,
+tabF10_draws,draw-sensitivity.csv,9,interval_yield,0.96199999999999997,.9620,
+tabF10_draws,draw-sensitivity.csv,9,defined_length_mean,1.5556338501177776,1.5556,
+tabF10_draws,draw-sensitivity.csv,13,coverage,0.95399999999999996,.9540,
+tabF10_draws,draw-sensitivity.csv,13,coverage_mcse,0.0093684577172552831,.0094,
+tabF10_draws,draw-sensitivity.csv,13,interval_yield,0.96199999999999997,.9620,
+tabF10_draws,draw-sensitivity.csv,13,defined_length_mean,1.552615779776656,1.5526,
+tabF11_status,all-status-warning-groups.csv,2-257,(row count),256,256,module A: number of group rows
+tabF11_status,all-status-warning-groups.csv,2-257,actual_outer_rows,864000,"864,000",module A: sum over rows
+tabF11_status,all-status-warning-groups.csv,2-257,status_counts,784829,"784,829","module A: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,2-257,actual_outer_rows - status_counts(defined),79171,"79,171",module A: rows minus defined
+tabF11_status,all-status-warning-groups.csv,2-257,warning_row_count,28106,"28,106",module A: sum over rows
+tabF11_status,all-status-warning-groups.csv,258-337,(row count),80,80,module B: number of group rows
+tabF11_status,all-status-warning-groups.csv,258-337,actual_outer_rows,320000,"320,000",module B: sum over rows
+tabF11_status,all-status-warning-groups.csv,258-337,status_counts,288645,"288,645","module B: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,258-337,actual_outer_rows - status_counts(defined),31355,"31,355",module B: rows minus defined
+tabF11_status,all-status-warning-groups.csv,258-337,warning_row_count,0,0,module B: sum over rows
+tabF11_status,all-status-warning-groups.csv,338-433,(row count),96,96,module C: number of group rows
+tabF11_status,all-status-warning-groups.csv,338-433,actual_outer_rows,384000,"384,000",module C: sum over rows
+tabF11_status,all-status-warning-groups.csv,338-433,status_counts,351823,"351,823","module C: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,338-433,actual_outer_rows - status_counts(defined),32177,"32,177",module C: rows minus defined
+tabF11_status,all-status-warning-groups.csv,338-433,warning_row_count,0,0,module C: sum over rows
+tabF11_status,all-status-warning-groups.csv,434-577,(row count),144,144,module D: number of group rows
+tabF11_status,all-status-warning-groups.csv,434-577,actual_outer_rows,28800,"28,800",module D: sum over rows
+tabF11_status,all-status-warning-groups.csv,434-577,status_counts,28725,"28,725","module D: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,434-577,actual_outer_rows - status_counts(defined),75,75,module D: rows minus defined
+tabF11_status,all-status-warning-groups.csv,434-577,warning_row_count,1,1,module D: sum over rows
+tabF11_status,all-status-warning-groups.csv,578-597,(row count),20,20,module E: number of group rows
+tabF11_status,all-status-warning-groups.csv,578-597,actual_outer_rows,20,20,module E: sum over rows
+tabF11_status,all-status-warning-groups.csv,578-597,status_counts,17,17,"module E: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,578-597,actual_outer_rows - status_counts(defined),3,3,module E: rows minus defined
+tabF11_status,all-status-warning-groups.csv,578-597,warning_row_count,0,0,module E: sum over rows
+tabF11_status,all-status-warning-groups.csv,2-597,(row count),596,596,module Total: number of group rows
+tabF11_status,all-status-warning-groups.csv,2-597,actual_outer_rows,1596820,"1,596,820",module Total: sum over rows
+tabF11_status,all-status-warning-groups.csv,2-597,status_counts,1454039,"1,454,039","module Total: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,2-597,actual_outer_rows - status_counts(defined),142781,"142,781",module Total: rows minus defined
+tabF11_status,all-status-warning-groups.csv,2-597,warning_row_count,28107,"28,107",module Total: sum over rows
+tabG2_srs_all,srs-comparison.csv,3,lower,0.10175084734582467,.1018,
+tabG2_srs_all,srs-comparison.csv,3,upper,0.1614384688103303,.1614,
+tabG2_srs_all,srs-comparison.csv,3,interval_length,0.059687621464505639,.0597,
+tabG2_srs_all,srs-comparison.csv,2,lower,0.10215181086726591,.1022,
+tabG2_srs_all,srs-comparison.csv,2,upper,0.16103750528888908,.1610,
+tabG2_srs_all,srs-comparison.csv,2,interval_length,0.058885694421623169,.0589,
+tabG2_srs_all,srs-comparison.csv,4,lower,0.10227518850087888,.1023,
+tabG2_srs_all,srs-comparison.csv,4,upper,0.16148629063341671,.1615,
+tabG2_srs_all,srs-comparison.csv,4,interval_length,0.05921110213253783,.0592,
+tabG2_srs_all,srs-comparison.csv,5,lower,0.10151896735450082,.1015,
+tabG2_srs_all,srs-comparison.csv,5,upper,0.16100479211353924,.1610,
+tabG2_srs_all,srs-comparison.csv,5,interval_length,0.059485824759038422,.0595,
+tabG2_srs_all,srs-comparison.csv,6,lower,0.10109475555617146,.1011,
+tabG2_srs_all,srs-comparison.csv,6,upper,0.15931710436896263,.1593,
+tabG2_srs_all,srs-comparison.csv,6,interval_length,0.058222348812791161,.0582,
+tabG2_srs_all,srs-comparison.csv,7,lower,NA,--,
+tabG2_srs_all,srs-comparison.csv,7,upper,NA,--,
+tabG2_srs_all,srs-comparison.csv,7,interval_length,NA,--,
+tabG2_srs_all,srs-comparison.csv,9,lower,0.10269277548374714,.1027,
+tabG2_srs_all,srs-comparison.csv,9,upper,0.16159797676517082,.1616,
+tabG2_srs_all,srs-comparison.csv,9,interval_length,0.05890520128142368,.0589,
+tabG2_srs_all,srs-comparison.csv,8,lower,0.10308848294129844,.1031,
+tabG2_srs_all,srs-comparison.csv,8,upper,0.16120226930761952,.1612,
+tabG2_srs_all,srs-comparison.csv,8,interval_length,0.058113786366321085,.0581,
+tabG2_srs_all,srs-comparison.csv,10,lower,0.10258126007602188,.1026,
+tabG2_srs_all,srs-comparison.csv,10,upper,0.16148629063341668,.1615,
+tabG2_srs_all,srs-comparison.csv,10,interval_length,0.058905030557394808,.0589,
+tabG2_srs_all,srs-comparison.csv,11,lower,0.10231877740999401,.1023,
+tabG2_srs_all,srs-comparison.csv,11,upper,0.16135688132973727,.1614,
+tabG2_srs_all,srs-comparison.csv,11,interval_length,0.059038103919743262,.0590,
+tabG2_srs_all,srs-comparison.csv,12,lower,0.10109475555617146,.1011,
+tabG2_srs_all,srs-comparison.csv,12,upper,0.15931710436896263,.1593,
+tabG2_srs_all,srs-comparison.csv,12,interval_length,0.058222348812791161,.0582,
+tabG2_srs_all,srs-comparison.csv,13,lower,NA,--,
+tabG2_srs_all,srs-comparison.csv,13,upper,NA,--,
+tabG2_srs_all,srs-comparison.csv,13,interval_length,NA,--,
+tabG2_srs_all,srs-comparison.csv,15,lower,0.10251168264425019,.1025,
+tabG2_srs_all,srs-comparison.csv,15,upper,0.16184161946871498,.1618,
+tabG2_srs_all,srs-comparison.csv,15,interval_length,0.059329936824464788,.0593,
+tabG2_srs_all,srs-comparison.csv,14,lower,0.10291024334766455,.1029,
+tabG2_srs_all,srs-comparison.csv,14,upper,0.1614430587653006,.1614,
+tabG2_srs_all,srs-comparison.csv,14,interval_length,0.058532815417636053,.0585,
+tabG2_srs_all,srs-comparison.csv,16,lower,0.10238266613645369,.1024,
+tabG2_srs_all,srs-comparison.csv,16,upper,0.16133728963313876,.1613,
+tabG2_srs_all,srs-comparison.csv,16,interval_length,0.058954623496685066,.0590,
+tabG2_srs_all,srs-comparison.csv,17,lower,0.10193763783516917,.1019,
+tabG2_srs_all,srs-comparison.csv,17,upper,0.16077438544621289,.1608,
+tabG2_srs_all,srs-comparison.csv,17,interval_length,0.058836747611043724,.0588,
+tabG2_srs_all,srs-comparison.csv,20,lower,0.10109475555617146,.1011,
+tabG2_srs_all,srs-comparison.csv,20,upper,0.15931710436896263,.1593,
+tabG2_srs_all,srs-comparison.csv,20,interval_length,0.058222348812791161,.0582,
+tabG2_srs_all,srs-comparison.csv,21,lower,NA,--,
+tabG2_srs_all,srs-comparison.csv,21,upper,NA,--,
+tabG2_srs_all,srs-comparison.csv,21,interval_length,NA,--,
+tabG2_srs_all,srs-comparison.csv,18,lower,0.10113797929851172,.1011,
+tabG2_srs_all,srs-comparison.csv,18,upper,0.15927388062663245,.1593,
+tabG2_srs_all,srs-comparison.csv,18,interval_length,0.058135901328120729,.0581,
+tabG2_srs_all,srs-comparison.csv,19,lower,0.10064680703953954,.1006,
+tabG2_srs_all,srs-comparison.csv,19,upper,0.1587935305128394,.1588,
+tabG2_srs_all,srs-comparison.csv,19,interval_length,0.058146723473299855,.0581,

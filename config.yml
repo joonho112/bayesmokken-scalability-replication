@@ -10,18 +10,18 @@
 
 package:
   name: bayesmokken-scalability-replication
-  version: 1.0.0
+  version: 2.0.0
   paper: >-
     A Calibrated Bayesian Bootstrap Confidence Interval for Mokken's
     Scale-Level Scalability Coefficient
-  authors: [JoonHo Lee]
+  authors: [JoonHo Lee, Stefanie A. Wind]
   arxiv_id: null            # TODO(author): fill in once posted
   repository: https://github.com/joonho112/bayesmokken-scalability-replication
   pages: https://joonho112.github.io/bayesmokken-scalability-replication/
   companion:
     paper: >-
       Cluster-Aware Uncertainty for Polytomous Mokken Scalability:
-      A Calibrated Hierarchical Bayesian Bootstrap
+      A Cluster-Level Bayesian Bootstrap
     repository: https://github.com/joonho112/bayesmokken-clustered-polytomous-replication
 
 # The reproduction tier this package supports. See
@@ -29,9 +29,12 @@ package:
 reproduction:
   tier: T1
   description: >-
-    Every exhibit rebuilds from the frozen analysis snapshot. The twelve-worker
-    confirmatory run that produced the snapshot ships as annotated reference
-    code and is documented rather than enabled.
+    Every exhibit of the article rebuilds from saved results: the confirmatory
+    stage's from the frozen analysis snapshot, the paired comparison's from its
+    32 saved-result files. Neither stage's stochastic computation is re-run
+    here. The twelve-worker confirmatory run ships as annotated reference code
+    and is documented rather than enabled; the paired comparison's engine ships
+    as source and generates samples only on a verified cloud node.
   guide_executes_code: false
 
 environment:
@@ -63,7 +66,7 @@ environment:
       - quarto
   engines:
     bayesmokken:
-      version: "0.9.0"
+      version: "0.10.0"
       source: https://github.com/joonho112/bayesmokken
 
 # Dimensions the frozen snapshot must satisfy. Asserted by common/R/io.R on
@@ -101,6 +104,16 @@ frozen_contract:
       osf_node: jk9dp
       licence: CC-BY-4.0
       responses_sha256: 0f05a9bdefac02edf13d28132f4c3d6b7894125c40de8c0048cc3a8d9e07c64f
+  # The article's second stage, deposited in paired-comparison/. Asserted by
+  # verification/verify_paired_governance.R against the protocol lock.
+  paired_comparison:
+    lock_id: PAPERA-V4-REVISION-20261006-v1
+    lock_sha256_upstream: ac4c1cae893deb315ca5389c32574238158fcf4ee2892ee77f7b78b1f82da972
+    population_laws: 32               # module A: the confirmatory stage's 32 laws
+    conditions: 59                    # condition register, modules A-E
+    scheduled_outer_samples: 198001   # scientific; the 37 pilot samples are excluded
+    endpoint_rows: 1596820
+    saved_result_files: 32
 
 # The tiers 00_setup.R checks for, as paths relative to data-frozen/. Declaring
 # them here is what lets 00_setup.R be byte-identical across both packages.
@@ -127,7 +140,7 @@ constants:
 
 # Exhibit counts the build must produce. A mismatch means a generator silently
 # stopped emitting.
-exhibit_contract:
+exhibit_contract:          # the confirmatory stage's own exhibits (outputs/confirmatory-stage/)
   figures:
     main: 6
     supplement: 3
@@ -136,6 +149,18 @@ exhibit_contract:
     supplement: 4
   key_numbers_rows: 196
   manuscript_checks: 62
+
+# What the article (manuscript v7) prints, in outputs/. Read by
+# exhibits/10_article_v7.R and the article-layer gates.
+article_contract:
+  figures:
+    main: 6
+    supplement: 5
+  tables:
+    main: 3
+    supplement: 13
+  key_numbers_rows: 1402
+  manuscript_checks: 28     # the regeneration + data checks of v7's own audit
 
 # Release gates. All must pass before Phase 12 closes.
 gates:

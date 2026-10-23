@@ -1,12 +1,14 @@
 #!/usr/bin/env Rscript
 # =============================================================================
-# exhibits/00_build_all.R -- rebuild every exhibit in the paper.
+# exhibits/00_build_all.R -- rebuild every exhibit.
 #
 #     Rscript exhibits/00_build_all.R
 #
-# Writes 9 figures (PDF + PNG) to outputs/figures/, 6 LaTeX floats to
-# outputs/floats/, and the 196-key ledger to outputs/key_numbers.csv. Then check
-# it reproduced:
+# Two layers. The confirmatory stage's generators write its 9 figures (PDF +
+# PNG), 6 LaTeX floats and 196-key ledger to outputs/confirmatory-stage/. Then
+# 10_article_v7.R writes what the article (manuscript v7) prints -- 11 figures,
+# 16 floats and the 1,402-key ledger -- to outputs/, in the manuscript's own
+# layout. Then check it reproduced:
 #
 #     Rscript verification/verify_reproduction.R
 #
@@ -41,7 +43,8 @@ GENERATORS <- c(
   "05_fig5_stress.R",         # Figure 5
   "06_fig6_ppsrs.R",          # Figure 6  (writes fig6_srs)
   "07_tables.R",              # 6 floats
-  "08_osm_figures.R"          # FigF1, FigF2, FigG1
+  "08_osm_figures.R",         # FigF1, FigF2, FigG1
+  "10_article_v7.R"           # the article layer, outputs/ -- must be last
 )
 
 old_wd <- getwd()
@@ -85,12 +88,15 @@ cfg <- yaml::read_yaml(PATHS$config)
 want_fig <- cfg$exhibit_contract$figures$main + cfg$exhibit_contract$figures$supplement
 want_tex <- cfg$exhibit_contract$tables$main + cfg$exhibit_contract$tables$supplement
 
-# The rebuilt PNGs are the single source for the public guide. Keep the source
-# assets synchronized here; the release gate renders Quarto and hash-compares
-# all three representations (outputs, docs/assets, docs/_book/assets).
+# The article's rebuilt PNGs are the single source for the public guide. Keep
+# the source assets synchronized here -- the same set, no stale extras; the
+# release gate renders Quarto and hash-compares all three representations
+# (outputs/figures, docs/assets, docs/_book/assets).
 docs_assets <- file.path(PATHS$root, "docs", "assets")
 dir.create(docs_assets, showWarnings = FALSE, recursive = TRUE)
-pngs <- list.files(PATHS$out_fig, pattern = "[.]png$", full.names = TRUE)
+pngs <- list.files(PATHS$art_fig, pattern = "[.]png$", full.names = TRUE)
+stale <- setdiff(list.files(docs_assets, pattern = "[.]png$"), basename(pngs))
+if (length(stale)) unlink(file.path(docs_assets, stale))
 if (!all(file.copy(pngs, docs_assets, overwrite = TRUE))) {
   stop("failed to synchronize rebuilt PNGs into docs/assets", call. = FALSE)
 }

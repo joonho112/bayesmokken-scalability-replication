@@ -97,9 +97,15 @@ PATHS <- list(
   receipts_fz = file.path(ROOT, "data-frozen", "receipts"),
 
   exhibits    = file.path(ROOT, "exhibits"),
-  out_fig     = file.path(ROOT, "outputs", "figures"),
-  out_float   = file.path(ROOT, "outputs", "floats"),
-  out_root    = file.path(ROOT, "outputs"),
+  # The confirmatory stage's own exhibits (the stage-1 generators write here).
+  out_fig     = file.path(ROOT, "outputs", "confirmatory-stage", "figures"),
+  out_float   = file.path(ROOT, "outputs", "confirmatory-stage", "floats"),
+  out_root    = file.path(ROOT, "outputs", "confirmatory-stage"),
+  # The article's exhibits, in the manuscript's own layout (exhibits/10_article_v7.R).
+  art_root    = file.path(ROOT, "outputs"),
+  art_fig     = file.path(ROOT, "outputs", "figures"),
+  art_float   = file.path(ROOT, "outputs", "floats"),
+  paired      = file.path(ROOT, "paired-comparison"),
 
   provenance  = file.path(ROOT, "provenance"),
   governance  = file.path(ROOT, "provenance", "governance"),
