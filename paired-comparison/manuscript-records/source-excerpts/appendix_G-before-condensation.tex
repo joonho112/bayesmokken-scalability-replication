@@ -1,0 +1,128 @@
+%% Appendix G --- Scientific Reasoning Scale application details.
+
+\section{Scientific Reasoning Scale Application: Details}
+\label[appendix]{app:srs}
+
+\subsection{Source, License, and Provenance}
+
+We use the publicly available data from the Italian administration of
+the 11-item Scientific Reasoning Scale
+\citep{drummond_development_2017}, reported in ``Psychometric properties
+of the Scientific Reasoning Scale: Application to the Italian context''
+\citep{caliciuri_psychometric_2024} and distributed through OSF project
+\code{jk9dp} under CC-BY 4.0. Data were collected from 2024-03-25 through
+2024-05-31 using three Qualtrics forms with different question orders.
+Italian adults (18+) were recruited by snowball sampling. The source
+records 624 received responses and 606 eligible responses. Its readme
+attributes the 18 exclusions to lack of consent or data-sharing
+agreement. The supplied analysis file contains the 337 respondents
+($55.6\%$ of those eligible) with complete responses to all 11 items;
+269 eligible respondents are therefore outside the complete-case sample.
+We could not establish the numbers excluded for each reason or the
+missingness patterns of the 269 respondents. The counts do not establish
+random missingness, and we made no missing-data adjustment.
+
+We verified the source files (analysis data, readme, and codebook)
+against their OSF SHA-256 digests and stored read-only copies in a local
+archive with checksums. We used the files unchanged, importing the
+respondent identifier and items SRS1--SRS11 from the supplied 337-case
+file without further filtering or imputation.
+
+\subsection{Recorded Chronology and Inference Scope}
+
+We recorded the eligibility rules, dataset, and fixed set of all 11 items
+on 2026-07-26 at 22:44 UTC, before source verification (22:55),
+the final eligibility record (23:02), and the analysis specification
+(23:15).
+According to the source-verification record, the scale and item set were
+selected before the source readme was accessed, its psychometric results
+were not used for selection, and no coefficient or interval had been
+computed. We did not use the original authors' reduced six-item subset.
+We did not reverse, delete, or select items, or use the source's
+classical or IRT results in any decision. These statements
+are based on internal records of decisions and access restrictions
+(\cref{app:governance}).
+
+We treat respondent independence as a working assumption. Snowball
+recruitment provides no probability-sampling justification for this
+assumption, and the analysis file has no recruiter or network identifier. The
+population coefficient and the repeated-sampling coverage of any
+interval are unknown. Although $n = 337$ and $J = 11$ fall within the
+marginal ranges of the simulation, their combination was not simulated.
+Neither this overlap nor the stability of the computed intervals
+establishes that the coverage results apply to this response
+distribution.
+
+\subsection{Analysis Constants and Diagnostics}
+
+We applied the prespecified algorithm with $B = 50{,}000$ weight draws
+in draw-major order, seed \code{2026072611}, type-8 quantiles,
+$\gcal = .25$, and no clipping. All 50{,}000 draws were defined. The
+smallest weighted scale denominator was $8.30$ and the smallest empirical
+pair denominator was $.10$, both well separated from zero. Batch-based Monte Carlo
+standard errors were $.00017$ for the lower calibrated endpoint and
+$.00019$ for the upper endpoint, both well below the prespecified
+$.0015$ limit. Three implementations of the point estimate (direct pair
+aggregation, the vectorized total-score identity used by the BB implementation,
+and \pkg{mokken}'s \code{coefH}) agreed to $3\times10^{-15}$. The
+paired-comparison implementation reproduced the point estimate to
+$1.7\times10^{-15}$. With the weights held fixed, reversing the item
+order left the point estimate and both calibrated endpoints unchanged to
+numerical precision ($10^{-15}$ level).
+
+\subsection{Interval Estimates and Computation Times}
+
+For module E of the paired comparison, we reused the stored 50{,}000-draw
+BB vector unchanged,
+generated a separate multinomial stream of 50{,}000 resamples for the two
+NPB intervals, and obtained the Wald and range-preserving intervals in
+one \pkg{mokken} call.
+\Cref{tab:srs-all} lists all 20 records: the eight constructions at
+$B = 50{,}000$ (with the analytic intervals computed once) and the six
+resampling or diagnostic constructions at the 2{,}000- and 10{,}000-draw
+prefixes. Seventeen records have status OK. The screened BB BCa
+construction failed the regularity screen in all three records, whereas
+the ordinary NPB BCa interval was defined at every draw count. At
+$B = 50{,}000$, the six standard intervals had lower
+endpoints from $.1006$ to $.1029$ and upper endpoints from $.1588$ to
+$.1618$. The recorded elapsed times for module E totaled about $5.3$
+seconds, covering generation of the new NPB resamples, loading of the
+stored inputs, and computation of the endpoints. This excludes the time
+previously used to generate the BB draws. These timings describe one
+execution on fixed data, not a computational benchmark.
+
+\input{floats/tabG2_srs_all}
+
+\subsection{Descriptive Results for Items and Pairs}
+
+\Cref{tab:srs-items} gives the keyed proportions and descriptive $H_i$
+values for the fixed items, with standard errors from \pkg{mokken}.
+No calibrated interval is available at the item level, and no selection
+rule was applied. Five of the 55 pair
+coefficients are negative, with a minimum of $-.067$; the maximum is
+$.644$ for SRS8--SRS10.
+
+\input{floats/tabG1_items}
+
+\subsection{Sensitivity}
+
+\Cref{fig:osmG1} shows the calibrated interval for three independent
+seeds with 50{,}000 draws each and for draw-count prefixes of the main
+stream. Across seeds, the lower endpoint varies by $.00026$ and the
+upper endpoint by $.00071$. Across prefixes from 2{,}000 to 50{,}000
+draws, the interval's position relative to the descriptive $.30$
+reference remains unchanged. The prefixes are correlated computations on
+one stream and response matrix, so their stability describes finite-draw
+sensitivity, not coverage across new samples. The BB mean and median exceed
+the plug-in point estimate by $.0008$ and $.0005$, respectively. The
+order of this small nonlinear shift is anticipated by
+\cref{eq:osm-contraction}. We report them but do not use them to recenter
+the interval.
+
+\begin{figure}[!htbp]
+\centering
+\caption{Stability of the Calibrated 95\% Interval for the Scientific Reasoning Scale Across Independent Seeds and Draw-Count Prefixes}
+\label{fig:osmG1}
+\includegraphics[width=0.8\textwidth]{FigG1_srs_sensitivity}
+\figurenote{Dotted verticals mark the main-analysis endpoints.}
+\end{figure}

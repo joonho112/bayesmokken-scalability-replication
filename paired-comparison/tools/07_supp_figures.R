@@ -47,7 +47,7 @@ f4 <- ggplot(reg, aes(x = cell_lab, y = method, fill = coverage)) +
     legend.key.height = unit(5.4, "mm"),
     legend.key.width = unit(2.6, "mm")
   )
-save_fig(f4, "FigF4_fresh_cells_all_methods", MM_FULL, 100)
+# (F4 is written at the end, after every assertion of this script has passed.)
 
 # ---- F5: matched cuts (B) and designated gaps (C) -----------------------------
 b <- read_data("B-all-method-cells.csv") |>
@@ -116,4 +116,7 @@ p_c <- ggplot(cc, aes(x = g_lab, y = coverage, fill = method, shape = method, gr
 f5 <- (p_b | p_c) + plot_layout(widths = c(1.25, 1), guides = "collect") &
   theme(legend.position = "bottom")
 f5 <- f5 + plot_annotation(tag_levels = "a", tag_prefix = "(", tag_suffix = ")")
+
+# ---- write both figures only now: every assertion above has passed ----------
+save_fig(f4, "FigF4_fresh_cells_all_methods", MM_FULL, 100)
 save_fig(f5, "FigF5_matched_ties", MM_FULL, 100)

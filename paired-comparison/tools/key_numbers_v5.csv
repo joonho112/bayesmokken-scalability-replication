@@ -731,12 +731,15 @@ fresh_stress_strongLD_cov_max_RP,0.952,core-cells.csv,
 fresh_stress_CLDM120x3_condcov_NPBBCa,0.9861702127659574,core-cells.csv,
 fresh_stress_HMTC120x3_defined_CalibratedBB,1,core-cells.csv,
 fresh_stress_HMTC120x3_defined_NPBpercentile,0,core-cells.csv,
+fresh_stress_HMTC120x3_defined_max_standard,1,core-cells.csv,max defined count over the six standard intervals
 tally_conditions_total,54,core-paired + B + C paired contrasts,
 tally_error_worse,9,core-paired + B + C,|cov-.95| increased after calibration
 tally_error_better,44,core-paired + B + C,
 tally_error_same,1,core-paired + B + C,
 tally_cov_gain,53,core-paired + B + C,
 tally_cov_loss,0,core-paired + B + C,
+tally_error_worse_raw_below_nominal,2,core-paired + B + C,worse cells whose raw coverage was below .95 (widening overshot nominal)
+tally_error_worse_raw_at_or_above,7,core-paired + B + C,worse cells whose raw coverage was already at or above .95
 fresh_regcells_cal_shorter_than_NPBpercentile,4,core-paired.csv,of 22 regular cells
 fresh_regcells_cal_cov_ge_NPBpercentile,18,core-paired.csv,of 22
 fresh_regcells_cal_cov_gt_NPBpercentile,17,core-paired.csv,of 22

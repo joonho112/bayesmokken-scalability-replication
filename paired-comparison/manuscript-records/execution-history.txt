@@ -1,0 +1,110 @@
+Execution history of the confirmatory evaluation
+================================================
+
+This document accompanies the v7 manuscript and preserves the detailed
+execution account summarized in Appendix E. It is supplied with the
+manuscript; this document does not assert new public deposition or external
+preregistration. The original LaTeX account is retained verbatim in
+source-excerpts/appendix_E-before-condensation.tex, relative to this folder.
+The nine acceptance criteria, candidate-selection values and method
+identifiers remain in Appendix E.
+
+Specification and internal provenance
+------------------------------------
+Before generating confirmatory data, we saved the complete method
+specification in phase08-public-method-semantics-lock-v1.json. It included:
+
+* The point estimator.
+* The base interval algorithm: type-8 quantiles of B = 2,000 common
+  Dirichlet draws, at least 100 of them defined.
+* The exact width transform 1 + .25/sqrt(n), without clipping.
+* Retention of failures and counting undefined intervals as unconditional
+  misses.
+* No substitution of methods within a replication.
+* Reporting the regular domain as primary and stress cells separately.
+* Deferral of all threshold-evidence quantities: no posterior threshold
+  probability or threshold score, and no use of such quantities to
+  compensate for a failed method.
+* The nine confirmatory acceptance criteria.
+
+In the file name, "public method semantics lock" denotes the specification
+made available to users. We omitted the wall-clock timestamp to keep the
+file bytes stable. There is no externally witnessed timestamp predating
+the outcomes. SHA-256 checksums link the protocol records and establish
+identity and provenance within the internal sequence; they do not
+constitute external preregistration.
+
+SF03: first confirmatory attempt
+-------------------------------
+The scheduled test on the SF03 subfamilies completed on all workers
+(12 of 12), but consolidation produced no scientific results. After
+opening the endpoint CSV file, the consolidator stopped because a decimal
+seed token failed its parser's canonical integer check. No metric,
+summary, criterion, or report had been computed. The only information
+extracted from SF03 was an outcome-blind audit of 324,000 seed tokens.
+
+A repair limited to the representation of the seed columns as canonical
+integers was authorized for one further invocation. That invocation
+failed because the controller passed the wrong manifest file to a
+hash-verification check. The check stopped execution before the protected
+output directory was opened, and zero rows were read.
+
+The prespecified protocol prohibited further attempts. We withheld the
+acceptance decision, recording neither a pass nor a failure. We sealed
+the SF03 output without deriving any metric, summary, or interpretation
+and did not read it for the paired comparison. SF03 remains sealed.
+
+SF04: restart and infrastructure repairs
+---------------------------------------
+The confirmatory results in the main text come from a restart on newly
+generated SF04 subfamilies with new seeds and minimal changes, retaining
+the prespecified method and criteria. Authorization, transfer, and
+validation records for the restart are archived with SHA-256 digests.
+They include a byte-exact transfer of the raw files from the compute
+environment and two documented repairs to infrastructure representations,
+both completed before any criterion was evaluated.
+
+For the first repair, we changed the finalization program to identify
+worker completion records by array position because their checksums had
+been stored as an unnamed array. All 12 record checksums and all 36
+raw-file checksums matched.
+
+For the second repair, we used canonical serialization to compare
+population values because the values recorded by workers were not
+binary-identical to those fixed before simulation. In both cases, the
+program stopped before computing any coverage, efficiency, or criterion
+quantity. We never modified the raw rows or changed any scientific
+parameter, method, or acceptance rule.
+
+The paired comparison and the scope of validation
+-------------------------------------------------
+The paired comparison with standard intervals (modules A--E of Appendix
+D) was designed after seeing the confirmatory results. An independent
+assessment had raised the question of comparison with released
+implementations. Before generating its samples, we saved an internal
+specification of conditions, methods, replication and draw counts, seed
+domains, and the analysis plan. The calibration constant remained .25;
+we defined no acceptance criterion for the comparison and did not use
+its summaries to select or reselect a method. All stochastic generation
+and new bootstrap calculations ran on verified cloud instances with
+unchanged parameter and seed files. Pilot runs were excluded from every
+scientific summary.
+
+The confirmatory computation stored six method rows per replication
+(648,000 endpoints); calibrated endpoints were derived deterministically
+from raw rows. The 864,000 module-A rows of the paired comparison use
+the same 32 population laws. The identity of the original response
+matrices cannot be re-established, so the stages use different matrices
+and no quantity is paired across them. Archive-hash verification,
+independent recalculation of a decision, and reproduction using the
+public simulation program address different questions.
+
+Theory checks included 1,561 numerical derivative and contraction checks.
+The selection decision was independently recomputed. For the
+confirmatory stage, an independent validator reread all 648,000 endpoint
+rows, recomputed every cell, family, eligibility, and efficiency table,
+and reevaluated all nine criteria. Results agreed exactly with the
+primary analysis (14 of 14 checks). Paired-comparison validation used
+independent spot checks of selected cells, paired contrasts, and family
+aggregates, with zero discrepancies. These validation scopes are also
+reported in Appendix E.

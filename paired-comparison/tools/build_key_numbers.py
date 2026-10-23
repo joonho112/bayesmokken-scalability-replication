@@ -179,6 +179,7 @@ for slug in ("CalibratedBB", "RawBB", "NPBpercentile", "NPBBCa", "Wald", "RP"):
 reg("fresh_stress_CLDM120x3_condcov_NPBBCa", cell("CLDM", 120, 3, "NPBBCa", "conditional_coverage"), "core-cells.csv")
 reg("fresh_stress_HMTC120x3_defined_CalibratedBB", int(cell("HMTC", 120, 3, "CalibratedBB", "defined_count")), "core-cells.csv")
 reg("fresh_stress_HMTC120x3_defined_NPBpercentile", int(cell("HMTC", 120, 3, "NPBpercentile", "defined_count")), "core-cells.csv")
+reg("fresh_stress_HMTC120x3_defined_max_standard", int(max(cell("HMTC", 120, 3, m, "defined_count") for m in ("CalibratedBB", "RawBB", "NPBpercentile", "NPBBCa", "Wald", "RP"))), "core-cells.csv", "max defined count over the six standard intervals")
 
 # ---------------------------------------------------------------------------
 # Paired cells: nominal-error tally across A (32), B (10), C (12) with raw BB
@@ -197,6 +198,9 @@ reg("tally_error_better", better, "core-paired + B + C")
 reg("tally_error_same", same, "core-paired + B + C")
 reg("tally_cov_gain", gains, "core-paired + B + C")
 reg("tally_cov_loss", losses, "core-paired + B + C")
+worse_below = sum(1 for r in raw_pairs if fnum(r["absolute_nominal_error_difference"]) > 1e-12 and fnum(r["coverage_right"]) < 0.95 - 1e-12)
+reg("tally_error_worse_raw_below_nominal", worse_below, "core-paired + B + C", "worse cells whose raw coverage was below .95 (widening overshot nominal)")
+reg("tally_error_worse_raw_at_or_above", worse - worse_below, "core-paired + B + C", "worse cells whose raw coverage was already at or above .95")
 regA = [r for r in read("core-paired.csv") if r["evaluation_domain"] == "PRIMARY_REGULAR"]
 # cellwise comparisons vs NPB percentile and BCa in the 22 regular cells
 for slug in ("NPBpercentile", "NPBBCa"):

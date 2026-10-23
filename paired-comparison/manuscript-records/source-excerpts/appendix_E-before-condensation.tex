@@ -1,0 +1,205 @@
+%% Appendix E --- development, selection, acceptance criteria, and chronology.
+
+\section{Development, Selection, and Acceptance Criteria}
+\label[appendix]{app:governance}
+
+\subsection{Candidate Library and Training}
+
+Before observing performance, we specified the candidate
+intervals: the raw equal-tail BB interval; its
+basic, studentized, and BCa variants; the NPB percentile interval; the
+analytic Wald interval; and midpoint-preserving width-corrected versions
+of the BB constructions. We also fixed the calibration grid
+$\gcal \in \{0, .25, .5, .75, 1, 1.5, 2, 2.5\}$. For training, we used
+the SF01 subfamilies of all four families with prespecified numbers of
+replications and draws.
+For each candidate, we calculated the unconditional coverage and
+conditional mean length summaries subsequently used in validation. A
+prespecified reduction rule selected one finalist within each base
+construction and at most two primary candidates. The rule considered,
+in order, the screening criteria based on point estimates of training
+performance, violations of the failure criteria, protection of the worst cell,
+family and cell coverage error, conditional length, and prespecified
+simplicity preferences. We reported the raw BB interval
+separately as a negative control; it could not be substituted if a
+candidate failed or selection was unsuccessful.
+
+\subsection{Held-Out Selection}
+
+We performed validation once on the disjoint SF02 subfamilies. Exactly
+two primary candidates met the fixed eligibility criteria: family-level
+coverage within $[.925, .975]$, protection against catastrophic
+undercoverage in individual cells, and screens for definedness and
+efficiency. The candidates were
+
+\begin{itemize}[itemsep=1pt]
+\item \code{P7-FS-\allowbreak WIDTH-\allowbreak RAW-\allowbreak G025-v1}: the raw equal-tail BB interval with
+width calibration $\gcal = .25$;
+\item \code{P7-FS-\allowbreak WIDTH-\allowbreak BASIC-\allowbreak G100-v1}: the basic (reflected) BB interval
+with width calibration $\gcal = 1.0$.
+\end{itemize}
+
+We compared conditional mean lengths under the prespecified selection rule,
+weighting families and cells equally. The rule selected the shorter interval
+unless the relative difference $|L_1 - L_2|/\min(L_1, L_2)$ was at most
+$.02$, in which case a prespecified simplicity ranking would determine
+the choice. The observed relative difference was $.0736$: the
+alternative's mean length exceeded that of the selected candidate by
+$7.4\%$. The tie rule was therefore not used, and the candidate based
+on the raw interval with $\gcal = .25$ was selected. The machine-readable
+decision record
+(\code{phase08-\allowbreak primary-\allowbreak interval-\allowbreak decision-v1.json})
+confirms that no acceptance threshold or parameter changed after access
+to the validation results. Although SF02 is disjoint from SF01, it was
+used for selection. Independently recomputing the decision checks the
+calculation but provides no additional independent test of coverage.
+We chose the constant from a finite set of candidates; it has no
+established analytical optimality, minimum-correction property, or
+second-order accuracy. We did not reselect it using either the
+confirmatory results or the paired-comparison results.
+
+\subsection{Specification Before Confirmatory Evaluation}
+
+Before generating confirmatory data, we saved the complete method
+specification in
+\code{phase08-\allowbreak public-\allowbreak method-\allowbreak semantics-\allowbreak lock-v1.json}.
+It included the point estimator; the base interval algorithm (type-8
+quantiles of $B = 2{,}000$ common Dirichlet draws, at least 100 of them
+defined); the exact width transform $1 + .25/\sqrt{n}$ without clipping;
+the policy of retaining failures and counting undefined intervals as
+unconditional misses; the prohibition on substituting methods within a
+replication; the reporting rules (regular domain primary, stress cells
+separate); the deferral of all threshold-evidence quantities (no posterior
+threshold probability or threshold score, and no use of such quantities
+to compensate for a failed method); and the nine confirmatory acceptance
+criteria. In the file name, ``public method semantics lock'' denotes
+the specification made available to users. We omitted the wall-clock timestamp
+to keep the file bytes stable; there is no externally
+witnessed timestamp predating the outcomes. The SHA-256 checksums link
+these protocol records and establish their identity and provenance
+within the internal sequence.
+They do not constitute external preregistration.
+
+\subsection{The Sealed First Confirmatory Attempt}
+
+The scheduled test on the SF03 subfamilies completed
+on all workers (12 of 12), but consolidation produced no
+scientific results. After opening the endpoint CSV file, the
+consolidator stopped because a decimal seed token failed its parser's
+canonical integer check. No metric, summary, criterion, or report had
+been computed. The only information extracted from SF03 was an
+outcome-blind audit of 324{,}000 seed tokens. A repair limited to the
+representation of the seed columns as canonical integers was authorized
+for one further invocation. That invocation failed because the
+controller passed the wrong manifest file to a hash-verification check.
+The check stopped execution before the protected output directory was
+opened, and zero rows were read.
+
+The prespecified protocol prohibited further attempts, so we withheld
+the acceptance decision, recording neither a pass nor a failure.
+We sealed the SF03 output without deriving any metric, summary, or
+interpretation and did not read it for the paired comparison. The
+confirmatory results in the main text come from a restart on newly
+generated SF04 subfamilies with new seeds and minimal changes, retaining
+the prespecified method and criteria. The authorization, transfer, and
+validation records for the restart are archived with SHA-256 digests.
+They include a byte-exact transfer of the raw files from the compute
+environment and two documented repairs to infrastructure representations,
+both completed before any criterion was evaluated.
+
+For the first repair, we changed the finalization program to identify
+worker completion records by array position because their checksums had
+been stored as an unnamed array; all 12 record checksums and all 36
+raw-file checksums matched. For the second, we used canonical
+serialization to compare population values because the values recorded
+by workers were not binary-identical to those fixed before simulation.
+In both cases the program stopped before computing any coverage,
+efficiency, or criterion quantity. We never modified the raw rows or
+changed any scientific parameter, method, or acceptance rule.
+
+\subsection{Exact Acceptance Criteria of the Confirmatory Stage}
+\label{app:historical-gates}
+
+\Cref{tab:gates} gives the nine prespecified criteria used by the
+evaluation program. The four scientific eligibility criteria (2--5) apply
+in the same way to each comparator; we evaluate the selected calibrated
+method against all nine. Rates for the regular cells use all
+scheduled replications and count undefined intervals as uncovered.
+
+\begin{table}[!htbp]
+\caption{The Nine Acceptance Criteria of the Confirmatory Stage}
+\label{tab:gates}
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
+\toprule
+Criterion & Rule as implemented \\
+\midrule
+1. Integrity & Complete interval results linked to their checksums, all scheduled identifiers, and results for every required comparator and condition. \\
+\addlinespace
+2. Family coverage equivalence & For each of the four equal-cell family coverage means, two one-sided normal tests of $[.925, .975]$; the larger one-sided $p$ value is Holm-adjusted across the four families within each method, and all adjusted values must be at most $.05$. \\
+\addlinespace
+3. Catastrophic undercoverage protection & Every one of the 22 regular cells must have a one-sided Wilson lower coverage bound of at least $.90$, at $\alpha = .05/22$. \\
+\addlinespace
+4. Numerical failure & Every regular cell's numerical-failure rate is at most $.01$ and its one-sided Clopper--Pearson upper bound, at $\alpha = .05/22$, is at most $.02$. \\
+\addlinespace
+5. Total undefinedness & The corresponding rate of undefined intervals (for structural or numerical reasons) is at most $.01$ and its one-sided Clopper--Pearson upper bound is at most $.02$ at the same level. Observed zero failures are a result, not a zero-tolerance rule. \\
+\addlinespace
+6. Length noninferiority & For each eligible comparator--family pair, a one-sided normal test compares the log ratio of primary to comparator mean length with $\log(1.10)$; equal-cell family lengths use jointly defined replications, with the paired covariance retained in the delta-method standard error; Holm-adjusted $p \le .05$ over the eight eligible pairs. \\
+\addlinespace
+7. Reference completeness & Results for all six required comparators present for all four families, with at least one distinct comparator eligible under criteria 2--5 in all four families. \\
+\addlinespace
+8. Stress reporting completeness & Results for all seven reported methods and all ten stress cells present, including every specified condition and summary; no stress coverage or length threshold is imposed. \\
+\addlinespace
+9. Domain separation & The 22 regular and ten stress cells remain disjoint; stress outcomes are excluded when evaluating acceptance in the regular cells. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An independent audit confirmed that the calibrated BB interval passed
+all nine criteria. The raw BB and NPB percentile intervals also passed
+criteria 2--5, providing the eight eligible comparator--family pairs for
+criterion 6. Meeting the operational equivalence criterion does not
+establish exact $.95$ coverage or superiority to these comparators.
+The lower boundary of the band, $.925$, allows a noncoverage risk of up
+to $7.5\%$. In the confirmatory CLDM $N = 120$, $J = 3$ stress cell,
+the calibrated interval had coverage $.9105$ and was defined in every
+replication. This cell was retained in the report (\cref{app:results}).
+
+\subsection{Design of the Paired Comparison}
+
+We designed the paired comparison with standard intervals (modules A--E
+of \cref{app:dgp}) after seeing the confirmatory results. An independent
+assessment of that stage had raised the question of how the calibrated
+interval compared with released implementations. Before generating any
+samples for the comparison, we saved an internal specification of its
+conditions, methods, numbers of replications and draws, seed domains, and
+analysis plan. We retained $\gcal = .25$ unchanged, defined no acceptance
+criterion for the comparison, and used none of its summaries to select
+or reselect a method. We ran all stochastic generation and new bootstrap
+calculations on verified cloud instances with unchanged parameter and
+seed files. We excluded pilot runs from every scientific summary.
+
+The confirmatory computation stored six method rows per replication
+(648{,}000 endpoints), with the calibrated endpoints derived
+deterministically from the raw rows. The 864{,}000 module-A rows of the
+paired comparison use the same 32 population laws. However, the
+identity of the original response matrices cannot be re-established, so
+the two stages use different matrices and no quantity is paired across
+them. Verification of archive hashes, independent recalculation of a
+decision, and reproduction using the public simulation program address
+different questions (\cref{app:software}).
+
+\subsection{Independent Validations}
+
+Each stage was checked independently. We used numerical derivative and
+contraction checks for the theory (1{,}561 checks; \cref{app:proofs})
+and independently recomputed the selection decision. For the
+confirmatory stage, an independent validator reread all 648{,}000 stored
+endpoint rows, recomputed every cell, family, eligibility, and efficiency
+table, and reevaluated all nine criteria. The results agreed exactly
+with the primary analysis (14 of 14 checks). For the paired comparison,
+independent spot checks recomputed selected cells, paired contrasts, and
+family aggregates from the endpoint rows, with zero discrepancies.
+\Cref{app:results} also gives the complete counts by computational
+outcome.

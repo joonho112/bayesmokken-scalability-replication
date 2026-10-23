@@ -1,0 +1,30 @@
+{
+  "README.txt": {
+    "bytes": 1904,
+    "sha256": "aa6b5c70ae0e13962da51c9ae14077d95c70dd1bd9dd11ef1559d97c629769e0"
+  },
+  "application-provenance.txt": {
+    "bytes": 4683,
+    "sha256": "25d9aeeed340f53c102b3957aa1ee0519ccbbacde5b11a40646b94477d201a98"
+  },
+  "execution-history.txt": {
+    "bytes": 6026,
+    "sha256": "5b62e4b7d683af9d231d165b48f7705f7a1df6894053a51d57fb236697ce915c"
+  },
+  "software-history.txt": {
+    "bytes": 7979,
+    "sha256": "0d7607d42dc3088404592cdba6cb949dbd552450566fe4f91baccabbc7d4582d"
+  },
+  "source-excerpts/appendix_E-before-condensation.tex": {
+    "bytes": 12365,
+    "sha256": "46aac65851d88e1553c5e4aa3a802dc2e78e134795a71f2d725d6459f7f798ef"
+  },
+  "source-excerpts/appendix_G-before-condensation.tex": {
+    "bytes": 6727,
+    "sha256": "f2c697c299fcfef6295aefd4f2a0d7d49ca96db6c029dbd0f19702a4b0334a3d"
+  },
+  "source-excerpts/appendix_H-before-condensation.tex": {
+    "bytes": 8898,
+    "sha256": "f48e5b039de866e9be154b8cc7a8b0871418757e67a5d8953ec09be3649192bb"
+  }
+}

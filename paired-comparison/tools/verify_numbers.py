@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Number audit for the v5 manuscript.
+"""Number audit for the v7 manuscript (v5 data and ledgers unchanged).
 
 PASS 0  data integrity: every file under data/ matches notes/data-manifest-sha256.txt,
         and the historical v3 ledger carries its recorded SHA-256.
@@ -8,23 +8,31 @@ PASS 1  ledger and table regeneration: build_key_numbers.py and build_tables.py
         generated floats byte for byte.
 PASS 2  manuscript concordance: every registered quantity is grepped, as the exact
         string the text prints, in the file where the text states it; the abstract
-        is checked to contain no numerals.
+        is checked for its requested length and absence of mathematics.
 
 Exit status is nonzero on any failure.
 """
 from pathlib import Path
 from decimal import Decimal, ROUND_HALF_UP
 import csv, hashlib, re, subprocess, sys, tempfile, filecmp
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 fails = []
 checks = 0
+CAT, CATOK = Counter(), Counter()   # check categories: regeneration / data / wording / pdf
 
 
-def ok(label, cond, detail=""):
+def ok(label, cond, detail="", cat=None):
     global checks
     checks += 1
+    if cat is None:
+        cat = ("regeneration" if label.startswith(("PASS0", "PASS1")) else "pdf" if label.startswith("PASS3")
+               else "wording" if "[abstract]" in label else "data")
+    CAT[cat] += 1
+    if cond:
+        CATOK[cat] += 1
     if not cond:
         fails.append(f"{label}: {detail}")
     print(("PASS " if cond else "FAIL ") + label + (f"  [{detail}]" if detail and not cond else ""))
@@ -58,6 +66,17 @@ with tempfile.TemporaryDirectory() as tmp:
     ok("PASS1 table rebuild runs", r.returncode == 0, r.stderr[-300:])
     diffs = [p.name for p in out.glob("*.tex") if not filecmp.cmp(p, ROOT / "floats" / p.name, shallow=False)]
     ok("PASS1 generated floats byte-identical (%d)" % len(list(out.glob("*.tex"))), not diffs, ", ".join(diffs))
+
+# legacy assets carried over from v3 (confirmatory-stage floats, historical figures, Figure 1, Figure G.1) are
+# outside the regeneration scope above; their current display digests are recorded in notes/legacy-assets-v7-sha256.txt.
+# The v6 manifest remains unchanged. The v7 pass changes only tabF3's local line spacing;
+# the inactive original F1/F2 tables remain as independent numerical witnesses.
+legacy = {}
+for line in (ROOT / "notes" / "legacy-assets-v7-sha256.txt").read_text().splitlines():
+    hh, name = line.split(maxsplit=1)
+    legacy[name.strip()] = hh
+badl = [n for n, hh in legacy.items() if not (ROOT / n).exists() or sha(ROOT / n) != hh]
+ok("PASS1 historical assets match v7 display manifest (%d files outside the regeneration scope)" % len(legacy), not badl, ", ".join(badl))
 
 # ---------------------------------------------------------------- PASS 2
 L5 = {r["key"]: r["value"] for r in csv.DictReader((TOOLS / "key_numbers_v5.csv").open())}
@@ -107,13 +126,55 @@ SRC = {name: tex(p) for name, p in {
 
 def needle(where, s, label=None):
     s_ = re.sub(r"\s+", " ", s)
-    ok(f"PASS2 [{where}] {label or s_[:60]}", s_ in SRC[where], f"needle not found: {s_[:80]}")
+    ok(f"PASS2 [{where}] {label or s_[:60]}", s_ in SRC[where], f"needle not found: {s_[:80]}", cat="wording")
 
 
-# abstract: no numerals
-ok("PASS2 [abstract] contains no numerals", not re.search(r"\d", SRC["abstract"]))
+# abstract: the v7 revision requests a 200-250-word storyline summary
+ok("PASS2 [abstract] contains 200-250 words", 200 <= len(SRC["abstract"].split()) <= 250)
 
 FAM = ["LMCI", "HMTC", "AQNE", "CLDM"]
+
+# The OSM condensation must preserve all numbers when merging or suppressing
+# redundant rows. Compare the merged table with the untouched original tables,
+# and expand the yield table's explicit default against all source observations.
+def table_rows(name):
+    rows = []
+    for line in (ROOT / "floats" / name).read_text().splitlines():
+        if re.match(r"^(LMCI|HMTC|AQNE|CLDM)\s*&", line):
+            rows.append(tuple(x.strip() for x in line.removesuffix(r"\\").split("&")))
+    return rows
+
+old_raw = {r[:4]: r for r in table_rows("tabF2_cells_raw.tex")}
+old_cal = {r[:4]: r for r in table_rows("tabF1_cells_calibrated.tex")}
+merged = {r[:4]: r for r in table_rows("tabF1_cells_comparison.tex")}
+ok("PASS2 merged confirmatory table preserves all 22 raw/calibrated result pairs",
+   len(merged) == 22 and merged.keys() == old_raw.keys() == old_cal.keys()
+   and all(r[4:] == old_raw[k][6:] + old_cal[k][6:] for k, r in merged.items()))
+ok("PASS2 merged confirmatory table preserves common scheduled/undefined counts",
+   all(r[4:6] == ("4,000", "0") for r in [*old_raw.values(), *old_cal.values()])
+   and "4,000 scheduled replications and 0 undefined intervals in every cell"
+   in (ROOT / "floats/tabF1_cells_comparison.tex").read_text())
+
+yield_rows = {r[:5]: r[5:] for r in table_rows("tabF5_fresh_yield.tex")}
+yield_ids = ["V4-BB-CAL-G025-T8-v1", "V4-BB-ET-T8-v1", "V4-NPB-ET-T8-v1",
+             "V4-NPB-BCA-BOOT-v1", "V4-MOKKEN-WALD-v1", "V4-MOKKEN-RP-v1"]
+yield_source = {}
+with (ROOT / "data/core-cells.csv").open() as f:
+    for r in csv.DictReader(f):
+        if r["method_id"] in yield_ids:
+            key = (r["family_id"].split("-")[1], r["n"], r["J"],
+                   h(float(r["target_H"]), 3),
+                   "R" if r["evaluation_domain"] == "PRIMARY_REGULAR" else "S")
+            yield_source[(key, r["method_id"])] = float(r["interval_yield"])
+ok("PASS2 yield exceptions preserve all 192 method-cell values",
+   len(yield_rows) == 6 and len(yield_source) == 192
+   and all((yield_rows[k][yield_ids.index(m)] == h(v) if k in yield_rows else v == 1.0)
+           for (k, m), v in yield_source.items())
+   and all(any(yield_source[(k, m)] < 1 for m in yield_ids) for k in yield_rows))
+ok("PASS2 yield exceptions explicitly define all omitted values",
+   "All cell--method yields not listed here equal 1.0000"
+   in (ROOT / "floats/tabF5_fresh_yield.tex").read_text())
+
 # --- fresh family coverage (sim + tab1)
 needle("sim", "$%s$ (LMCI), $%s$ (HMTC), $%s$ (AQNE), and $%s$ (CLDM), a range of $94.5\\%%$ to $95.0\\%%$, with an equal-family overall value of $%s$" % tuple(
     [h(k5(f"fresh_cov_CalibratedBB_{f}")) for f in FAM] + [h(k5("fresh_cov_CalibratedBB_overall"))]), "fresh calibrated family coverage")
@@ -160,6 +221,23 @@ needle("sim", "BCa interval covered $%s$ unconditionally with a yield of $%s$ (a
 needle("sim", "the calibrated interval covered $%s$ to $%s$, the raw interval $%s$ to $%s$" % (h(k5("fresh_stress_strongLD_cov_min_CalibratedBB")), h(k5("fresh_stress_strongLD_cov_max_CalibratedBB")), h(k5("fresh_stress_strongLD_cov_min_RawBB")), h(k5("fresh_stress_strongLD_cov_max_RawBB"))))
 needle("sim", "the BB intervals were defined in %d of 2{,}000 replications" % int(k5("fresh_stress_HMTC120x3_defined_CalibratedBB")))
 ok("PASS2 [sim] HMTC120x3 others zero defined", k5("fresh_stress_HMTC120x3_defined_NPBpercentile") == 0)
+# --- semantic checks behind the boundary results (sim, disc)
+ok("PASS2 [data] pair-boundary cells: analytic yield zero, resampling yield full",
+   all(k5(f"fresh_stress_{t}_yield_{m}") == 0 for t in ("LMCI120x3", "AQNE120x3", "CLDM120x3") for m in ("Wald", "RP"))
+   and all(k5(f"fresh_stress_{t}_yield_{m}") == 1 for t in ("LMCI120x3", "AQNE120x3", "CLDM120x3") for m in ("CalibratedBB", "RawBB", "NPBpercentile")))
+ok("PASS2 [data] scale-denominator cell stops every standard interval", int(k5("fresh_stress_HMTC120x3_defined_max_standard")) <= 1)
+ok("PASS2 [abstract] contains no mathematical notation",
+   not re.search(r"\$|\\[\[\(]|\\begin\{(?:equation|align|math|displaymath)", SRC["abstract"]))
+ok("PASS2 [data] calibration never reduced coverage in any condition (nesting)", int(k5("tally_cov_loss")) == 0)
+WORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+needle("sim", "In %s of the %d the raw interval already covered at or slightly above nominal; in the other %s, the AQNE pair-boundary cell and the CLDM exact-tie cell at $N = 500$, it covered just below nominal and the widening carried it past $.95$" % (
+    WORD[int(k5("tally_error_worse_raw_at_or_above"))], int(k5("tally_error_worse")), WORD[int(k5("tally_error_worse_raw_below_nominal"))]))
+ok("PASS2 [data] the two overshoot cells are AQNE 120x3 and the CLDM exact tie at N=500",
+   k5("fresh_stress_AQNE120x3_cov_RawBB") < 0.95 < k5("fresh_stress_AQNE120x3_cov_CalibratedBB") and k5("C_CLDM_N500_g0_cov_RawBB") < 0.95 < k5("C_CLDM_N500_g0_cov_CalibratedBB")
+   and int(k5("tally_error_worse_raw_below_nominal")) == 2)
+needle("disc", "Compared with the NPB percentile interval, the calibrated BB interval was marginally better calibrated and shorter in aggregate, although this did not hold cell by cell. A fixed width adjustment produced its improvement over the raw BB interval")
+ok("PASS2 [data] aggregate: shorter than NPB percentile, longer than raw BB, more coverage than both",
+   k5("fresh_lenratio_NPBpercentile_overall") < 1 < k5("fresh_lenratio_RawBB_overall") and k5("fresh_gain_NPBpercentile_overall_pp") > 0 and k5("fresh_gain_RawBB_overall_pp") > 0)
 # --- modules
 needle("sim", "ranged from $%s$ to $%s$ percentage points across the six cells" % (pp(k5("B_J10_gain_raw_min_pp"), 3, sign=True), pp(k5("B_J10_gain_raw_max_pp"), 3, sign=True)))
 needle("sim", "covered $%s$ and $%s$ (LMCI, $N = 100$ and 500) and $%s$ and $%s$ (CLDM)" % (h(k5("C_LMCI_N100_g0_cov_CalibratedBB")), h(k5("C_LMCI_N500_g0_cov_CalibratedBB")), h(k5("C_CLDM_N100_g0_cov_CalibratedBB")), h(k5("C_CLDM_N500_g0_cov_CalibratedBB"))))
@@ -177,19 +255,19 @@ needle("sim", "was $%s$ in that condition and $%s$ at $10{,}000$ draws" % (h(k5(
 needle("sim", "covered $%s$ with a yield of $%s$, and the screened BB BCa interval covered $%s$ with a yield of $%s$" % (h(k5("fresh_cell_LMCI500x20_cov_ScrIFWald")), h(k5("fresh_cell_LMCI500x20_yield_ScrIFWald")), h(k5("fresh_cell_LMCI500x20_cov_ScrBBBCa")), h(k5("fresh_cell_LMCI500x20_yield_ScrBBBCa"))))
 needle("sim", "covered $%s$ and $%s$ with full yield" % (h(k5("fresh_cell_LMCI500x20_cov_Wald")), h(k5("fresh_cell_LMCI500x20_cov_NPBBCa"))))
 needle("sim", "standard errors never exceeded $%s$ in either stage" % h(max(k5("fresh_fam_mcse_max_standard"), k5("hist_mcse_max"))))
-needle("sim", "all %s endpoint rows" % "1{,}596{,}820")
+needle("sim", "all %s interval records" % "1{,}596{,}820")
 ok("PASS2 status rows", int(k5("status_rows_total")) == 1596820 and int(k5("status_groups_total")) == 596)
 # --- historical (v3 ledger)
 needle("sim", "was $%s$ (LMCI), $%s$ (HMTC), $%s$ (AQNE), and $%s$ (CLDM), inside the equivalence band" % tuple(h(k3(f"cov_CalibratedBB_{f}")) for f in FAM))
-needle("sim", "came close ($%s$ to $%s$)" % (h(k3("cov_RawBB_min")), h(k3("cov_RawBB_max"))))
-needle("sim", "recovered $+%s$ to $+%s$ percentage points of coverage at a mean-length cost of $%s\\%%$ to $%s\\%%$" % (
+needle("sim", "had slightly lower coverage ($%s$ to $%s$)" % (h(k3("cov_RawBB_min")), h(k3("cov_RawBB_max"))))
+needle("sim", "coverage by $+%s$ to $+%s$ percentage points at a mean-length cost of $%s\\%%$ to $%s\\%%$" % (
     rd(k5("hist_lift_pp_min"), 2), rd(k5("hist_lift_pp_max"), 2), rd(k5("hist_len_incr_pct_min"), 2), rd(k5("hist_len_incr_pct_max"), 2)))
 needle("sim", "family mean lengths were $%s\\%%$ to $%s\\%%$ shorter" % (rd(-k5("hist_len_vs_npb_pct_max"), 1), rd(-k5("hist_len_vs_npb_pct_min"), 1)))
 needle("sim", "shorter in %d and at least as well covered in %d of the 22 regular cells, with both in %d" % (int(k5("hist_cells_cal_shorter_than_npb")), int(k5("hist_cells_cal_cov_ge_npb")), int(k5("hist_cells_cal_both"))))
-needle("appF", "ranged from $%s$ to $%s$ across methods" % (h(k5("hist_mcse_min")), h(k5("hist_mcse_max"))))
-needle("appF", "calibrated interval covered $%s$, the raw interval $%s$, the basic\ninterval $%s$, and the NPB percentile interval $%s$" % tuple(h(k5(f"hist_stress_CLDM120x3_cov_{s}")) for s in ("CalibratedBB", "RawBB", "BasicBB", "NPBpercentile")))
-needle("appF", "calibrated interval covered $%s$, $%s$, and $%s$" % tuple(L5["hist_stress_strongLD_cov_CalibratedBB_sorted"].replace("0.", ".").split(", ")))
-needle("appF", "the raw\ninterval no less than $%s$" % h(k5("hist_stress_strongLD_cov_min_RawBB")))
+needle("appF", "Family-level MCSEs ranged from $%s$ to $%s$" % (h(k5("hist_mcse_min")), h(k5("hist_mcse_max"))))
+needle("appF", "coverage was $%s$ for the calibrated interval, $%s$ for the raw interval, $%s$ for the basic interval, and $%s$ for the NPB percentile interval" % tuple(h(k5(f"hist_stress_CLDM120x3_cov_{s}")) for s in ("CalibratedBB", "RawBB", "BasicBB", "NPBpercentile")))
+needle("appF", "calibrated interval had coverage $%s$, $%s$, and $%s$" % tuple(L5["hist_stress_strongLD_cov_CalibratedBB_sorted"].replace("0.", ".").split(", ")))
+needle("appF", "the raw interval had coverage no lower than $%s$" % h(k5("hist_stress_strongLD_cov_min_RawBB")))
 needle("appF", "defined in as few as %d\nof 2{,}000 replications" % int(k5("hist_stress_studentized_lownhighj_defined_min")))
 needle("disc", "between $%s\\%%$ and $%s\\%%$" % (rd(100 * k5("hist_cov_CalibratedBB_fam_min"), 1), rd(100 * k5("hist_cov_CalibratedBB_fam_max"), 1)))
 needle("sim", "as low as $%s$ for the screened BCa construction" % h(k3("cov_BCaBB_min"), 3))
@@ -211,17 +289,17 @@ ok("PASS2 [emp] calibrated/raw length ratio equals multiplier", abs(k5("srs_cal_
 needle("emp", "$n = 337$ provided complete responses to all 11 items, so the analysis frame contains $%s\\%%$" % rd(100 * 337 / 606, 1))
 needle("tab3", "[%s, %s]" % (h(k5("srs_cal_lower")), h(k5("srs_cal_upper"))))
 # --- discussion
-needle("disc", "about $%s$ percentage points at a length cost of about $%s\\%%$" % (rd(k5("fresh_gain_RawBB_overall_pp"), 1), rd(k5("fresh_lenratio_RawBB_overall") * 100 - 100, 1)))
-needle("disc", "in %d of %d evaluated conditions" % (int(k5("tally_error_worse")), int(k5("tally_conditions_total"))))
+needle("disc", "about $%s$ percentage points and length by about $%s\\%%$" % (rd(k5("fresh_gain_RawBB_overall_pp"), 1), rd(k5("fresh_lenratio_RawBB_overall") * 100 - 100, 1)))
+needle("disc", "In %d of %d evaluated conditions" % (int(k5("tally_error_worse")), int(k5("tally_conditions_total"))))
 # --- supplement F/G/E
-needle("appF", "in %d cells (all with $N = 60$) and at least as well covered in %d, with both in %d" % (int(k5("fresh_regcells_cal_shorter_than_NPBpercentile")), int(k5("fresh_regcells_cal_cov_ge_NPBpercentile")), int(k5("fresh_regcells_cal_both_NPBpercentile"))))
+needle("appF", "in %d cells (all with $N = 60$) and had equal or greater coverage in %d; both properties held in %d cell" % (int(k5("fresh_regcells_cal_shorter_than_NPBpercentile")), int(k5("fresh_regcells_cal_cov_ge_NPBpercentile")), int(k5("fresh_regcells_cal_both_NPBpercentile"))))
 needle("appF", "$%s$, $%s$, and $%s$ percentage points in LMCI and $%s$, $%s$, and $%s$ in CLDM" % tuple(pp(k5(f"B_{f}_N{n}_J10_gain_raw_pp"), 3, sign=True) for f in ("LMCI", "CLDM") for n in (60, 200, 500)))
 needle("appF", "tied in $%d\\%%$ to $%d\\%%$ of the samples at $N = 100$ and $%d\\%%$ to $%d\\%%$ at $N = 500$" % (
     int(rd(100 * min(k5("C_LMCI_N100_g0_sampletie"), k5("C_CLDM_N100_g0_sampletie")), 0)), int(rd(100 * max(k5("C_LMCI_N100_g0_sampletie"), k5("C_CLDM_N100_g0_sampletie")), 0)),
     int(rd(100 * min(k5("C_LMCI_N500_g0_sampletie"), k5("C_CLDM_N500_g0_sampletie")), 0)), int(rd(100 * max(k5("C_LMCI_N500_g0_sampletie"), k5("C_CLDM_N500_g0_sampletie")), 0))))
 needle("appF", "differences for the calibrated interval were $%s$ and $%s$" % (h(k5("D_LMCI60x3_B2000_absdiff_lower_CalibratedBB"), 3), h(k5("D_LMCI60x3_B10000_absdiff_lower_CalibratedBB"), 3)))
-needle("appF", "%d method groups covering all 1{,}596{,}820 saved endpoint rows" % int(k5("status_groups_total")))
-needle("appG", "span lower endpoints from $%s$ to $%s$ and upper endpoints from $%s$ to $%s$" % (h(k5("srs_standard_lower_min")), h(k5("srs_rp_lower")) if False else h(k5("srs_rawbb_lower")), h(k5("srs_rp_upper")), h(k5("srs_cal_upper"))))
+needle("appF", "all %d method groups and 1{,}596{,}820 saved endpoint rows" % int(k5("status_groups_total")))
+needle("appG", "had lower endpoints from $%s$ to $%s$ and upper endpoints from $%s$ to $%s$" % (h(k5("srs_standard_lower_min")), h(k5("srs_rp_lower")) if False else h(k5("srs_rawbb_lower")), h(k5("srs_rp_upper")), h(k5("srs_cal_upper"))))
 needle("appE", "relative difference was $%s$" % ".0736")
 needle("appD", "at most $6.1\\times10^{-11}$")
 
@@ -241,7 +319,8 @@ for name in ("main", "supplement", "combined"):
             for s_ in (h(k5("hist_stress_CLDM120x3_cov_CalibratedBB")), h(k5("C_LMCI_N100_g0_cov_CalibratedBB")), "1,596,820"):
                 ok(f"PASS3 {name}.pdf text contains {s_}", s_ in txt)
 
-print(f"\n{checks - len(fails)}/{checks} checks passed")
+print("\ncheck categories: " + ", ".join(f"{c} {CATOK[c]}/{CAT[c]}" for c in ("regeneration", "data", "wording", "pdf") if CAT[c]))
+print(f"{checks - len(fails)}/{checks} checks passed")
 if fails:
     print("FAILURES:\n  " + "\n  ".join(fails))
     sys.exit(1)

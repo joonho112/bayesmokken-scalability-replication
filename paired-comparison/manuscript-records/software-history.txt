@@ -1,0 +1,148 @@
+Software versions, validation, and procedures outside this article
+=================================================================
+
+This document accompanies the v7 manuscript and preserves implementation
+and release details summarized in Appendix H. It is supplied with the
+manuscript; this document does not assert that paired-comparison materials
+have already been publicly deposited. The complete original LaTeX account
+is retained verbatim in source-excerpts/appendix_H-before-condensation.tex,
+relative to this folder. Package: https://github.com/joonho112/bayesmokken
+
+Binary interface used in this article
+------------------------------------
+The public function bb_mokken_h() returns the calibrated interval by
+default. The raw equal-tail interval is also available. The example in
+the article is:
+
+    library(bayesmokken)
+    fit <- bb_mokken_h(data, draws = 2000, seed = 1,
+                      interval = "calibrated", level = 0.95)
+    fit$interval
+
+The returned object records the method identifier, point estimate, raw
+and calibrated endpoints, gamma, width multiplier, defined and total
+draw counts, and status code. The interval argument accepts only
+"calibrated" and "equal_tail". The confidence level is fixed at .95,
+the only level supported by the calibration evidence; users cannot
+specify gamma. There are no threshold probabilities, posterior summaries,
+or item-selection utilities. Undefined results carry explicit status
+codes without substituted values. The deprecated alias bayes_mokken_h()
+calls the same function and issues a warning. The application data are
+included as the srs dataset.
+
+For the binary application, the package passed 665 unit tests, with
+0 failures, 0 warnings, and 0 skips. Tests covered deterministic
+calculations; identical weight draws at a fixed seed for any batch size
+and worker count; quantile and calibration calculations; failure status
+codes; and print/summary methods. R CMD check completed with status OK.
+Passing the saved 50,000 Scientific Reasoning Scale draws through the
+installed package reproduced the recorded endpoints to 1.1 x 10^-15.
+
+Defined draws and random-number generators
+-----------------------------------------
+Package version 0.9.0 requires at least max{100, ceiling(.9B)} defined
+draws for either BB interval. The confirmatory-stage implementation
+required at least 100 defined draws at B = 2,000. The paired-comparison
+implementation used the package rule. The two stages have separate
+method identifiers, as specified in Appendix C. Every defined sample
+coefficient produced B defined draws in both stages, so the difference
+did not affect any reported interval.
+
+The package groups identical response patterns and draws Dirichlet
+masses using observed pattern counts as concentrations. The simulation
+implementations normalize independent respondent-level exponentials in
+draw-major order. Summing respondent-level Dirichlet(1,...,1) weights
+within patterns gives exactly the package distribution. These generators
+agree in distribution but produce different draws from a common scalar
+seed because order, grouping, and stream allocation differ. Deterministic
+test cases verified agreement on functional values for supplied weights
+and on intervals for supplied draw vectors. No reported result requires
+identical draws across these generators.
+
+The paired comparison used R 4.6.0 with L'Ecuyer-CMRG, Inversion, and
+Rejection generator settings and fixed seed assignments for each job.
+Comparison intervals used mokken 3.1.2 and boot 1.3-32.
+
+Separate ordinal procedure
+-------------------------
+In addition to the binary procedure, bb_mokken_h() accepts item_type,
+supports, cluster, cluster_target, and weight_law for a separately
+developed procedure for finite-support ordinal scales with clustered
+respondents. It uses a different estimand (comonotone-normalized weighted
+multicategory H), a two-stage hierarchical Dirichlet weight law with
+respondent-weighted or equal-cluster targets, and a separate tuning
+constant whose sign is opposite to that studied in this article.
+Its development, held-out validation, confirmation, and application are
+reported in companion work. The present theory, simulations, and
+application do not apply to that procedure.
+
+The package rejects dichotomous data whenever a cluster argument is
+supplied, and ordinal data under the independent-respondent law. Users
+of clustered data must explicitly specify the estimand target and item
+supports; no defaults are supplied. Reproduction of this article requires
+only the binary call and its method identifiers.
+
+Release history
+---------------
+Version 0.0.0.9000 was evaluated for the application. An external review
+subsequently identified two errors, neither of which affects any number
+in the article:
+
+1. The deterministic per-pair ordinal transport kernel could drop a valid
+   positive mass at or below 10^-12. The binary procedure studied in this
+   article does not use that kernel.
+2. The draw-stream constructor silently truncated fractional seeds rather
+   than rejecting them.
+
+Version 0.0.0.9001 corrected both errors and added adversarial tests.
+
+The public release at the time of writing, 0.9.0, adds a documented
+interface for data screening, result extraction, diagnostics, reporting,
+and figures, with estimation calculations unchanged. In release checks,
+every numerical field in eight reference test cases, including all draw
+arrays, matched archived 0.0.0.9001 records exactly on the platform used
+to produce them.
+
+The distributed regression test compares numerical fields at tolerance
+10^-12 to accommodate cross-platform floating-point summation differences
+at the 10^-16 level. It compares seed and policy fields exactly and checks
+only the presence of two digests derived from floating-point calculations
+in the clustered procedure. The calls printed in the article run
+unchanged.
+
+Reconstruction, fresh runs, and archive status
+--------------------------------------------
+We document simulation conditions, replication and draw counts, and
+analysis rules in the accompanying materials. No scheduled replication
+was excluded or replaced. Undefined intervals remain in coverage
+denominators. Failure rows and undefined quantities are retained;
+scheduled and conditional denominators are distinguished. Analyses use
+full precision, with rounding only for tables and figures.
+
+To reconstruct all tables and figures without new sampling, use the
+prespecified population coefficients, full-precision endpoint and summary
+exports from both stages, and archived SRS materials. The required
+scripts, input summaries, and SHA-256 manifest accompany the manuscript.
+To repeat simulations, also use the versioned R implementations,
+data-generating and sample manifests, package environment, generator and
+seed specifications, fixed protocols, and cloud execution instructions
+for the paired comparison.
+
+Archived confirmatory raw outputs support reconstruction without repeating
+that computation. Every confirmatory random stream was seeded and draws
+were generated in draw-major order, independently of batch size and
+worker count. We did not recover the original confirmatory matrices and
+verify them as identical to paired-comparison matrices. The comparison
+therefore used fresh common samples from the same population laws.
+Agreement with saved results alone does not verify a fresh simulation run.
+
+Replication archive:
+https://github.com/joonho112/bayesmokken-scalability-replication
+
+The archive contains confirmatory-stage finalized analysis materials,
+protocols and execution records, saved endpoint rows, and figure/table
+reconstruction scripts with hash manifests. Paired-comparison saved
+results, protocol and method specifications, and reconstruction scripts
+for every table and figure are distributed with the manuscript and are
+being added to the archive. Confirmation of public deposition is provided
+in submission materials; it is not asserted here. SF03 remains sealed.

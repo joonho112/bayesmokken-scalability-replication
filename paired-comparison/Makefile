@@ -1,5 +1,5 @@
 #==============================================================================
-# Makefile --- Paper A, v5 (amsart preprint builds)
+# Makefile --- Paper A, v7 (amsart preprint builds)
 #
 #   make            main.pdf + supplement.pdf (cross-referenced pair) + combined.pdf
 #   make pair       main.pdf + supplement.pdf only

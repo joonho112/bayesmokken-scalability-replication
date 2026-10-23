@@ -178,9 +178,9 @@ p_grid <- ggplot(grid_cells, aes(n_f, j_f)) +
 chain <- tibble::tibble(
   x = 1:6,
   lab = c(
-    "Training\nSF01 subfamilies,\nfrozen γ grid",
+    "Training\nSF01 subfamilies,\nprespecified γ grid",
     "Held-out selection\nSF02 subfamilies,\nγ = .25 chosen",
-    "Method lock\nalgorithm, failure\nrules, acceptance criteria",
+    "Specification fixed\nalgorithm, failure\nrules, acceptance criteria",
     "Confirmatory test\nSF04 subfamilies,\n108,000 replications",
     "Paired comparison\nfresh samples, same laws,\nsix standard intervals",
     "Application\nSRS, n = 337,\nsix intervals"
@@ -200,7 +200,7 @@ p_chain <- ggplot(chain, aes(x, 0)) +
              label.padding = unit(1.1, "mm"), linewidth = 0.25,
              color = PAL$ink, show.legend = FALSE) +
   annotate("text", x = 4, y = -0.36,
-           label = "SF03 attempt: compute completed, consolidation failed, output sealed unread",
+           label = "SF03 attempt: computations completed; results could not be consolidated and were sealed unread",
            family = BASE_FAMILY, size = 1.75, color = PAL$ink3) +
   scale_fill_manual(values = c(
     Development = "#EDF3F8", Lock = "#DCE8F2",

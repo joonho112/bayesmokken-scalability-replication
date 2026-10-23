@@ -6,11 +6,11 @@
 \caption{All Family-Level and Overall Paired Contrasts (Calibrated BB Minus Comparator) in the Paired Comparison}
 \label{tab:paired-aggregates} \\
 \toprule
-Lane & Group & Comparator & Gain (pp) & MCSE (pp) & Length ratio & $\Delta|\text{error}|$ (pp) \\
+Condition & Group & Comparator & Gain (pp) & MCSE (pp) & Length ratio & $\Delta|\text{error}|$ (pp) \\
 \midrule
 \endfirsthead
 \toprule
-Lane & Group & Comparator & Gain (pp) & MCSE (pp) & Length ratio & $\Delta|\text{error}|$ (pp) \\
+Condition & Group & Comparator & Gain (pp) & MCSE (pp) & Length ratio & $\Delta|\text{error}|$ (pp) \\
 \midrule
 \endhead
 \midrule
@@ -70,5 +70,5 @@ Stress & Overall & Wald & 29.694 & 0.120 & -- & $-$29.694 \\
 Stress & Overall & Range-preserving & 29.459 & 0.134 & -- & $-$29.459 \\
 \end{longtable}
 \end{singlespace}
-\par\vspace{-6pt}\noindent{\footnotesize\textit{Note.}\enspace Gain is the equal-cell mean of replication-level paired coverage differences in percentage points (pp); the overall rows weight the four families equally, and a pointwise $95\%$ Monte Carlo interval is the gain $\pm 1.96$ MCSE. Length ratio is calibrated over comparator on common-defined replications (a dash where a family had no common-defined replication in some cell). $\Delta|\text{error}|$ is the change in absolute distance from $.95$, calibrated minus comparator; negative values mean the calibrated interval was closer to nominal. In the stress lane the large gains over the \pkg{mokken} intervals reflect that method's zero yield in three $N = 120$, $J = 3$ cells.}
+\par\vspace{-6pt}\noindent{\footnotesize\textit{Note.}\enspace Gain is the equal-cell mean of replication-level paired coverage differences in percentage points (pp); the overall rows weight the four families equally, and a pointwise $95\%$ Monte Carlo interval is the gain $\pm 1.96$ MCSE. Length ratio is calibrated over comparator on replications in which both intervals were defined (a dash where a family had no such replication in some cell). $\Delta|\text{error}|$ is the change in absolute distance from $.95$, calibrated minus comparator; negative values mean the calibrated interval was closer to nominal. Under the stress conditions, the large gains over the \pkg{mokken} intervals reflect that method's zero yield in three $N = 120$, $J = 3$ cells.}
 }

@@ -1,0 +1,90 @@
+Scientific Reasoning Scale application: source and recorded chronology
+====================================================================
+
+This document accompanies the v7 manuscript and preserves the detailed
+application chronology summarized in Appendix G. It is supplied with the
+manuscript and does not constitute external preregistration. The original
+LaTeX account is retained verbatim in
+source-excerpts/appendix_G-before-condensation.tex, relative to this folder.
+
+Source, license, and analysis frame
+----------------------------------
+The data are from the Italian administration of the 11-item Scientific
+Reasoning Scale, developed by Drummond and Fischhoff (2017), and reported
+by Caliciuri and Lanz (2024) in "Psychometric properties of the Scientific
+Reasoning Scale: Application to the Italian context." The data are
+available through OSF project jk9dp, https://osf.io/jk9dp/, under CC-BY 4.0.
+
+Data were collected from 2024-03-25 through 2024-05-31 using three
+Qualtrics forms with different question orders. Italian adults (18+)
+were recruited by snowball sampling. The source records 624 received
+responses and 606 eligible responses. Its readme attributes the 18
+exclusions to lack of consent or data-sharing agreement. The supplied
+analysis file contains the 337 respondents with complete responses to
+all 11 items (55.6% of eligible responses); 269 eligible respondents
+are outside the complete-case sample.
+
+The numbers excluded for each reason and the missingness patterns of
+those 269 respondents could not be established. These counts do not
+establish random missingness. We made no missing-data adjustment.
+
+Source verification and fixed item set
+-------------------------------------
+We verified the analysis data, readme, and codebook against their OSF
+SHA-256 digests and stored read-only local copies with checksums. Files
+were used unchanged: respondent identifier and SRS1--SRS11 were imported
+from the supplied 337-case file without further filtering or imputation.
+
+The internal records show this sequence on 2026-07-26 (UTC):
+
+22:44  Eligibility rules, dataset, and fixed set of all 11 items recorded.
+22:55  Source verification.
+23:02  Final eligibility record.
+23:15  Analysis specification.
+
+According to the source-verification record, the scale and item set were
+selected before the source readme was accessed; its psychometric results
+were not used for selection; and no coefficient or interval had been
+computed. We did not use the original authors' reduced six-item subset.
+We did not reverse, delete, or select items, or use the source's classical
+or IRT results in any decision. These statements rest on internal
+records of decisions and access restrictions, as explained in Appendix E.
+
+Scope and sensitivity material
+------------------------------
+Respondent independence is a working assumption. Snowball recruitment
+provides no probability-sampling justification, and the file has no
+recruiter or network identifier. The population coefficient and the
+repeated-sampling coverage of any interval are unknown. Although n = 337
+and J = 11 fall within the marginal simulation ranges, their combination
+was not simulated. Neither overlap nor interval stability establishes
+coverage for this response distribution.
+
+The analysis used 50,000 draws in draw-major order, seed 2026072611,
+type-8 quantiles, gamma = .25, and no clipping. Appendix G retains the
+full diagnostics and both application tables. Main Table 3 already gives
+the calibrated intervals at seeds 2026072611, 2026072612, and 2026072613,
+and at prefixes 2,000, 5,000, 10,000, 20,000, and 50,000 of the main stream.
+The former Figure G.1 plotted these same values and was removed from the
+OSM to avoid duplication. Its artwork remains at
+figures/FigG1_srs_sensitivity.pdf in the manuscript source directory.
+Its data remain at:
+
+    data/ppsrs-seed-sensitivity-v1.csv
+    data/ppsrs-draw-count-sensitivity-v1.csv
+
+All 20 application interval records remain in data/srs-comparison.csv
+and the corresponding Appendix G table. Item and pair data remain in
+    data/ppsrs-item-h-v1.csv
+    data/ppsrs-pair-h-v1.csv
+
+These data paths refer to the full replication materials in the working
+manuscript directory. The TeX source ZIPs and records-only ZIP do not
+include the CSV files.
+
+Across independent seeds, the lower endpoint varies by .00026 and the
+upper by .00071. Prefixes are correlated computations on one stream and
+response matrix; their stability describes finite-draw sensitivity,
+not coverage across new samples. The BB mean and median exceed the
+plug-in estimate by .0008 and .0005, respectively. We report these shifts
+but do not use them to recenter the interval.

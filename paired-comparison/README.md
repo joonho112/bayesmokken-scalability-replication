@@ -3,7 +3,12 @@
 This directory deposits the second simulation stage of
 
 > **A Calibrated Bayesian Bootstrap Confidence Interval for Mokken's
-> Scale-Level Scalability Coefficient.** JoonHo Lee (2026).
+> Scale-Level Scalability Coefficient.** JoonHo Lee and Stefanie A. Wind
+> (2026).
+
+Its files are those of the article's final version (manuscript v7, 40-page
+article and 49-page Online Supplement): every file below that also exists in
+the manuscript folder is byte-identical to it (`SOURCES.csv`).
 
 The rest of this repository holds the **confirmatory stage** (the 32-cell,
 108,000-replication run, its worker tiers, governance record and exhibit
@@ -29,8 +34,11 @@ under the internal protocol lock `PAPERA-V4-REVISION-20261006-v1`
 drawn and after the confirmatory results were known). The lock is an internal,
 time-ordered record, not an externally witnessed registration.
 
-Everything here is self-contained: nothing under `paired-comparison/` is read
-by `exhibits/`, `verification/` or `docs/`, and nothing here reads them.
+Nothing here reads anything outside this directory. The archive's article
+layer (`../exhibits/10_article_v7.R`) runs the scripts in `tools/` unchanged,
+in a scratch copy of this directory, and collects their outputs into
+`../outputs/`; this directory itself is never written to. Its lock chain is
+checked by `../verification/verify_paired_governance.R`.
 
 ---
 
@@ -54,7 +62,7 @@ analysis.
 |---|---|
 | locked population truths | `protocol/truth/normative-population-truth.json` (+ `.sha256`, validation receipt); the per-condition truths are also carried in the `data/` summaries |
 | summary exports of the paired comparison (modules A–E, status inventory) | `data/` — 28 files, byte-identical to the Phase 8 analysis exports of the revision study |
-| summary exports of the confirmatory stage used by the article | `data/historical-sf04-*.csv`, `data/key_numbers_v3.csv` (the confirmatory ledger, SHA-256 `d128c692…`, the same file as `../outputs/key_numbers.csv`), `data/sf04-gate-spec.csv`, `data/cell-efficiency.csv`, `data/stress-audit.csv`, `data/tail-misses.csv` |
+| summary exports of the confirmatory stage used by the article | `data/historical-sf04-*.csv`, `data/key_numbers_v3.csv` (the confirmatory ledger, SHA-256 `d128c692…`, the same file as `../outputs/confirmatory-stage/key_numbers.csv`), `data/sf04-gate-spec.csv`, `data/cell-efficiency.csv`, `data/stress-audit.csv`, `data/tail-misses.csv` |
 | archived SRS artifacts | `data/ppsrs-*` (item and pair H, the 50,000 stored BB draws, seed and draw-count sensitivity) |
 | the scripts | `tools/` and `Makefile` (see *Running the reconstruction*) |
 | the digest manifest | `notes/data-manifest-sha256.txt` (the 32 saved-result files, asserted by `tools/verify_numbers.py`) and `MANIFEST-sha256.txt` (every file in this directory) |
@@ -97,16 +105,33 @@ paired-comparison/
 ├── SOURCES.csv             where each file came from, with source and shipped digests
 ├── PAYLOAD-MAP.csv         the 37 runtime-payload files of protocol/payload-manifest.csv → their copies here
 ├── Makefile                the manuscript's Makefile; `figures` and `tables` run here
-├── notes/                  data-manifest-sha256.txt — the 32 saved-result files
+├── notes/                  data-manifest-sha256.txt — the 32 saved-result files;
+│                           legacy-assets-v7-sha256.txt — the manuscript's pins of the 9 confirmatory-stage display files
 ├── data/                   32 saved-result files (28 revision-study exports, 4 confirmatory-stage files)
 ├── tools/                  build_key_numbers.py, build_tables.py, verify_numbers.py,
 │                           00_common.R, 02_fig2_design.R … 07_supp_figures.R, key_numbers_v5.csv
-├── floats/                 the 17 table floats the article prints (13 generated + 4 confirmatory-stage) and table-bindings.csv
+├── floats/                 the 16 tables the article prints (14 generated + 2 confirmatory-stage), two earlier
+│                           confirmatory-stage tables the manuscript retains but no longer prints, table-bindings.csv
 ├── figures/                the figures the article prints (PDF, PNG previews), historical/ = confirmatory-stage figures
+├── manuscript-records/     the Online Supplement's companion records (see below)
 ├── protocol/               analysis plan, method contract, designs and specs, lock, payload manifest, manifests/, truth/
 └── engine/                 R/ engines, upstream/ constructors, cloud/ environment and smoke, run/ entry points,
                             inventory/ stored SRS inputs and pinned package files, tests/ deterministic receipts
 ```
+
+The manuscript's seven build tools (`preflight.py`, `bundle_source.py`,
+`filter_aux.py` and four `*_v3_reference.*` scripts) are not deposited: they
+act on the manuscript's LaTeX sources and PDFs, which are not part of this
+directory.
+
+**The supplement's companion records.** Appendices E, G and H of the Online
+Supplement cite three records by path, as files supplied with the manuscript:
+`reproducibility/execution-history.txt`, `reproducibility/software-history.txt`
+and `reproducibility/application-provenance.txt`. Their byte copies, with the
+record set's README, the three appendix sources saved before the supplement was
+condensed (`source-excerpts/`) and the set's own digest manifest, are in
+`manuscript-records/`: read the supplement's `reproducibility/…` as
+`paired-comparison/manuscript-records/…`.
 
 Counts and digests: `MANIFEST-sha256.txt`. Provenance of every file:
 `SOURCES.csv` (source path relative to the research workspace, source digest,
@@ -127,8 +152,8 @@ cd paired-comparison
 shasum -a 256 -c MANIFEST-sha256.txt                       # every file here
 ( cd data && shasum -a 256 -c ../notes/data-manifest-sha256.txt )   # the 32 saved-result files
 
-python3 -I tools/build_key_numbers.py      # rebuilds tools/key_numbers_v5.csv (1,399 keys) from data/; byte-identical
-python3 -I tools/build_tables.py --out /tmp/floats-rebuilt   # the 13 generated floats + table-bindings.csv; compare with floats/
+python3 -I tools/build_key_numbers.py      # rebuilds tools/key_numbers_v5.csv (1,402 keys) from data/; byte-identical
+python3 -I tools/build_tables.py --out /tmp/floats-rebuilt   # the 14 generated floats + table-bindings.csv; compare with floats/
 Rscript tools/03_fig3_coverage.R           # one figure; writes figures/fig3_coverage.{pdf,png} in place
 make tables                                # all generated floats, in place
 make figures                               # ledger + all generated figures, in place
@@ -143,10 +168,11 @@ column. Figure PDFs carry a creation timestamp, so compare regenerated figures
 by content, not by bytes.
 
 `tools/verify_numbers.py` is the manuscript's number audit. Its PASS0 (data
-manifest) and PASS1 (ledger and floats rebuilt byte-identically) run here;
-PASS2 and PASS3 grep the manuscript's LaTeX sources and PDFs, which are not
-part of this deposit, so the script stops after PASS1 when run from this
-directory. The `Makefile`'s `pair`, `combined`, `check` and `source` targets
+manifest, confirmatory ledger) and PASS1 (ledger and the 14 generated floats
+rebuilt byte-identically; the 9 confirmatory-stage display files against
+`notes/legacy-assets-v7-sha256.txt`) run here; PASS2 and PASS3 grep the
+manuscript's LaTeX sources and PDFs, which are not part of this deposit, so the
+script stops after PASS1 when run from this directory. The `Makefile`'s `pair`, `combined`, `check` and `source` targets
 likewise belong to the manuscript tree.
 
 ---

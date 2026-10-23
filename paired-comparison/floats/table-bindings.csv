@@ -146,6 +146,7 @@ tab3_srs,srs-comparison.csv,18,interval_length,0.058135901328120729,.0581,
 tab3_srs,srs-comparison.csv,19,lower,0.10064680703953954,.1006,
 tab3_srs,srs-comparison.csv,19,upper,0.1587935305128394,.1588,
 tab3_srs,srs-comparison.csv,19,interval_length,0.058146723473299855,.0581,
+tab3_srs,srs-comparison.csv,15/14,interval_length,1.0136183677675712,1.0136,k_n = 1 + .25/sqrt(337); equals the calibrated/raw interval_length ratio within 1e-9
 tab3_srs,ppsrs-seed-sensitivity-v1.csv,2,calibrated_lower,0.10251168264425,.1025,
 tab3_srs,ppsrs-seed-sensitivity-v1.csv,2,calibrated_upper,0.161841619468715,.1618,
 tab3_srs,ppsrs-seed-sensitivity-v1.csv,3,calibrated_lower,0.102538728689713,.1025,
@@ -162,6 +163,182 @@ tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,5,calibrated_lower,0.10260366655285
 tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,5,calibrated_upper,0.161482850685237,.1615,
 tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,6,calibrated_lower,0.10251168264425,.1025,
 tab3_srs,ppsrs-draw-count-sensitivity-v1.csv,6,calibrated_upper,0.161841619468715,.1618,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,186,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,186,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,186,unconditional_coverage,0x1.def9db22d0e56p-1,.9355,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,186,conditional_mean_length,0x1.48a8d916d27e7p-1,0.6419,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,218,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,218,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,218,unconditional_coverage,0x1.e3126e978d4fep-1,.9435,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,218,conditional_mean_length,0x1.53445a6493ca5p-1,0.6626,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,189,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,189,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,189,unconditional_coverage,0x1.df1a9fbe76c8bp-1,.9357,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,189,conditional_mean_length,0x1.ee2e8fcac38aep-3,0.2413,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,221,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,221,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,221,unconditional_coverage,0x1.e2b020c49ba5ep-1,.9427,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,221,conditional_mean_length,0x1.f975c1cd37fbap-3,0.2468,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,190,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,190,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,190,unconditional_coverage,0x1.e53f7ced91687p-1,.9477,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,190,conditional_mean_length,0x1.5a1c607a3e043p-3,0.1690,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,222,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,222,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,222,unconditional_coverage,0x1.e6c8b43958106p-1,.9507,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,222,conditional_mean_length,0x1.5f9555c758c3p-3,0.1717,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,191,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,191,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,191,unconditional_coverage,0x1.e3d70a3d70a3dp-1,.9450,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,191,conditional_mean_length,0x1.bef01df6ebce2p-4,0.1091,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,223,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,223,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,223,unconditional_coverage,0x1.e5a1cac083127p-1,.9485,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,223,conditional_mean_length,0x1.c60131d816b9cp-4,0.1108,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,192,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,192,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,192,unconditional_coverage,0x1.e4fdf3b645a1dp-1,.9473,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,192,conditional_mean_length,0x1.416111861c20bp-4,0.0785,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,224,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,224,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,224,unconditional_coverage,0x1.e666666666666p-1,.9500,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,224,conditional_mean_length,0x1.44f8e8c94b151p-4,0.0793,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,193,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,193,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,193,unconditional_coverage,0x1.ea1cac083126fp-1,.9573,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,193,conditional_mean_length,0x1.12b93a26f95e3p-4,0.0671,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,225,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,225,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,225,unconditional_coverage,0x1.eb22d0e560419p-1,.9593,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,225,conditional_mean_length,0x1.15cb8825691b6p-4,0.0678,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,178,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,178,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,178,unconditional_coverage,0x1.dcccccccccccdp-1,.9313,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,178,conditional_mean_length,0x1.7b58abaee5202p-1,0.7409,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,210,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,210,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,210,unconditional_coverage,0x1.e24dd2f1a9fbep-1,.9420,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,210,conditional_mean_length,0x1.8796f7f67c11cp-1,0.7648,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,181,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,181,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,181,unconditional_coverage,0x1.e26e978d4fdf4p-1,.9423,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,181,conditional_mean_length,0x1.1034bbe02fbddp-2,0.2658,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,213,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,213,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,213,unconditional_coverage,0x1.e5c28f5c28f5cp-1,.9487,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,213,conditional_mean_length,0x1.166b102644eb1p-2,0.2719,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,182,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,182,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,182,unconditional_coverage,0x1.e7ef9db22d0e5p-1,.9530,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,182,conditional_mean_length,0x1.85360cc302566p-3,0.1900,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,214,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,214,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,214,unconditional_coverage,0x1.e9db22d0e5604p-1,.9567,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,214,conditional_mean_length,0x1.8b5d773b26c66p-3,0.1930,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,183,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,183,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,183,unconditional_coverage,0x1.e4fdf3b645a1dp-1,.9473,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,183,conditional_mean_length,0x1.b648277f699ap-4,0.1070,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,215,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,215,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,215,unconditional_coverage,0x1.e5e353f7ced91p-1,.9490,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,215,conditional_mean_length,0x1.bd3631ca68c91p-4,0.1087,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,184,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,184,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,184,unconditional_coverage,0x1.e76c8b439581p-1,.9520,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,184,conditional_mean_length,0x1.3c1b6235375e6p-4,0.0772,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,216,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,216,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,216,unconditional_coverage,0x1.e8f5c28f5c28fp-1,.9550,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,216,conditional_mean_length,0x1.3fa422726967dp-4,0.0780,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,185,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,185,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,185,unconditional_coverage,0x1.e645a1cac0831p-1,.9497,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,185,conditional_mean_length,0x1.ba0ef83b30133p-5,0.0540,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,217,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,217,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,217,unconditional_coverage,0x1.e78d4fdf3b646p-1,.9523,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,217,conditional_mean_length,0x1.bf0036ff9dc24p-5,0.0546,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,162,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,162,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,162,unconditional_coverage,0x1.df3b645a1cac1p-1,.9360,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,162,conditional_mean_length,0x1.3d63e1c33a2b2p-1,0.6199,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,194,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,194,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,194,unconditional_coverage,0x1.e3b645a1cac08p-1,.9447,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,194,conditional_mean_length,0x1.47a2466cbdbd9p-1,0.6399,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,165,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,165,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,165,unconditional_coverage,0x1.e2f1a9fbe76c9p-1,.9433,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,165,conditional_mean_length,0x1.ee255de07ed32p-3,0.2413,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,197,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,197,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,197,unconditional_coverage,0x1.e6872b020c49cp-1,.9503,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,197,conditional_mean_length,0x1.f96c5a2a7f78cp-3,0.2468,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,166,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,166,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,166,unconditional_coverage,0x1.e4bc6a7ef9db2p-1,.9467,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,166,conditional_mean_length,0x1.5f20d6975c217p-3,0.1714,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,198,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,198,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,198,unconditional_coverage,0x1.e604189374bc7p-1,.9493,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,198,conditional_mean_length,0x1.64ae1b06ccb66p-3,0.1742,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,167,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,167,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,167,unconditional_coverage,0x1.e4dd2f1a9fbe7p-1,.9470,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,167,conditional_mean_length,0x1.b12370217505bp-4,0.1057,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,199,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,199,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,199,unconditional_coverage,0x1.e70a3d70a3d71p-1,.9513,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,199,conditional_mean_length,0x1.b7fca8bb1b7bcp-4,0.1074,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,168,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,168,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,168,unconditional_coverage,0x1.e3d70a3d70a3dp-1,.9450,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,168,conditional_mean_length,0x1.3a10adf6d832bp-4,0.0767,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,200,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,200,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,200,unconditional_coverage,0x1.e49ba5e353f7dp-1,.9465,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,200,conditional_mean_length,0x1.3d9396230cf02p-4,0.0775,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,169,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,169,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,169,unconditional_coverage,0x1.e353f7ced9168p-1,.9440,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,169,conditional_mean_length,0x1.033285f94477bp-4,0.0633,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,201,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,201,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,201,unconditional_coverage,0x1.e5810624dd2f2p-1,.9483,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,201,conditional_mean_length,0x1.061863b39127cp-4,0.0640,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,170,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,170,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,170,unconditional_coverage,0x1.dcccccccccccdp-1,.9313,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,170,conditional_mean_length,0x1.60c6817eaa271p-1,0.6890,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,202,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,202,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,202,unconditional_coverage,0x1.e0c49ba5e353fp-1,.9390,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,202,conditional_mean_length,0x1.6c2943cf4668ep-1,0.7113,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,173,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,173,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,173,unconditional_coverage,0x1.e147ae147ae14p-1,.9400,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,173,conditional_mean_length,0x1.0633399ca3d6fp-2,0.2561,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,205,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,205,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,205,unconditional_coverage,0x1.e374bc6a7ef9ep-1,.9443,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,205,conditional_mean_length,0x1.0c2f1897d5ca9p-2,0.2619,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,174,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,174,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,174,unconditional_coverage,0x1.e4dd2f1a9fbe7p-1,.9470,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,174,conditional_mean_length,0x1.762fbcd807c97p-3,0.1827,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,206,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,206,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,206,unconditional_coverage,0x1.e6e978d4fdf3bp-1,.9510,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,206,conditional_mean_length,0x1.7c1a56893ecb1p-3,0.1856,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,175,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,175,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,175,unconditional_coverage,0x1.e3126e978d4fep-1,.9435,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,175,conditional_mean_length,0x1.a8d7d7df06405p-4,0.1037,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,207,scheduled_n,4000,"4,000",Common scheduled count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,207,total_undefined_n,0,0,Common undefined count in table note
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,207,unconditional_coverage,0x1.e4dd2f1a9fbe7p-1,.9470,
+tabF1_cells_comparison,historical-sf04-cell_metrics-v1.csv,207,conditional_mean_length,0x1.af8f7cc39f198p-4,0.1054,
 tabF4_fresh_coverage,core-cells.csv,195,target_H,0.14999999999999999,.150,
 tabF4_fresh_coverage,core-cells.csv,195,coverage,0.93974999999999997,.9397,
 tabF4_fresh_coverage,core-cells.csv,194,coverage,0.93225000000000002,.9323,
@@ -386,20 +563,18 @@ tabF4_fresh_coverage,core-cells.csv,124,coverage,0.95050000000000001,.9505,
 tabF4_fresh_coverage,core-cells.csv,125,coverage,0.95350000000000001,.9535,
 tabF4_fresh_coverage,core-cells.csv,126,coverage,0.94850000000000001,.9485,
 tabF4_fresh_coverage,core-cells.csv,127,coverage,0.95199999999999996,.9520,
-tabF5_fresh_yield,core-cells.csv,195,target_H,0.14999999999999999,.150,
-tabF5_fresh_yield,core-cells.csv,195,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,194,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,196,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,197,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,198,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,199,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,203,target_H,0.29999999999999999,.300,
-tabF5_fresh_yield,core-cells.csv,203,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,202,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,204,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,205,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,206,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,207,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,195,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,194,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,196,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,197,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,198,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,199,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,203,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,202,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,204,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,205,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,206,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,207,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
 tabF5_fresh_yield,core-cells.csv,211,target_H,0.32000000000000001,.320,
 tabF5_fresh_yield,core-cells.csv,211,interval_yield,1,1.0000,
 tabF5_fresh_yield,core-cells.csv,210,interval_yield,1,1.0000,
@@ -407,41 +582,36 @@ tabF5_fresh_yield,core-cells.csv,212,interval_yield,1,1.0000,
 tabF5_fresh_yield,core-cells.csv,213,interval_yield,1,1.0000,
 tabF5_fresh_yield,core-cells.csv,214,interval_yield,0,.0000,
 tabF5_fresh_yield,core-cells.csv,215,interval_yield,0,.0000,
-tabF5_fresh_yield,core-cells.csv,219,target_H,0.25,.250,
-tabF5_fresh_yield,core-cells.csv,219,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,218,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,220,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,221,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,222,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,223,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,227,target_H,0.29499999999999998,.295,
-tabF5_fresh_yield,core-cells.csv,227,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,226,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,228,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,229,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,230,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,231,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,235,target_H,0.28000000000000003,.280,
-tabF5_fresh_yield,core-cells.csv,235,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,234,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,236,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,237,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,238,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,239,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,243,target_H,0.30499999999999999,.305,
-tabF5_fresh_yield,core-cells.csv,243,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,242,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,244,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,245,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,246,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,247,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,251,target_H,0.45000000000000001,.450,
-tabF5_fresh_yield,core-cells.csv,251,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,250,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,252,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,253,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,254,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,255,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,219,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,218,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,220,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,221,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,222,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,223,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,227,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,226,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,228,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,229,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,230,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,231,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,235,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,234,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,236,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,237,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,238,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,239,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,243,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,242,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,244,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,245,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,246,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,247,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,251,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,250,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,252,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,253,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,254,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,255,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
 tabF5_fresh_yield,core-cells.csv,131,target_H,0.14999999999999999,.150,
 tabF5_fresh_yield,core-cells.csv,131,interval_yield,1,1.0000,
 tabF5_fresh_yield,core-cells.csv,130,interval_yield,1,1.0000,
@@ -463,55 +633,48 @@ tabF5_fresh_yield,core-cells.csv,148,interval_yield,0,.0000,
 tabF5_fresh_yield,core-cells.csv,149,interval_yield,0,.0000,
 tabF5_fresh_yield,core-cells.csv,150,interval_yield,0,.0000,
 tabF5_fresh_yield,core-cells.csv,151,interval_yield,0,.0000,
-tabF5_fresh_yield,core-cells.csv,155,target_H,0.25,.250,
-tabF5_fresh_yield,core-cells.csv,155,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,154,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,156,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,157,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,158,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,159,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,163,target_H,0.29499999999999998,.295,
-tabF5_fresh_yield,core-cells.csv,163,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,162,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,164,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,165,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,166,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,167,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,171,target_H,0.28000000000000003,.280,
-tabF5_fresh_yield,core-cells.csv,171,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,170,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,172,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,173,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,174,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,175,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,179,target_H,0.30499999999999999,.305,
-tabF5_fresh_yield,core-cells.csv,179,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,178,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,180,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,181,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,182,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,183,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,187,target_H,0.45000000000000001,.450,
-tabF5_fresh_yield,core-cells.csv,187,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,186,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,188,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,189,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,190,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,191,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,3,target_H,0.14999999999999999,.150,
-tabF5_fresh_yield,core-cells.csv,3,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,2,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,4,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,5,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,6,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,7,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,11,target_H,0.29999999999999999,.300,
-tabF5_fresh_yield,core-cells.csv,11,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,10,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,12,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,13,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,14,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,15,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,155,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,154,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,156,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,157,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,158,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,159,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,163,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,162,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,164,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,165,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,166,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,167,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,171,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,170,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,172,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,173,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,174,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,175,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,179,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,178,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,180,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,181,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,182,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,183,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,187,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,186,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,188,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,189,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,190,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,191,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,3,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,2,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,4,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,5,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,6,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,7,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,11,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,10,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,12,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,13,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,14,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,15,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
 tabF5_fresh_yield,core-cells.csv,19,target_H,0.32000000000000001,.320,
 tabF5_fresh_yield,core-cells.csv,19,interval_yield,1,1.0000,
 tabF5_fresh_yield,core-cells.csv,18,interval_yield,1,1.0000,
@@ -519,55 +682,48 @@ tabF5_fresh_yield,core-cells.csv,20,interval_yield,1,1.0000,
 tabF5_fresh_yield,core-cells.csv,21,interval_yield,1,1.0000,
 tabF5_fresh_yield,core-cells.csv,22,interval_yield,0,.0000,
 tabF5_fresh_yield,core-cells.csv,23,interval_yield,0,.0000,
-tabF5_fresh_yield,core-cells.csv,27,target_H,0.25,.250,
-tabF5_fresh_yield,core-cells.csv,27,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,26,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,28,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,29,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,30,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,31,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,35,target_H,0.29499999999999998,.295,
-tabF5_fresh_yield,core-cells.csv,35,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,34,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,36,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,37,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,38,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,39,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,43,target_H,0.28000000000000003,.280,
-tabF5_fresh_yield,core-cells.csv,43,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,42,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,44,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,45,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,46,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,47,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,51,target_H,0.30499999999999999,.305,
-tabF5_fresh_yield,core-cells.csv,51,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,50,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,52,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,53,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,54,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,55,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,59,target_H,0.45000000000000001,.450,
-tabF5_fresh_yield,core-cells.csv,59,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,58,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,60,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,61,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,62,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,63,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,67,target_H,0.14999999999999999,.150,
-tabF5_fresh_yield,core-cells.csv,67,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,66,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,68,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,69,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,70,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,71,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,75,target_H,0.29999999999999999,.300,
-tabF5_fresh_yield,core-cells.csv,75,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,74,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,76,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,77,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,78,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,79,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,27,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,26,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,28,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,29,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,30,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,31,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,35,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,34,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,36,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,37,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,38,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,39,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,43,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,42,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,44,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,45,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,46,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,47,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,51,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,50,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,52,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,53,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,54,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,55,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,59,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,58,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,60,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,61,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,62,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,63,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,67,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,66,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,68,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,69,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,70,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,71,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,75,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,74,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,76,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,77,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,78,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,79,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
 tabF5_fresh_yield,core-cells.csv,83,target_H,0.32000000000000001,.320,
 tabF5_fresh_yield,core-cells.csv,83,interval_yield,1,1.0000,
 tabF5_fresh_yield,core-cells.csv,82,interval_yield,1,1.0000,
@@ -575,41 +731,36 @@ tabF5_fresh_yield,core-cells.csv,84,interval_yield,1,1.0000,
 tabF5_fresh_yield,core-cells.csv,85,interval_yield,0.93999999999999995,.9400,
 tabF5_fresh_yield,core-cells.csv,86,interval_yield,0,.0000,
 tabF5_fresh_yield,core-cells.csv,87,interval_yield,0,.0000,
-tabF5_fresh_yield,core-cells.csv,91,target_H,0.25,.250,
-tabF5_fresh_yield,core-cells.csv,91,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,90,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,92,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,93,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,94,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,95,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,99,target_H,0.29499999999999998,.295,
-tabF5_fresh_yield,core-cells.csv,99,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,98,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,100,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,101,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,102,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,103,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,107,target_H,0.28000000000000003,.280,
-tabF5_fresh_yield,core-cells.csv,107,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,106,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,108,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,109,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,110,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,111,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,115,target_H,0.30499999999999999,.305,
-tabF5_fresh_yield,core-cells.csv,115,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,114,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,116,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,117,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,118,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,119,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,123,target_H,0.45000000000000001,.450,
-tabF5_fresh_yield,core-cells.csv,123,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,122,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,124,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,125,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,126,interval_yield,1,1.0000,
-tabF5_fresh_yield,core-cells.csv,127,interval_yield,1,1.0000,
+tabF5_fresh_yield,core-cells.csv,91,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,90,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,92,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,93,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,94,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,95,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,99,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,98,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,100,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,101,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,102,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,103,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,107,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,106,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,108,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,109,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,110,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,111,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,115,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,114,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,116,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,117,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,118,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,119,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,123,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,122,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,124,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,125,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,126,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
+tabF5_fresh_yield,core-cells.csv,127,interval_yield,1,1.0000,Displayed by common note: all unlisted cell--method yields equal 1.0000
 tabF6_fresh_length,core-cells.csv,195,target_H,0.14999999999999999,.150,
 tabF6_fresh_length,core-cells.csv,195,defined_length_mean,0.66194937011331667,0.6619,
 tabF6_fresh_length,core-cells.csv,194,defined_length_mean,0.64125301795300638,0.6413,
@@ -1550,6 +1701,36 @@ tabF10_draws,draw-sensitivity.csv,13,coverage,0.95399999999999996,.9540,
 tabF10_draws,draw-sensitivity.csv,13,coverage_mcse,0.0093684577172552831,.0094,
 tabF10_draws,draw-sensitivity.csv,13,interval_yield,0.96199999999999997,.9620,
 tabF10_draws,draw-sensitivity.csv,13,defined_length_mean,1.552615779776656,1.5526,
+tabF11_status,all-status-warning-groups.csv,2-257,(row count),256,256,module A: number of group rows
+tabF11_status,all-status-warning-groups.csv,2-257,actual_outer_rows,864000,"864,000",module A: sum over rows
+tabF11_status,all-status-warning-groups.csv,2-257,status_counts,784829,"784,829","module A: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,2-257,actual_outer_rows - status_counts(defined),79171,"79,171",module A: rows minus defined
+tabF11_status,all-status-warning-groups.csv,2-257,warning_row_count,28106,"28,106",module A: sum over rows
+tabF11_status,all-status-warning-groups.csv,258-337,(row count),80,80,module B: number of group rows
+tabF11_status,all-status-warning-groups.csv,258-337,actual_outer_rows,320000,"320,000",module B: sum over rows
+tabF11_status,all-status-warning-groups.csv,258-337,status_counts,288645,"288,645","module B: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,258-337,actual_outer_rows - status_counts(defined),31355,"31,355",module B: rows minus defined
+tabF11_status,all-status-warning-groups.csv,258-337,warning_row_count,0,0,module B: sum over rows
+tabF11_status,all-status-warning-groups.csv,338-433,(row count),96,96,module C: number of group rows
+tabF11_status,all-status-warning-groups.csv,338-433,actual_outer_rows,384000,"384,000",module C: sum over rows
+tabF11_status,all-status-warning-groups.csv,338-433,status_counts,351823,"351,823","module C: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,338-433,actual_outer_rows - status_counts(defined),32177,"32,177",module C: rows minus defined
+tabF11_status,all-status-warning-groups.csv,338-433,warning_row_count,0,0,module C: sum over rows
+tabF11_status,all-status-warning-groups.csv,434-577,(row count),144,144,module D: number of group rows
+tabF11_status,all-status-warning-groups.csv,434-577,actual_outer_rows,28800,"28,800",module D: sum over rows
+tabF11_status,all-status-warning-groups.csv,434-577,status_counts,28725,"28,725","module D: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,434-577,actual_outer_rows - status_counts(defined),75,75,module D: rows minus defined
+tabF11_status,all-status-warning-groups.csv,434-577,warning_row_count,1,1,module D: sum over rows
+tabF11_status,all-status-warning-groups.csv,578-597,(row count),20,20,module E: number of group rows
+tabF11_status,all-status-warning-groups.csv,578-597,actual_outer_rows,20,20,module E: sum over rows
+tabF11_status,all-status-warning-groups.csv,578-597,status_counts,17,17,"module E: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,578-597,actual_outer_rows - status_counts(defined),3,3,module E: rows minus defined
+tabF11_status,all-status-warning-groups.csv,578-597,warning_row_count,0,0,module E: sum over rows
+tabF11_status,all-status-warning-groups.csv,2-597,(row count),596,596,module Total: number of group rows
+tabF11_status,all-status-warning-groups.csv,2-597,actual_outer_rows,1596820,"1,596,820",module Total: sum over rows
+tabF11_status,all-status-warning-groups.csv,2-597,status_counts,1454039,"1,454,039","module Total: sum of OK, OK_WITH_UNDEFINED_DRAWS, OK_WITH_WARNINGS"
+tabF11_status,all-status-warning-groups.csv,2-597,actual_outer_rows - status_counts(defined),142781,"142,781",module Total: rows minus defined
+tabF11_status,all-status-warning-groups.csv,2-597,warning_row_count,28107,"28,107",module Total: sum over rows
 tabG2_srs_all,srs-comparison.csv,3,lower,0.10175084734582467,.1018,
 tabG2_srs_all,srs-comparison.csv,3,upper,0.1614384688103303,.1614,
 tabG2_srs_all,srs-comparison.csv,3,interval_length,0.059687621464505639,.0597,
