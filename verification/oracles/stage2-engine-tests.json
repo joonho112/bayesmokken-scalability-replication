@@ -1,0 +1,81 @@
+{
+  "schema": "stage2-engine-tests-1",
+  "files_placed": 83,
+  "layout": "paired-comparison/SOURCES.csv source paths, rebuilt in a temporary directory",
+  "python": "3.13.2",
+  "results": [
+    {
+      "test": "test-comparators.R",
+      "exit": 0,
+      "last_line": "PASS: 64 integrated fixed-input checks; RNG unchanged",
+      "status": "passed",
+      "receipt": "comparator-integration.json",
+      "deposited_checks": 64,
+      "rerun_checks": 64,
+      "status_deposited": "PASS",
+      "status_rerun": "PASS",
+      "missing": [],
+      "extra": [],
+      "not_true": [],
+      "detail_differs": [],
+      "identical_checks": true
+    },
+    {
+      "test": "test-runner.R",
+      "exit": 0,
+      "last_line": "PASS: 49 deterministic runner checks",
+      "status": "passed",
+      "receipt": "runner-validation.json",
+      "deposited_checks": 49,
+      "rerun_checks": 49,
+      "status_deposited": "PASS",
+      "status_rerun": "PASS",
+      "missing": [],
+      "extra": [],
+      "not_true": [],
+      "detail_differs": [],
+      "identical_checks": true
+    },
+    {
+      "test": "test-runner-extension.R",
+      "exit": 0,
+      "last_line": "PASS: 57 runner extension checks; 49 baseline compatibility checks",
+      "status": "passed",
+      "receipt": "runner-extension-validation.json",
+      "deposited_checks": 57,
+      "rerun_checks": 57,
+      "status_deposited": "PASS",
+      "status_rerun": "PASS",
+      "missing": [],
+      "extra": [],
+      "not_true": [],
+      "detail_differs": [],
+      "identical_checks": true
+    },
+    {
+      "test": "test-sample-factory.R",
+      "exit": 0,
+      "last_line": "PASS: 54 descriptors, all4 families, cached verified files, seed/platform guards; zero RNG draws",
+      "status": "passed",
+      "receipt": "sample-factory-validation.json",
+      "deposited_checks": 28,
+      "rerun_checks": 28,
+      "status_deposited": "PASS_DETERMINISTIC_GCP_RANDOM_PARITY_PENDING_PHASE6",
+      "status_rerun": "PASS_DETERMINISTIC_GCP_RANDOM_PARITY_PENDING_PHASE6",
+      "missing": [],
+      "extra": [],
+      "not_true": [],
+      "detail_differs": [],
+      "identical_checks": true
+    },
+    {
+      "test": "theory-fixtures.py",
+      "exit": 0,
+      "last_line": "}",
+      "status": "passed"
+    }
+  ],
+  "passed": 5,
+  "refused_off_cloud": 0,
+  "failed": 0
+}

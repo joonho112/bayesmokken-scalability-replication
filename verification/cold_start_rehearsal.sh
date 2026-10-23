@@ -15,6 +15,14 @@
 # name contains a space silently resolves to a path that does not exist. That
 # is not hypothetical -- it broke 00_setup.R here and was found by this test.
 #
+# Both output layers are deleted from the copy first, so the article layer
+# (outputs/) and the confirmatory stage (outputs/confirmatory-stage/) are
+# genuinely rebuilt. No step uses the network.
+#
+# The package oracle runs against the pinned bayesmokken when the library that
+# holds it is named in BAYESMOKKEN_LIB; otherwise it reports "skip", as it does
+# for a reader without the pinned version.
+#
 # The temporary copy is removed on exit. Nothing touches the real package.
 # =============================================================================
 set -uo pipefail
@@ -51,7 +59,8 @@ printf -- '---------------------------------------------------------------------
 # Copy the package as a reader would receive it: without build outputs, so the
 # rehearsal genuinely rebuilds rather than checking what is already there.
 cp -a "$ROOT" "$COPY"
-rm -rf "$COPY/outputs/figures" "$COPY/outputs/floats" "$COPY/outputs/key_numbers.csv"
+rm -rf "$COPY/outputs/figures" "$COPY/outputs/floats" "$COPY/outputs/key_numbers.csv" \
+       "$COPY/outputs/confirmatory-stage"
 rm -rf "$COPY/.git" "$COPY/docs/_book" "$COPY/docs/.quarto"
 
 step "00_setup.R"                    Rscript "$COPY/00_setup.R"
@@ -59,12 +68,17 @@ step "exhibits/00_build_all.R"       Rscript "$COPY/exhibits/00_build_all.R"
 step "verify_numeric_basis.R"        Rscript "$COPY/verification/verify_numeric_basis.R"
 step "verify_reobtainment.R"         Rscript "$COPY/verification/verify_reobtainment.R"
 step "verify_reproduction.R"         Rscript "$COPY/verification/verify_reproduction.R"
+step "verify_manuscript_numbers_v7.py" python3 "$COPY/verification/verify_manuscript_numbers_v7.py"
 step "verify_manuscript_numbers.R"   Rscript "$COPY/verification/verify_manuscript_numbers.R"
 step "verify_semantics.R"            Rscript "$COPY/verification/verify_semantics.R"
 step "verify_governance.R"           Rscript "$COPY/verification/verify_governance.R"
+step "verify_paired_governance.R"    Rscript "$COPY/verification/verify_paired_governance.R"
 step "verify_quarantine.py"          python3 "$COPY/verification/verify_quarantine.py"
 step "without reference-code"        bash "$COPY/verification/rehearse_without_reference_code.sh"
 step "oracles/run_oracles.R"         Rscript "$COPY/verification/oracles/run_oracles.R"
+step "oracles/package_oracle.R"      Rscript "$COPY/verification/oracles/package_oracle.R" \
+                                       ${BAYESMOKKEN_LIB:+--lib "$BAYESMOKKEN_LIB"}
+step "oracles/stage2_engine_tests.py" python3 "$COPY/verification/oracles/stage2_engine_tests.py"
 step "quarto render docs"            quarto render "$COPY/docs"
 step "verify_guide_assets.py"        python3 "$COPY/verification/verify_guide_assets.py"
 

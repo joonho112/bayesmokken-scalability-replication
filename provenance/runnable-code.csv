@@ -13,6 +13,7 @@ exhibits/05_fig5_stress.R,build-support
 exhibits/06_fig6_ppsrs.R,build-support
 exhibits/07_tables.R,build-support
 exhibits/08_osm_figures.R,build-support
+exhibits/10_article_v7.R,build-support
 verification/_upstream_verify_numbers.R,entrypoint
 verification/build_expected.R,entrypoint
 verification/check_guide_links.py,entrypoint
@@ -23,7 +24,9 @@ verification/oracles/binary-fixture/verify-selected-binary.R,entrypoint
 verification/oracles/derivatives/check-binary-derivative.R,entrypoint
 verification/oracles/derivatives/tie-directional-example.R,entrypoint
 verification/oracles/mokken/generate-binary-oracle.R,entrypoint
+verification/oracles/package_oracle.R,entrypoint
 verification/oracles/run_oracles.R,entrypoint
+verification/oracles/stage2_engine_tests.py,entrypoint
 verification/oracles/theory/check-regular-continuity-bound.R,entrypoint
 verification/oracles/truth/binary-truth.R,entrypoint
 verification/rehearse_without_reference_code.sh,entrypoint
@@ -32,7 +35,9 @@ verification/update_release_registry.py,entrypoint
 verification/verify_governance.R,entrypoint
 verification/verify_guide_assets.py,entrypoint
 verification/verify_manuscript_numbers.R,entrypoint
+verification/verify_manuscript_numbers_v7.py,entrypoint
 verification/verify_numeric_basis.R,entrypoint
+verification/verify_paired_governance.R,entrypoint
 verification/verify_quarantine.py,entrypoint
 verification/verify_reobtainment.R,entrypoint
 verification/verify_reproduction.R,entrypoint

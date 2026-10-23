@@ -1,0 +1,122 @@
+{
+  "schema": "package-oracle-1",
+  "package": "bayesmokken",
+  "version": "0.10.0",
+  "pinned": "0.10.0",
+  "library": "scratch library (--lib)",
+  "R": "R version 4.6.0 (2026-04-24)",
+  "ledger": "outputs/key_numbers.csv (the article's rebuilt ledger)",
+  "draws": "paired-comparison/data/ppsrs-bb-scale-h-draws-v1.rds (50,000 stored BB draws)",
+  "checks": [
+    {
+      "check": "deterministic scale H",
+      "value": 0.130205929962575,
+      "reference": 0.130205929962577,
+      "reference_key": "ppsrs_h",
+      "abs_diff": 1.66533453693773e-15,
+      "tolerance": 1e-12,
+      "result": "PASS"
+    },
+    {
+      "check": "complete cases",
+      "value": 337,
+      "reference": 337,
+      "reference_key": "srs_n",
+      "abs_diff": 0,
+      "tolerance": 0,
+      "result": "PASS"
+    },
+    {
+      "check": "raw equal-tail lower",
+      "value": 0.102910243347665,
+      "reference": 0.102910243347665,
+      "reference_key": "srs_rawbb_lower",
+      "abs_diff": 1.38777878078145e-17,
+      "tolerance": 1e-12,
+      "result": "PASS"
+    },
+    {
+      "check": "raw equal-tail upper",
+      "value": 0.161443058765301,
+      "reference": 0.161443058765301,
+      "reference_key": "srs_rawbb_upper",
+      "abs_diff": 0,
+      "tolerance": 1e-12,
+      "result": "PASS"
+    },
+    {
+      "check": "calibrated lower",
+      "value": 0.10251168264425,
+      "reference": 0.10251168264425,
+      "reference_key": "srs_calibratedbb_lower",
+      "abs_diff": 1.38777878078145e-17,
+      "tolerance": 1e-12,
+      "result": "PASS"
+    },
+    {
+      "check": "calibrated upper",
+      "value": 0.161841619468715,
+      "reference": 0.161841619468715,
+      "reference_key": "srs_calibratedbb_upper",
+      "abs_diff": 0,
+      "tolerance": 1e-12,
+      "result": "PASS"
+    },
+    {
+      "check": "width multiplier",
+      "value": 1.01361836776757,
+      "reference": 1.01361836776757,
+      "reference_key": "srs_width_multiplier",
+      "abs_diff": 0,
+      "tolerance": 1e-12,
+      "result": "PASS"
+    },
+    {
+      "check": "defined draws",
+      "value": 50000,
+      "reference": 50000,
+      "reference_key": "srs-comparison.csv defined_draws",
+      "abs_diff": 0,
+      "tolerance": 0,
+      "result": "PASS"
+    },
+    {
+      "check": "total draws",
+      "value": 50000,
+      "reference": 50000,
+      "reference_key": "srs-comparison.csv total_draws",
+      "abs_diff": 0,
+      "tolerance": 0,
+      "result": "PASS"
+    },
+    {
+      "check": "the Appendix H call runs",
+      "value": "OK",
+      "reference": "OK",
+      "reference_key": "status",
+      "abs_diff": null,
+      "tolerance": 0,
+      "result": "PASS"
+    },
+    {
+      "check": "mirrored bb-interval.R unchanged",
+      "value": "7 / 7 computational functions identical; display method not compared: print.bm_h_interval",
+      "reference": "0.9.0 pin (commit 2cfcf40)",
+      "reference_key": "source-manifest.json",
+      "abs_diff": null,
+      "tolerance": 0,
+      "result": "PASS"
+    },
+    {
+      "check": "mirrored validate-data.R unchanged",
+      "value": "6 / 6 computational functions identical",
+      "reference": "0.9.0 pin (commit 2cfcf40)",
+      "reference_key": "source-manifest.json",
+      "abs_diff": null,
+      "tolerance": 0,
+      "result": "PASS"
+    }
+  ],
+  "passed": 12,
+  "total": 12
+}

@@ -1,10 +1,15 @@
 #!/usr/bin/env Rscript
 # =============================================================================
-# verification/verify_manuscript_numbers.R -- does the REBUILT ledger agree
-# with the paper?
+# verification/verify_manuscript_numbers.R -- does the REBUILT confirmatory-
+# stage ledger agree with the paper that first reported the stage?
 #
 #     Rscript exhibits/00_build_all.R          # first
 #     Rscript verification/verify_manuscript_numbers.R
+#
+# The paper here is the v3 manuscript, which reported the confirmatory stage
+# alone, and the ledger is outputs/confirmatory-stage/key_numbers.csv. The
+# article (manuscript v7) has its own concordance gate,
+# verify_manuscript_numbers_v7.py.
 #
 # Two passes, and the distinction matters.
 #
@@ -47,7 +52,7 @@ LEDGER_SHA256 <- "d128c692ce2b3c2111a76e620e39b604fd05f13fb3a4273f6295386c0029f1
 
 KEY_PATH <- file.path(PATHS$out_root, "key_numbers.csv")
 if (!file.exists(KEY_PATH)) {
-  cat("FAIL  outputs/key_numbers.csv missing -- run exhibits/00_build_all.R first\n")
+  cat("FAIL  outputs/confirmatory-stage/key_numbers.csv missing -- run exhibits/00_build_all.R first\n")
   quit(status = 1L)
 }
 

@@ -38,6 +38,10 @@ def licence(rel):
         if rel.startswith(("paired-comparison/floats/", "paired-comparison/figures/")) \
                 or rel == "paired-comparison/tools/key_numbers_v5.csv":
             return "generated-exhibit", "CC-BY-4.0"
+        if rel.startswith("paired-comparison/manuscript-records/"):
+            # The manuscript's reproducibility records, copied byte for byte
+            # because the supplement cites them by path.
+            return "manuscript-record", "CC-BY-4.0"
         return "documentation-or-metadata", "CC-BY-4.0"
     if rel.startswith(("common/", "exhibits/", "verification/", "reference-code/")):
         return "code-or-code-documentation", "MIT"
@@ -45,7 +49,10 @@ def licence(rel):
         return "third-party-responses", "CC-BY-4.0-upstream-Caliciuri-et-al"
     if rel.startswith("data-frozen/"):
         return "frozen-evidence", "CC-BY-4.0"
+    if rel.startswith("outputs/confirmatory-stage/"):
+        return "generated-exhibit-confirmatory-stage", "CC-BY-4.0"
     if rel.startswith("outputs/"):
+        # what the article prints, in the manuscript's own layout
         return "generated-exhibit", "CC-BY-4.0"
     if rel.startswith("docs/"):
         return "replication-guide", "CC-BY-4.0"

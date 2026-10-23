@@ -6,10 +6,20 @@
 #     Rscript exhibits/00_build_all.R          # first
 #     Rscript verification/verify_reproduction.R
 #
-# Compares outputs/ against verification/expected/exhibit-parity.csv, which
-# holds digests taken from the PUBLISHED manuscript build -- not from this
-# package. So a pass means the rebuild agrees with print, not merely with
-# itself.
+# Two layers, each compared against digests taken from a PUBLISHED manuscript
+# build -- not from this package. So a pass means the rebuild agrees with
+# print, not merely with itself.
+#
+#   the article          outputs/ against verification/expected/exhibit-parity.csv
+#                        (manuscript v7: 11 figures, 16 floats) and the ledger
+#                        against expected/key_numbers-manuscript.csv
+#   the confirmatory     outputs/confirmatory-stage/ against
+#   stage                verification/expected/confirmatory-stage/ (the v3 build
+#                        that first printed the stage's exhibits)
+#
+# Then one check that no digest can make: the two confirmatory-stage tables v7
+# prints are v7's own bytes (their layout and captions changed), so their
+# numeric cells are compared with the stage-1 tables rebuilt from frozen data.
 #
 # TWO PARITY METHODS, AND WHY THEY DIFFER
 #
@@ -40,7 +50,22 @@ suppressPackageStartupMessages(library(digest))
 
 cfg <- yaml::read_yaml(PATHS$config)
 DPI <- cfg$gates$render_dpi
-EXPECTED_MANIFEST_SHA256 <- "644f6f0d9bccd57333f259a7c244765a8b89f001069acbac41ee3ad5dcd9d47c"
+
+# Digests of the two parity manifests. Changing either is a deliberate act that
+# belongs in a phase log (both were set in Phase 5 of the 2.0.0 update).
+LAYERS <- list(
+  list(label    = "article (manuscript v7)",
+       manifest = file.path(PATHS$expected, "exhibit-parity.csv"),
+       pinned   = "c17d76b0557f3797f4704ef3ae5216f0817fe9e81239d3b364e21846afa2cc61",
+       ledger   = file.path(PATHS$art_root, "key_numbers.csv"),
+       ref      = file.path(PATHS$expected, "key_numbers-manuscript.csv")),
+  list(label    = "confirmatory stage",
+       manifest = file.path(PATHS$expected, "confirmatory-stage", "exhibit-parity.csv"),
+       pinned   = "2a15987adc6f76b68f60315da99a5a65bea45c00549c0af980c2732f19bc3e1c",
+       ledger   = file.path(PATHS$out_root, "key_numbers.csv"),
+       ref      = file.path(PATHS$expected, "confirmatory-stage", "key_numbers-manuscript.csv"))
+)
+LEGACY_TABLES <- c("tabF3_stress", "tabG1_items")
 
 render_digest <- function(pdf) {
   tmp <- tempfile()
@@ -59,76 +84,88 @@ page_geometry <- function(pdf) {
   trimws(sub("^Page size:\\s*", "", line[1]))
 }
 
-manifest_path <- file.path(PATHS$expected, "exhibit-parity.csv")
-manifest_digest <- digest(file = manifest_path, algo = "sha256")
-if (!identical(manifest_digest, EXPECTED_MANIFEST_SHA256)) {
-  cat("FAIL  immutable published-manuscript parity manifest changed\n")
-  quit(status = 1L)
-}
-exp <- read.csv(manifest_path,
-                stringsAsFactors = FALSE)
-if (length(unique(exp$target_source)) != 1L ||
-    !identical(unique(exp$target_source), "published manuscript build")) {
-  cat("FAIL  parity target is not the published manuscript build\n")
-  quit(status = 1L)
-}
-
-cat("\nexhibit reproduction\n")
-cat("target: ", unique(exp$target_source), "\n", sep = "")
-cat("render: ", DPI, " dpi\n", sep = "")
-cat(strrep("-", 72), "\n", sep = "")
-
-pass <- 0L; fail <- 0L; notes <- character()
-
-for (i in seq_len(nrow(exp))) {
-  r <- exp[i, ]
-  f <- file.path(PATHS$root, r$output_path)
-  if (!file.exists(f)) {
-    cat(sprintf("%-6s %-26s %s\n", "MISS", r$exhibit_id, "not built"))
-    fail <- fail + 1L; next
+check_layer <- function(L) {
+  cat("\n", L$label, "\n", strrep("-", 72), "\n", sep = "")
+  if (!identical(digest(file = L$manifest, algo = "sha256"), L$pinned)) {
+    cat("FAIL  immutable published-manuscript parity manifest changed\n")
+    return(c(pass = 0L, fail = 1L))
   }
-  if (grepl("^byte", r$parity_method)) {
-    got <- digest(file = f, algo = "sha256")
-    ok <- identical(got, r$digest)
-    cat(sprintf("%-6s %-26s %s\n", if (ok) "ok" else "FAIL", r$exhibit_id,
-                if (ok) "byte-identical" else paste0("digest ", substr(got, 1, 12), "...")))
+  exp <- read.csv(L$manifest, stringsAsFactors = FALSE)
+  if (!identical(unique(exp$target_source), "published manuscript build")) {
+    cat("FAIL  parity target is not the published manuscript build\n")
+    return(c(pass = 0L, fail = 1L))
+  }
+  pass <- 0L; fail <- 0L; notes <- character()
+  for (i in seq_len(nrow(exp))) {
+    r <- exp[i, ]
+    f <- file.path(PATHS$root, r$output_path)
+    if (!file.exists(f)) {
+      cat(sprintf("%-6s %-30s %s\n", "MISS", r$exhibit_id, "not built"))
+      fail <- fail + 1L; next
+    }
+    if (grepl("^byte", r$parity_method)) {
+      got <- digest(file = f, algo = "sha256")
+      ok <- identical(got, r$digest)
+      cat(sprintf("%-6s %-30s %s\n", if (ok) "ok" else "FAIL", r$exhibit_id,
+                  if (ok) "byte-identical" else paste0("digest ", substr(got, 1, 12), "...")))
+    } else {
+      geo <- page_geometry(f)
+      got <- render_digest(f)
+      geo_ok <- identical(geo, r$geometry)
+      pix_ok <- identical(got, r$digest)
+      ok <- geo_ok && pix_ok
+      msg <- if (ok) "geometry + pixels match"
+             else if (!geo_ok) paste0("GEOMETRY ", geo, " != ", r$geometry)
+             else "pixels differ (see the known-limit note in this file's header)"
+      cat(sprintf("%-6s %-30s %s\n", if (ok) "ok" else "FAIL", r$exhibit_id, msg))
+      if (!ok && geo_ok) notes <- c(notes, r$exhibit_id)
+    }
+    if (ok) pass <- pass + 1L else fail <- fail + 1L
+  }
+  if (file.exists(L$ledger) && file.exists(L$ref)) {
+    ok <- identical(digest(file = L$ledger, algo = "sha256"), digest(file = L$ref, algo = "sha256"))
+    cat(sprintf("%-6s %-30s %s\n", if (ok) "ok" else "FAIL", "key_numbers",
+                if (ok) "byte-identical to the manuscript ledger" else "DIFFERS"))
+    if (ok) pass <- pass + 1L else fail <- fail + 1L
   } else {
-    geo <- page_geometry(f)
-    got <- render_digest(f)
-    geo_ok <- identical(geo, r$geometry)
-    pix_ok <- identical(got, r$digest)
-    ok <- geo_ok && pix_ok
-    msg <- if (ok) "geometry + pixels match"
-           else if (!geo_ok) paste0("GEOMETRY ", geo, " != ", r$geometry)
-           else "pixels differ (see the known-limit note in this file's header)"
-    cat(sprintf("%-6s %-26s %s\n", if (ok) "ok" else "FAIL", r$exhibit_id, msg))
-    if (!ok && geo_ok) notes <- c(notes, r$exhibit_id)
+    cat(sprintf("%-6s %-30s %s\n", "MISS", "key_numbers", "not built"))
+    fail <- fail + 1L
   }
-  if (ok) pass <- pass + 1L else fail <- fail + 1L
+  cat(sprintf("%d / %d exhibits reproduce\n", pass, pass + fail))
+  if (length(notes)) {
+    cat("Pixels differed with matching geometry for: ", paste(notes, collapse = ", "), "\n",
+        "That pattern usually means a different Poppler build, not a different figure.\n", sep = "")
+  }
+  c(pass = pass, fail = fail)
 }
 
-# The ledger is not in expected/ (it has no counterpart under the manuscript's
-# figures/ or floats/); its target is the manuscript's tools/key_numbers.csv,
-# shipped here as expected/key_numbers-manuscript.csv.
-led <- file.path(PATHS$out_root, "key_numbers.csv")
-ref <- file.path(PATHS$expected, "key_numbers-manuscript.csv")
-if (file.exists(led) && file.exists(ref)) {
-  ok <- identical(digest(file = led, algo = "sha256"),
-                  digest(file = ref, algo = "sha256"))
-  cat(sprintf("%-6s %-26s %s\n", if (ok) "ok" else "FAIL", "key_numbers",
-              if (ok) "byte-identical to the manuscript ledger" else "DIFFERS"))
-  if (ok) pass <- pass + 1L else fail <- fail + 1L
-} else {
-  cat(sprintf("%-6s %-26s %s\n", "MISS", "key_numbers", "not built"))
-  fail <- fail + 1L
+cat("\nexhibit reproduction (render: ", DPI, " dpi)\n", sep = "")
+totals <- Reduce(`+`, lapply(LAYERS, check_layer))
+
+# The numbers in the two v7-printed confirmatory-stage tables equal those of the
+# stage-1 tables rebuilt from frozen data (layout and captions are v7's own).
+numbers_of <- function(path) {
+  body <- readLines(path, warn = FALSE)
+  body <- body[!grepl("^\\s*%", body)]
+  # Only table cells carry data: column specifications (v7 widened two columns)
+  # and captions do not.
+  body <- body[grepl("&", body, fixed = TRUE)]
+  unlist(regmatches(body, gregexpr("-?[0-9]*\\.?[0-9]+", body)))
+}
+cat("\nconfirmatory-stage tables printed by the article\n", strrep("-", 72), "\n", sep = "")
+num_fail <- 0L
+for (t in LEGACY_TABLES) {
+  a <- numbers_of(file.path(PATHS$art_float, paste0(t, ".tex")))
+  b <- numbers_of(file.path(PATHS$out_float, paste0(t, ".tex")))
+  ok <- identical(a, b)
+  cat(sprintf("%-6s %-30s %s\n", if (ok) "ok" else "FAIL", t,
+              if (ok) sprintf("%d numeric cells equal the stage-1 rebuild", length(a))
+              else sprintf("numeric cells differ (%d vs %d tokens)", length(a), length(b))))
+  if (!ok) num_fail <- num_fail + 1L
 }
 
-cat(strrep("-", 72), "\n", sep = "")
-cat(sprintf("%d / %d exhibits reproduce\n", pass, pass + fail))
-if (length(notes)) {
-  cat("\nPixels differed with matching geometry for: ",
-      paste(notes, collapse = ", "), "\n",
-      "That pattern usually means a different Poppler build, not a different\n",
-      "figure. Render both to PNG and compare before concluding otherwise.\n", sep = "")
-}
-quit(status = if (fail == 0L) 0L else 1L)
+cat(strrep("=", 72), "\n", sep = "")
+cat(sprintf("%d / %d exhibits reproduce across both layers; legacy tables %d / %d\n",
+            totals[["pass"]], totals[["pass"]] + totals[["fail"]],
+            length(LEGACY_TABLES) - num_fail, length(LEGACY_TABLES)))
+quit(status = if (totals[["fail"]] == 0L && num_fail == 0L) 0L else 1L)

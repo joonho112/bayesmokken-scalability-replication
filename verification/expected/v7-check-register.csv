@@ -1,0 +1,123 @@
+label,category,result_in_manuscript
+PASS0 data manifest (32 files),regeneration,PASS
+PASS0 v3 ledger SHA-256,regeneration,PASS
+PASS1 ledger rebuild runs,regeneration,PASS
+PASS1 ledger byte-identical,regeneration,PASS
+PASS1 table rebuild runs,regeneration,PASS
+PASS1 generated floats byte-identical (14),regeneration,PASS
+PASS1 historical assets match v7 display manifest (9 files outside the regeneration scope),regeneration,PASS
+PASS2 [abstract] contains 200-250 words,wording,PASS
+PASS2 merged confirmatory table preserves all 22 raw/calibrated result pairs,data,PASS
+PASS2 merged confirmatory table preserves common scheduled/undefined counts,data,PASS
+PASS2 yield exceptions preserve all 192 method-cell values,data,PASS
+PASS2 yield exceptions explicitly define all omitted values,data,PASS
+PASS2 [sim] fresh calibrated family coverage,wording,PASS
+PASS2 [sim] calibrated family range 94.5-95.0,data,PASS
+PASS2 [sim] raw BB interval covered $.9406$ to $.9466$ (overall $.9437$),wording,PASS
+PASS2 [sim] $+0.41$ percentage points overall (Monte Carlo standard erro,wording,PASS
+PASS2 [sim] between $+0.37$ and $+0.44$ in the four families,wording,PASS
+PASS2 [sim] mean-length cost of $2.46\%$ to $2.65\%$. This reproduces,wording,PASS
+PASS2 [sim] NPB percentile interval covered $.9435$ to $.9487$ (overall ,wording,PASS
+PASS2 [sim] calibrated interval covered $+0.18$ percentage points more (,wording,PASS
+PASS2 [sim] NPB BCa interval covered $.9516$ to $.9537$ (overall $.9526$,wording,PASS
+"PASS2 [sim] by $0.29$ to $0.87$ points ($-0.49$ overall, standard error ",wording,PASS
+PASS2 [sim] about $2.6\%$ longer,wording,PASS
+PASS2 [sim] $.9359$ to $.9432$ for the Wald interval (overall $.9406$) a,wording,PASS
+PASS2 [sim] covered $+0.71$ and $+0.56$ points more than these two,wording,PASS
+PASS2 [sim] (yield at least $.9985$ in every cell),wording,PASS
+PASS2 [sim] (at $N=60$ the mean cell coverage moves from $.932$ to $.939,wording,PASS
+"PASS2 [sim] (at $N=500$, from $.948$ to $.950$)",wording,PASS
+PASS2 [sim] coverage spans $.9340$ to $.9545$; the raw interval's minimu,wording,PASS
+PASS2 [sim] run from $+0.15$ to $+0.75$ percentage points with length ra,wording,PASS
+PASS2 [sim] raised coverage in 53 of the 54 conditions and left it uncha,wording,PASS
+PASS2 [sim] closer to $.95$ in 44 conditions and farther from it in 9 (w,wording,PASS
+PASS2 [sim] shorter than the NPB percentile interval in 4 of the 22 regu,wording,PASS
+"PASS2 [sim] it was shorter in 8 cells and at least as well covered in 8,",wording,PASS
+PASS2 [sim] BCa both=0,data,PASS
+"PASS2 [sim] the calibrated interval covered $.934$, the NPB percentile i",wording,PASS
+PASS2 [sim] (yield at least $.9985$). Coverage ranged from $.9340$ to $.,wording,PASS
+PASS2 [sim] covered $.9285$ to $.9445$ here,wording,PASS
+PASS2 [sim] (calibrated $.9560$ and $.9540$; BCa $.9650$ and $.9645$),wording,PASS
+PASS2 [sim] mokken zero yield at N120 J3 in LMCI/AQNE/CLDM,data,PASS
+"PASS2 [sim] the calibrated interval covered $.9130$, the raw interval $.",wording,PASS
+PASS2 [sim] BCa interval covered $.9270$ unconditionally with a yield of,wording,PASS
+"PASS2 [sim] the calibrated interval covered $.9460$ to $.9525$, the raw ",wording,PASS
+"PASS2 [sim] the BB intervals were defined in 1 of 2{,}000 replications",wording,PASS
+PASS2 [sim] HMTC120x3 others zero defined,data,PASS
+"PASS2 [data] pair-boundary cells: analytic yield zero, resampling yield full",data,PASS
+PASS2 [data] scale-denominator cell stops every standard interval,data,PASS
+PASS2 [abstract] contains no mathematical notation,wording,PASS
+PASS2 [data] calibration never reduced coverage in any condition (nesting),data,PASS
+PASS2 [sim] In seven of the 9 the raw interval already covered at or sli,wording,PASS
+PASS2 [data] the two overshoot cells are AQNE 120x3 and the CLDM exact tie at N=500,data,PASS
+"PASS2 [disc] Compared with the NPB percentile interval, the calibrated BB",wording,PASS
+"PASS2 [data] aggregate: shorter than NPB percentile, longer than raw BB, more coverage than both",data,PASS
+PASS2 [sim] ranged from $+0.200$ to $+0.825$ percentage points across th,wording,PASS
+"PASS2 [sim] covered $.9435$ and $.9510$ (LMCI, $N = 100$ and 500) and $.",wording,PASS
+PASS2 [sim] N=100 tie-cell sample-tie rates span one third to nearly one half,data,PASS
+"PASS2 [sim] $+0.74$, $+0.52$, $+0.36$, and $+0.26$ percentage points at ",wording,PASS
+PASS2 [sim] about $.057/\sqrt{n}$,wording,PASS
+PASS2 [sim] CLDM J=10: every interval except BCa rises with N,data,PASS
+PASS2 [sim] LMCI J=10: BB and NPB percentile lowest at N=200; BCa declines,data,PASS
+PASS2 [disc] BCa about a quarter point above nominal,data,PASS
+PASS2 [sim] C standard yields all 1,data,PASS
+"PASS2 [sim] raw interval covered $.928$ at $B = 2{,}000$ and $.930$ at $",wording,PASS
+"PASS2 [sim] was $.019$ in that condition and $.009$ at $10{,}000$ draws",wording,PASS
+"PASS2 [sim] covered $.4860$ with a yield of $.5098$, and the screened BB",wording,PASS
+PASS2 [sim] covered $.9505$ and $.9533$ with full yield,wording,PASS
+PASS2 [sim] standard errors never exceeded $.0023$ in either stage,wording,PASS
+"PASS2 [sim] all 1{,}596{,}820 interval records",wording,PASS
+PASS2 status rows,data,PASS
+"PASS2 [sim] was $.9491$ (LMCI), $.9506$ (HMTC), $.9484$ (AQNE), and $.94",wording,PASS
+PASS2 [sim] had slightly lower coverage ($.9404$ to $.9459$),wording,PASS
+PASS2 [sim] coverage by $+0.44$ to $+0.49$ percentage points at a mean-l,wording,PASS
+PASS2 [sim] family mean lengths were $1.5\%$ to $2.5\%$ shorter,wording,PASS
+PASS2 [sim] shorter in 5 and at least as well covered in 18 of the 22 re,wording,PASS
+PASS2 [appF] Family-level MCSEs ranged from $.0014$ to $.0023$,wording,PASS
+"PASS2 [appF] coverage was $.9105$ for the calibrated interval, $.9075$ fo",wording,PASS
+"PASS2 [appF] calibrated interval had coverage $.9350$, $.9545$, and $.956",wording,PASS
+PASS2 [appF] the raw interval had coverage no lower than $.9245$,wording,PASS
+"PASS2 [appF] defined in as few as 2 of 2{,}000 replications",wording,PASS
+PASS2 [disc] between $94.5\%$ and $95.1\%$,wording,PASS
+PASS2 [sim] as low as $.714$ for the screened BCa construction,wording,PASS
+PASS2 [appF] CLDM family coverage $.9201 < .925$,wording,PASS
+PASS2 [emp] $\Hhat = .1302$,wording,PASS
+"PASS2 [emp] raw 95\% BB interval is $[.1029, .1614]$ and the calibrated ",wording,PASS
+"PASS2 [emp] $[.1024, .1613]$ and $[.1019, .1608]$, and the Wald and rang",wording,PASS
+PASS2 [emp] $\kn = 1 + .25/\sqrt{337} = 1.0136$,wording,PASS
+PASS2 [emp] ($+1.36\%$ width),wording,PASS
+PASS2 [emp] Item coefficients range from $.053$ to $.229$,wording,PASS
+PASS2 [emp] five of 55 pair coefficients are negative,wording,PASS
+PASS2 [emp] ($\Hij = .64$),wording,PASS
+PASS2 [emp] moved by at most $.0007$,wording,PASS
+PASS2 [emp] all SRS upper endpoints below .30,data,PASS
+PASS2 [emp] calibrated/raw length ratio equals multiplier,data,PASS
+"PASS2 [emp] $n = 337$ provided complete responses to all 11 items, so th",wording,PASS
+"PASS2 [tab3] [.1025, .1618]",wording,PASS
+PASS2 [disc] about $0.4$ percentage points and length by about $2.5\%$,wording,PASS
+PASS2 [disc] In 9 of 54 evaluated conditions,wording,PASS
+PASS2 [appF] in 4 cells (all with $N = 60$) and had equal or greater cove,wording,PASS
+"PASS2 [appF] $+0.475$, $+0.475$, and $+0.200$ percentage points in LMCI a",wording,PASS
+PASS2 [appF] tied in $33\%$ to $43\%$ of the samples at $N = 100$ and $4\,wording,PASS
+PASS2 [appF] differences for the calibrated interval were $.007$ and $.00,wording,PASS
+"PASS2 [appF] all 596 method groups and 1{,}596{,}820 saved endpoint rows",wording,PASS
+PASS2 [appG] had lower endpoints from $.1006$ to $.1029$ and upper endpoi,wording,PASS
+PASS2 [appE] relative difference was $.0736$,wording,PASS
+PASS2 [appD] at most $6.1\times10^{-11}$,wording,PASS
+PASS3 main.pdf exists and is newer than every source,pdf,PASS
+PASS3 main.pdf text contains .9482,pdf,PASS
+PASS3 main.pdf text contains .9526,pdf,PASS
+PASS3 main.pdf text contains +0.41,pdf,PASS
+PASS3 main.pdf text contains .1618,pdf,PASS
+PASS3 supplement.pdf exists and is newer than every source,pdf,PASS
+PASS3 supplement.pdf text contains .9105,pdf,PASS
+PASS3 supplement.pdf text contains .9435,pdf,PASS
+"PASS3 supplement.pdf text contains 1,596,820",pdf,PASS
+PASS3 combined.pdf exists and is newer than every source,pdf,PASS
+PASS3 combined.pdf text contains .9482,pdf,PASS
+PASS3 combined.pdf text contains .9526,pdf,PASS
+PASS3 combined.pdf text contains +0.41,pdf,PASS
+PASS3 combined.pdf text contains .1618,pdf,PASS
+PASS3 combined.pdf text contains .9105,pdf,PASS
+PASS3 combined.pdf text contains .9435,pdf,PASS
+"PASS3 combined.pdf text contains 1,596,820",pdf,PASS

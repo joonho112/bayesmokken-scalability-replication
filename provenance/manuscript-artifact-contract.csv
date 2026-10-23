@@ -1,17 +1,29 @@
-exhibit_id,paper_label,output_path,claim_supported
-fig1_concept,Figure 1,outputs/figures/fig1_concept.pdf,"The calibrated interval end to end, illustrated on the SRS application"
-fig2_design,Figure 2,outputs/figures/fig2_design.pdf,The 32-cell confirmatory design
-fig3_coverage,Figure 3,outputs/figures/fig3_coverage.pdf,Family-level unconditional coverage against the frozen equivalence band
-fig4_cells,Figure 4,outputs/figures/fig4_cells.pdf,Cell-level coverage across the primary regular domain
-fig5_stress,Figure 5,outputs/figures/fig5_stress.pdf,Behaviour in the ten stress-diagnostic cells
-fig6_srs,Figure 6,outputs/figures/fig6_srs.pdf,"The SRS application: item and pair structure, and the calibrated interval"
-FigF1_cells_all_methods,Figure F1,outputs/figures/FigF1_cells_all_methods.pdf,"Cell-level coverage, all seven methods"
-FigF2_lengths,Figure F2,outputs/figures/FigF2_lengths.pdf,Conditional mean interval length
-FigG1_srs_sensitivity,Figure G1,outputs/figures/FigG1_srs_sensitivity.pdf,SRS interval stability across seeds and draw counts
-tab3_family,Table 1,outputs/floats/tab3_family.tex,Family-level unconditional coverage and mean length
-tab4_srs,Table 2,outputs/floats/tab4_srs.tex,The SRS application summary
-tabF1_cells_calibrated,Table F1,outputs/floats/tabF1_cells_calibrated.tex,"Per-cell results, calibrated interval"
-tabF2_cells_raw,Table F2,outputs/floats/tabF2_cells_raw.tex,"Per-cell results, raw equal-tail interval"
-tabF3_stress,Table F3,outputs/floats/tabF3_stress.tex,The stress-diagnostic cells
-tabG1_items,Table G1,outputs/floats/tabG1_items.tex,SRS per-item scalability
-key_numbers,(ledger),outputs/key_numbers.csv,The 196-key registry every quantitative claim is drawn from
+exhibit_id,paper_label,output_path,claim_supported,kind
+fig1_concept,Figure 1,outputs/figures/fig1_concept.pdf,Construction of the Calibrated Bayesian Bootstrap Interval,legacy-figure
+fig2_design,Figure 2,outputs/figures/fig2_design.pdf,Simulation Design and Chronology,generated
+fig3_coverage,Figure 3,outputs/figures/fig3_coverage.pdf,Family-Level Coverage and Length of Six Standard Intervals in the Paired Comparison,generated
+fig4_cells,Figure 4,outputs/figures/fig4_cells.pdf,Cell-Level Behavior in the 22 Primary Regular Cells of the Paired Comparison,generated
+fig5_stress,Figure 5,outputs/figures/fig5_stress.pdf,Stress Conditions for the Six Standard Intervals,generated
+tab1_family,Table 1,outputs/floats/tab1_family.tex,Family-Level Unconditional Coverage and Mean Length of Six Standard Intervals in the Paired Comparison,generated
+tab2_paired,Table 2,outputs/floats/tab2_paired.tex,Paired Coverage Differences and Length Ratios for the Calibrated BB Interval Relative to Each Comparator,generated
+fig6_srs,Figure 6,outputs/figures/fig6_srs.pdf,The Fixed 11-Item Scientific Reasoning Scale ($n = 337$),generated
+tab3_srs,Table 3,outputs/floats/tab3_srs.tex,Scale-Level Results for the Fixed 11-Item Scientific Reasoning Scale ($n = 337$),generated
+FigH_family_sf04,Figure F.1,outputs/figures/historical/FigH_family_sf04.pdf,Confirmatory Stage: Family-Level Coverage and Length for All Seven Methods,legacy-figure
+FigH_cells_sf04,Figure F.2,outputs/figures/historical/FigH_cells_sf04.pdf,Confirmatory Stage: Cell-Level Unconditional Coverage for All Seven Methods in the 22 Primary Regular Cells,legacy-figure
+FigH_lengths_sf04,Figure F.3,outputs/figures/historical/FigH_lengths_sf04.pdf,Confirmatory Stage: Conditional Mean Interval Length for the Three Eligible Methods Across the 22 Primary Regular Cells,legacy-figure
+FigF4_fresh_cells_all_methods,Figure F.4,outputs/figures/FigF4_fresh_cells_all_methods.pdf,Paired Comparison: Cell-Level Unconditional Coverage for the Six Standard Intervals and the Two Screened Diagnostics in the 22 Primary Regular Cells,generated
+FigF5_matched_ties,Figure F.5,outputs/figures/FigF5_matched_ties.pdf,Sensitivity Modules: Matched Comparisons (Module B) and Designated-Pair Gaps (Module C),generated
+tabF1_cells_comparison,Table F.1,outputs/floats/tabF1_cells_comparison.tex,Confirmatory Stage: Raw and Calibrated BB Intervals in All 22 Primary Regular Cells,generated
+tabF3_stress,Table F.2,outputs/floats/tabF3_stress.tex,"Confirmatory Stage: Stress-Diagnostic Cells, With Definedness, Coverage, and Length for All Seven Methods",legacy-table
+tabF4_fresh_coverage,Table F.3,outputs/floats/tabF4_fresh_coverage.tex,Unconditional Coverage of the Six Standard Intervals in All 32 Cells of the Paired Comparison,generated
+tabF5_fresh_yield,Table F.4,outputs/floats/tabF5_fresh_yield.tex,Interval Yield in Cells With at Least One Undefined Standard Interval,generated
+tabF6_fresh_length,Table F.5,outputs/floats/tabF6_fresh_length.tex,Mean Length of the Six Standard Intervals in All 32 Cells (Defined Intervals Only),generated
+tabF4b_fresh_diagnostics,Table F.6,outputs/floats/tabF4b_fresh_diagnostics.tex,The Two Screened Diagnostics in the Paired Comparison: Coverage and Yield,generated
+tabF7_paired_aggregates,Table F.7,outputs/floats/tabF7_paired_aggregates.tex,All Family-Level and Overall Paired Contrasts (Calibrated BB Minus Comparator) in the Paired Comparison,generated
+tabF8_matched,Table F.8,outputs/floats/tabF8_matched.tex,Matched Sample-Size and Item-Count Comparisons (Target $H = .30$): Unconditional Coverage and Calibration Gain,generated
+tabF9_ties,Table F.9,outputs/floats/tabF9_ties.tex,"Designated-Pair Margin Gaps ($J = 10$, Target $H = .30$): Population Ties, Observed Sample Ties, and Coverage",generated
+tabF10_draws,Table F.10,outputs/floats/tabF10_draws.tex,"Finite Draw Counts: Coverage, Yield, and Mean Length at $B = 2{,}000$, $10{,}000$, and $50{,}000$ Draws",generated
+tabF11_status,Table F.11,outputs/floats/tabF11_status.tex,Interval Availability and Warnings in the Paired Comparison and Sensitivity Analyses,generated
+tabG2_srs_all,Table G.1,outputs/floats/tabG2_srs_all.tex,All Interval Records for the Fixed Scientific Reasoning Scale: Eight Constructions and Three Draw Counts,generated
+tabG1_items,Table G.2,outputs/floats/tabG1_items.tex,Descriptive Item Statistics for the Fixed 11-Item Scientific Reasoning Scale,legacy-table
+key_numbers,(ledger),outputs/key_numbers.csv,"The 1,402-key registry every quantitative claim of the article is drawn from",generated

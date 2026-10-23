@@ -32,7 +32,7 @@ note() {
 
 fresh_copy() {
   local dst="$SCRATCH/$1"
-  rm -rf "$dst"
+  rm -rf "$SCRATCH"/*      # one copy at a time; no control reuses another's
   cp -a "$ROOT" "$dst"     # -a preserves the gzip containers byte-for-byte
   echo "$dst"
 }
@@ -50,23 +50,27 @@ echo
 echo "negative controls"
 printf -- '----------------------------------------------------------------------\n'
 
+# Each planted defect is asserted to have been planted: a control whose edit
+# silently matched nothing would leave an untouched copy, and its gate would
+# pass for the wrong reason.
+
 # ---- control 1: a corrupted float must fail reproduction --------------------
 d=$(fresh_copy c1)
-printf '\n%%%% planted defect\n' >> "$d/outputs/floats/tab4_srs.tex"
+f="$d/outputs/confirmatory-stage/floats/tab4_srs.tex"
+[ -f "$f" ] && printf '\n%%%% planted defect\n' >> "$f"
 s=$(run_gate "$d" verify_reproduction.R)
-if [ "$s" -ne 0 ]; then note ok "corrupted float -> verify_reproduction FAILS"
+if [ -f "$f" ] && [ "$s" -ne 0 ]; then note ok "corrupted confirmatory-stage float -> verify_reproduction FAILS"
 else note FAIL "corrupted float did NOT fail verify_reproduction"; fi
 
 # ---- control 2: a perturbed ledger must fail the number gate ----------------
 d=$(fresh_copy c2)
 python3 - "$d" <<'PY'
 import csv, sys, pathlib
-p = pathlib.Path(sys.argv[1]) / "outputs/key_numbers.csv"
+p = pathlib.Path(sys.argv[1]) / "outputs/confirmatory-stage/key_numbers.csv"
 rows = list(csv.DictReader(p.open()))
-for r in rows:
-    if r["key"] == "gate_criteria_passed":
-        r["value"] = "8"          # the paper says nine blocking gates
-        break
+hit = [r for r in rows if r["key"] == "gate_criteria_passed"]
+assert len(hit) == 1
+hit[0]["value"] = "8"             # the paper says nine blocking gates
 with p.open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=rows[0].keys(), quoting=csv.QUOTE_ALL)
     w.writeheader(); w.writerows(rows)
@@ -81,9 +85,10 @@ else note FAIL "perturbed ledger did NOT fail the number gate"; fi
 d=$(fresh_copy c3)
 python3 - "$d" <<'PY'
 import pathlib, sys
-p = pathlib.Path(sys.argv[1]) / "provenance/chart-specs.csv"
-t = p.read_text().replace(",widens,A_WIDENS,", ",tightens,A_WIDENS,")
-p.write_text(t)
+p = pathlib.Path(sys.argv[1]) / "provenance/chart-specs-confirmatory-stage.csv"
+t = p.read_text()
+assert ",widens,A_WIDENS," in t
+p.write_text(t.replace(",widens,A_WIDENS,", ",tightens,A_WIDENS,"))
 PY
 s=$(run_gate "$d" verify_semantics.R)
 if [ "$s" -ne 0 ]; then note ok "reversed chart-direction claim -> verify_semantics FAILS"
@@ -135,7 +140,7 @@ else note FAIL "wrong ledger-row contract did NOT fail the number gate"; fi
 
 # ---- control 8: package outputs can never self-bless the parity target ------
 d=$(fresh_copy c8)
-printf '\n%%%% planted visible change\n' >> "$d/outputs/floats/tab4_srs.tex"
+printf '\n%%%% planted visible change\n' >> "$d/outputs/confirmatory-stage/floats/tab4_srs.tex"
 ( cd /tmp && Rscript "$d/verification/build_expected.R" --i-mean-it >/dev/null 2>&1 )
 s=$?
 if [ "$s" -ne 0 ]; then note ok "self-bless attempt -> build_expected REFUSES"
@@ -216,25 +221,105 @@ else note FAIL "archival source call escaped quarantine"; fi
 d=$(fresh_copy c15)
 python3 - "$d" <<'PY'
 import pathlib, sys
-p = pathlib.Path(sys.argv[1]) / "provenance/reproduction-map.csv"
-p.write_text(p.read_text().replace(
-    "fig4_cells,exhibits/04_fig4_cells.R,confirmatory/cell_metrics-v1.csv,",
-    "fig4_cells,exhibits/04_fig4_cells.R,confirmatory/family_metrics-v1.csv,"))
+p = pathlib.Path(sys.argv[1]) / "provenance/reproduction-map-confirmatory-stage.csv"
+t = p.read_text()
+old = "fig4_cells,exhibits/04_fig4_cells.R,confirmatory/cell_metrics-v1.csv,"
+assert old in t
+p.write_text(t.replace(old, "fig4_cells,exhibits/04_fig4_cells.R,confirmatory/family_metrics-v1.csv,"))
 PY
 s=$(run_gate "$d" verify_semantics.R)
 if [ "$s" -ne 0 ]; then note ok "mutated source declaration -> verify_semantics FAILS"
 else note FAIL "mutated source declaration was accepted"; fi
 
-# ---- control 16: the gates must PASS on an untouched copy -------------------
-# Without this, every control above could be passing for the wrong reason.
+# ---- the article layer (manuscript v7) ---------------------------------------
+
+# ---- control 16: one changed saved result must fail the audit and parity ----
 d=$(fresh_copy c16)
+python3 - "$d" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]) / "paired-comparison/data/core-aggregates.csv"
+lines = p.read_bytes().split(b"\n")
+hit = [i for i, l in enumerate(lines) if b"V4-BB-CAL-G025-T8-v1" in l and b"DGP-LMCI-v1" in l
+       and b"PRIMARY_REGULAR" in l and b"0.9481666666666666" in l]
+assert len(hit) == 1
+lines[hit[0]] = lines[hit[0]].replace(b"0.9481666666666666", b"0.9491666666666666")
+p.write_bytes(b"\n".join(lines))
+PY
+planted=$?
+s1=$(run_gate "$d" verify_manuscript_numbers_v7.py)
+( cd /tmp && Rscript "$d/exhibits/10_article_v7.R" >/dev/null 2>&1 ); built=$?
+s2=$(run_gate "$d" verify_reproduction.R)
+if [ "$planted" -eq 0 ] && [ "$s1" -ne 0 ] && { [ "$built" -ne 0 ] || [ "$s2" -ne 0 ]; }; then
+  note ok "changed saved result -> v7 audit FAILS, rebuilt ledger fails parity"
+else note FAIL "changed saved result was not caught (audit $s1, build $built, parity $s2)"; fi
+
+# ---- control 17: a missing article float must fail the contract and parity --
+d=$(fresh_copy c17)
+f="$d/outputs/floats/tab2_paired.tex"
+[ -f "$f" ] && rm "$f"
+s1=$(run_gate "$d" verify_semantics.R)
+s2=$(run_gate "$d" verify_reproduction.R)
+if [ ! -e "$f" ] && [ "$s1" -ne 0 ] && [ "$s2" -ne 0 ]; then
+  note ok "deleted article float -> verify_semantics and verify_reproduction FAIL"
+else note FAIL "deleted article float was not caught (semantics $s1, parity $s2)"; fi
+
+# ---- control 18: a band declared where the caption says there is none -------
+# Figure 3(a)'s caption: "a display range, not an acceptance band".
+d=$(fresh_copy c18)
+python3 - "$d" <<'PY'
+import csv, pathlib, sys
+p = pathlib.Path(sys.argv[1]) / "provenance/chart-specs.csv"
+rows = list(csv.DictReader(p.open(encoding="utf-8")))
+hit = [r for r in rows if r["check_id"] == "C_FAMILY_DISPLAY"]
+assert len(hit) == 1 and hit[0]["band_lo"] == ""
+hit[0]["band_lo"], hit[0]["band_hi"] = "0.925", "0.975"
+with p.open("w", newline="", encoding="utf-8") as fh:
+    w = csv.DictWriter(fh, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
+PY
+planted=$?
+s=$(run_gate "$d" verify_semantics.R)
+if [ "$planted" -eq 0 ] && [ "$s" -ne 0 ]; then note ok "band declared on a display axis -> verify_semantics FAILS"
+else note FAIL "band declared on a display axis was accepted"; fi
+
+# ---- control 19: an absolute path in a manuscript record --------------------
+d=$(fresh_copy c19)
+leak="/$(printf 'Users')/someone/manuscript/path"
+f="$d/paired-comparison/manuscript-records/README.txt"
+[ -f "$f" ] && echo "${leak}" >> "$f"
+s=$(run_gate "$d" disclosure_scan.py)
+if [ -f "$f" ] && [ "$s" -ne 0 ]; then note ok "absolute path in a manuscript record -> disclosure_scan FAILS"
+else note FAIL "absolute path in a manuscript record escaped the scan"; fi
+
+# ---- control 20: an altered lock sidecar must fail the stage-2 chain --------
+d=$(fresh_copy c20)
+python3 - "$d" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1]) / "paired-comparison/protocol/lock.json.sha256"
+t = p.read_text(); assert len(t.strip()) == 64
+p.write_text(("0" if t[0] != "0" else "1") + t[1:])
+PY
+planted=$?
+s=$(run_gate "$d" verify_paired_governance.R)
+if [ "$planted" -eq 0 ] && [ "$s" -ne 0 ]; then note ok "altered lock sidecar -> verify_paired_governance FAILS"
+else note FAIL "altered lock sidecar was accepted"; fi
+
+# ---- control 21: an unregistered file in the paired comparison --------------
+d=$(fresh_copy c21)
+echo "not in any register" > "$d/paired-comparison/notes/stray-note.txt"
+s=$(run_gate "$d" disclosure_scan.py)
+if [ "$s" -ne 0 ]; then note ok "unregistered paired-comparison file -> disclosure_scan FAILS"
+else note FAIL "unregistered paired-comparison file escaped the release set"; fi
+
+# ---- control 22: the gates must PASS on an untouched copy -------------------
+# Without this, every control above could be passing for the wrong reason.
+d=$(fresh_copy c22)
 allok=0
-for g in verify_numeric_basis.R verify_reobtainment.R verify_reproduction.R verify_manuscript_numbers.R verify_semantics.R verify_governance.R; do
+for g in verify_numeric_basis.R verify_reobtainment.R verify_reproduction.R verify_manuscript_numbers.R verify_semantics.R verify_governance.R verify_paired_governance.R; do
   if [ "$(run_gate "$d" "$g")" -ne 0 ]; then allok=1; echo "      (untouched copy failed $g)"; fi
 done
-if [ "$(run_gate "$d" disclosure_scan.py)" -ne 0 ]; then allok=1; echo "      (untouched copy failed disclosure_scan.py)"; fi
-if [ "$(run_gate "$d" verify_quarantine.py)" -ne 0 ]; then allok=1; echo "      (untouched copy failed verify_quarantine.py)"; fi
-if [ "$(run_gate "$d" verify_guide_assets.py)" -ne 0 ]; then allok=1; echo "      (untouched copy failed verify_guide_assets.py)"; fi
+for g in verify_manuscript_numbers_v7.py disclosure_scan.py verify_quarantine.py verify_guide_assets.py check_guide_links.py; do
+  if [ "$(run_gate "$d" "$g")" -ne 0 ]; then allok=1; echo "      (untouched copy failed $g)"; fi
+done
 if [ "$allok" -eq 0 ]; then note ok "untouched copy -> all integrity gates PASS"
 else note FAIL "untouched copy did not pass every gate"; fi
 
