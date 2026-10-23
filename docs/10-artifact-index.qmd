@@ -9,7 +9,7 @@ Where everything is, and which register describes it.
 | `provenance/ship-ledger.csv` | 284 | every upstream file of the confirmatory stage, its verdict, and why |
 | `provenance/package-file-origins.csv` | 251 | every shipped file of that stage → upstream path, size, uncompressed digest |
 | `provenance/release-files.csv` | 629 | exact public file set, class, and governing licence |
-| `provenance/shared-harness-files.csv` | 14 | reviewed cross-package base set and SHA-256 |
+| `provenance/shared-harness-files.csv` | 10 | reviewed cross-package base set and SHA-256 |
 | `provenance/runnable-code.csv` | 41 | exact executable audit surface |
 | `provenance/reproduction-map.csv` | 28 | the article's exhibits → generator → inputs → parity method |
 | `provenance/manuscript-artifact-contract.csv` | 28 | the article's exhibits → printed label → claim supported → kind |

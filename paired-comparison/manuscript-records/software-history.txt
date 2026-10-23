@@ -3,8 +3,8 @@ Software versions, validation, and procedures outside this article
 
 This document accompanies the v7 manuscript and preserves implementation
 and release details summarized in Appendix H. It is supplied with the
-manuscript; this document does not assert that paired-comparison materials
-have already been publicly deposited. The complete original LaTeX account
+manuscript and deposited in the replication archive with the
+paired-comparison materials. The complete original LaTeX account
 is retained verbatim in source-excerpts/appendix_H-before-condensation.tex,
 relative to this folder. Package: https://github.com/joonho112/bayesmokken
 
@@ -40,8 +40,8 @@ installed package reproduced the recorded endpoints to 1.1 x 10^-15.
 
 Defined draws and random-number generators
 -----------------------------------------
-Package version 0.9.0 requires at least max{100, ceiling(.9B)} defined
-draws for either BB interval. The confirmatory-stage implementation
+Package versions 0.9.0 and 0.10.0 require at least max{100, ceiling(.9B)}
+defined draws for either BB interval. The confirmatory-stage implementation
 required at least 100 defined draws at B = 2,000. The paired-comparison
 implementation used the package rule. The two stages have separate
 method identifiers, as specified in Appendix C. Every defined sample
@@ -69,10 +69,15 @@ In addition to the binary procedure, bb_mokken_h() accepts item_type,
 supports, cluster, cluster_target, and weight_law for a separately
 developed procedure for finite-support ordinal scales with clustered
 respondents. It uses a different estimand (comonotone-normalized weighted
-multicategory H), a two-stage hierarchical Dirichlet weight law with
-respondent-weighted or equal-cluster targets, and a separate tuning
-constant whose sign is opposite to that studied in this article.
-Its development, held-out validation, confirmation, and application are
+multicategory H) with respondent-weighted or equal-cluster targets. In
+version 0.10.0 its default weight law is the complete-record Bayesian
+bootstrap, one Dirichlet weight per cluster record, and its interval
+reflects the percentile errors about the point estimate and expands them
+by a deterministic factor in the number of clusters. The two-stage
+hierarchical Dirichlet weight law of version 0.9.0, with its separate
+tuning constant whose sign is opposite to that studied in this article,
+remains available as weight_law = "hierarchical_cluster". Its
+development, held-out validation, confirmation, and application are
 reported in companion work. The present theory, simulations, and
 application do not apply to that procedure.
 
@@ -96,9 +101,9 @@ in the article:
 
 Version 0.0.0.9001 corrected both errors and added adversarial tests.
 
-The public release at the time of writing, 0.9.0, adds a documented
-interface for data screening, result extraction, diagnostics, reporting,
-and figures, with estimation calculations unchanged. In release checks,
+The public release 0.9.0 added a documented interface for data
+screening, result extraction, diagnostics, reporting, and figures, with
+estimation calculations unchanged. In release checks,
 every numerical field in eight reference test cases, including all draw
 arrays, matched archived 0.0.0.9001 records exactly on the platform used
 to produce them.
@@ -109,6 +114,14 @@ at the 10^-16 level. It compares seed and policy fields exactly and checks
 only the presence of two digests derived from floating-point calculations
 in the clustered procedure. The calls printed in the article run
 unchanged.
+
+Release 0.10.0 replaced the default clustered ordinal procedure, as
+described above, and left the binary procedure and the coefficient kernel
+unchanged. Passing the saved 50,000 Scientific Reasoning Scale draws
+through version 0.10.0 reproduces the recorded raw and calibrated
+endpoints to 1.4 x 10^-17, and the package functions that the
+paired-comparison engine mirrors are identical to those of 0.9.0. The
+calls printed in the article run unchanged in 0.10.0.
 
 Reconstruction, fresh runs, and archive status
 --------------------------------------------
@@ -122,7 +135,8 @@ full precision, with rounding only for tables and figures.
 To reconstruct all tables and figures without new sampling, use the
 prespecified population coefficients, full-precision endpoint and summary
 exports from both stages, and archived SRS materials. The required
-scripts, input summaries, and SHA-256 manifest accompany the manuscript.
+scripts, input summaries, and SHA-256 manifest accompany the manuscript
+and are deposited in the replication archive.
 To repeat simulations, also use the versioned R implementations,
 data-generating and sample manifests, package environment, generator and
 seed specifications, fixed protocols, and cloud execution instructions
@@ -141,8 +155,13 @@ https://github.com/joonho112/bayesmokken-scalability-replication
 
 The archive contains confirmatory-stage finalized analysis materials,
 protocols and execution records, saved endpoint rows, and figure/table
-reconstruction scripts with hash manifests. Paired-comparison saved
-results, protocol and method specifications, and reconstruction scripts
-for every table and figure are distributed with the manuscript and are
-being added to the archive. Confirmation of public deposition is provided
-in submission materials; it is not asserted here. SF03 remains sealed.
+reconstruction scripts with hash manifests. Its directory
+paired-comparison holds the paired comparison's saved results, protocol
+and method specifications, designs and internal lock, engine sources and
+cloud execution record, and reconstruction scripts for every table and
+figure, with a SHA-256 manifest of every file. The production job
+manifests of modules A, B, and C (158 MB of per-job seed and condition
+rows) are not in the repository; their digests are recorded there. The
+full-precision per-replication exports (8.9 GB) are not deposited; the
+saved summaries from which every number in the article is drawn are.
+SF03 remains sealed.

@@ -38,4 +38,5 @@ the same documents separately.
 The full numerical data exports and reconstruction scripts retain their
 existing paths under data/ and tools/ in the working manuscript directory.
 This small document set does not replace the simulation replication
-archive. It records no new analysis, software testing, or public deposition.
+archive. It records no new analysis; software-history.txt adds the release
+check of bayesmokken 0.10.0 and the contents of the replication archive.

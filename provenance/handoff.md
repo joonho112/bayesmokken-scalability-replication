@@ -1,5 +1,9 @@
 # Handoff — what remains, and how to do it
 
+> **This is the record of release 1.0.0 (2026-08-13).** It describes the state
+> of both archives at that release and the procedure followed then. The current
+> release is 2.0.0; its state is in `README.md` and `NEWS.md`.
+
 Both replication packages are complete and verified. Everything left is version
 control and the arXiv posting, which decision **D-9** put outside the build
 scope. This document is the procedure.

@@ -226,11 +226,11 @@ The clustered-polytomous extension has its own package:
 [`bayesmokken-clustered-polytomous-replication`](https://github.com/joonho112/bayesmokken-clustered-polytomous-replication).
 
 Neither package depends on the other and they share no data. A reviewed base
-set of **14 release-support files** is byte-identical; the exact paths and
+set of **10 release-support files** is byte-identical; the exact paths and
 SHA-256 values are recorded in `provenance/shared-harness-files.csv`. This set
-includes `00_setup.R`, licence/metadata files, six verification scripts, shared
-styles, handoff, and upstream-oracle documentation. Package-specific code and
-all evidence remain separate.
+includes licence/metadata files, three verification scripts, shared styles, the
+1.0.0 handoff record, and upstream-oracle documentation. Package-specific code
+and all evidence remain separate.
 
 ## Versions
 

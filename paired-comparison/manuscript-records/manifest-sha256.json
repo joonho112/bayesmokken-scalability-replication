@@ -1,7 +1,7 @@
 {
   "README.txt": {
-    "bytes": 1904,
-    "sha256": "aa6b5c70ae0e13962da51c9ae14077d95c70dd1bd9dd11ef1559d97c629769e0"
+    "bytes": 1975,
+    "sha256": "759a1abe893e0dddc8c5c0333344b09d280604a42c2f85c45e05cf7e625f0bc6"
   },
   "application-provenance.txt": {
     "bytes": 4683,
@@ -12,8 +12,8 @@
     "sha256": "5b62e4b7d683af9d231d165b48f7705f7a1df6894053a51d57fb236697ce915c"
   },
   "software-history.txt": {
-    "bytes": 7979,
-    "sha256": "0d7607d42dc3088404592cdba6cb949dbd552450566fe4f91baccabbc7d4582d"
+    "bytes": 9087,
+    "sha256": "9ad756204713a8fe902e3df56054edcfd22b256d574b619a07387ff26abecc54"
   },
   "source-excerpts/appendix_E-before-condensation.tex": {
     "bytes": 12365,
