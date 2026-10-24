@@ -238,7 +238,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#two-traps-worth-knowing-about" id="toc-two-traps-worth-knowing-about" class="nav-link" data-scroll-target="#two-traps-worth-knowing-about"><span class="header-section-number">9.5</span> Two traps worth knowing about</a></li>
   <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment"><span class="header-section-number">9.6</span> Environment</a></li>
-  <li><a href="#pdf-legend-correction-b-02" id="toc-pdf-legend-correction-b-02" class="nav-link" data-scroll-target="#pdf-legend-correction-b-02"><span class="header-section-number">9.7</span> PDF legend correction (B-02)</a></li>
+  <li><a href="#a-correction-to-three-pdf-legends" id="toc-a-correction-to-three-pdf-legends" class="nav-link" data-scroll-target="#a-correction-to-three-pdf-legends"><span class="header-section-number">9.7</span> A correction to three PDF legends</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/docs/09-reproducibility.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -540,9 +540,9 @@ Important
 <h2 data-number="9.6" class="anchored" data-anchor-id="environment"><span class="header-section-number">9.6</span> Environment</h2>
 <p><code>sessioninfo.txt</code> records the exact environment this package was built and verified in: R 4.6.0 on aarch64-apple-darwin23, with package versions and tool paths.</p>
 </section>
-<section id="pdf-legend-correction-b-02" class="level2" data-number="9.7">
-<h2 data-number="9.7" class="anchored" data-anchor-id="pdf-legend-correction-b-02"><span class="header-section-number">9.7</span> PDF legend correction (B-02)</h2>
-<p>The paired and historical heatmap colourbars now use vector rectangles. Their PDF ramps previously ran opposite to their numeric labels; all scientific values, labels and panel coordinates are retained. Figure F.2 has an explicit legend-only display exception to v3 render identity: the original parity manifest is retained as <code>verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv</code>. The corrected reference was rebuilt in the canonical v7 manuscript from the original historical recipe and saved results before the archive build. <code>provenance/pdf-legend-display-correction.json</code> records the source identities. <code>verify_pdf_legends.py</code> compares actual rendered ramp colours at PDF numeric label positions and rejects the original PDFs and a ramp-only inversion.</p>
+<section id="a-correction-to-three-pdf-legends" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="a-correction-to-three-pdf-legends"><span class="header-section-number">9.7</span> A correction to three PDF legends</h2>
+<p>The colourbars of Figures 6(b), F.4 and F.2 now draw vector rectangles. In the earlier PDFs their ramps ran opposite to the numeric labels; the values, labels and panel coordinates are unchanged. Figure F.2 is the confirmatory stage’s FigF1, so its render departs from the earlier version in the legend alone; the original parity targets are kept in <code>verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv</code>. The corrected figure was rebuilt in the manuscript, from the original recipe and saved results, before the archive build, and <code>provenance/pdf-legend-display-correction.json</code> records the sources. <code>verify_pdf_legends.py</code> compares the rendered ramp colours at the PDF’s label positions, and rejects the original PDFs and a ramp-only reversal.</p>
 
 
 </section>

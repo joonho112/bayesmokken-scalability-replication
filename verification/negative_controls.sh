@@ -323,13 +323,13 @@ done
 if [ "$allok" -eq 0 ]; then note ok "untouched copy -> all integrity gates PASS"
 else note FAIL "untouched copy did not pass every gate"; fi
 
-# ---- B-02: original PDFs and a ramp-only inversion must fail new semantics --
+# ---- inverted legends: original PDFs and a ramp-only inversion must fail new semantics --
 d=$(fresh_copy c23)
 if python3 "$d/verification/verify_pdf_legends.py" --negative-controls >"$SCRATCH/legend-control.log" 2>&1; then
   note ok "original wrong PDFs and ramp-only inversions -> numeric legend gate REJECTS"
 else note FAIL "rendered legend controls failed"; cat "$SCRATCH/legend-control.log"; fi
 
-# ---- B-05: the old sentence in chapter 4 must fail its own boundary check ----
+# ---- SRS boundary: the old sentence in chapter 4 must fail its own boundary check ----
 d=$(fresh_copy c24)
 python3 - "$d" <<'PY'
 import pathlib,sys
@@ -344,7 +344,7 @@ elif grep -E 'FAIL.*public method guide' "$SCRATCH/boundary-control.log" >/dev/n
   note ok "old chapter-4 interpolation claim -> its semantic boundary check FAILS"
 else note FAIL "chapter-4 control failed for an unrelated reason"; fi
 
-# ---- B-01: remove parent-root injection; relative README call must fail -----
+# ---- relative build: remove parent-root injection; relative README call must fail -----
 d=$(fresh_copy c25)
 python3 - "$d" <<'PY'
 import pathlib,sys

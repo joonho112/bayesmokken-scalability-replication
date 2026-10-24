@@ -690,11 +690,11 @@
     ]
   },
   {
-    "objectID": "09-reproducibility.html#pdf-legend-correction-b-02",
-    "href": "09-reproducibility.html#pdf-legend-correction-b-02",
+    "objectID": "09-reproducibility.html#a-correction-to-three-pdf-legends",
+    "href": "09-reproducibility.html#a-correction-to-three-pdf-legends",
     "title": "9  Reproducibility and known limits",
-    "section": "9.7 PDF legend correction (B-02)",
-    "text": "9.7 PDF legend correction (B-02)\nThe paired and historical heatmap colourbars now use vector rectangles. Their PDF ramps previously ran opposite to their numeric labels; all scientific values, labels and panel coordinates are retained. Figure F.2 has an explicit legend-only display exception to v3 render identity: the original parity manifest is retained as verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv. The corrected reference was rebuilt in the canonical v7 manuscript from the original historical recipe and saved results before the archive build. provenance/pdf-legend-display-correction.json records the source identities. verify_pdf_legends.py compares actual rendered ramp colours at PDF numeric label positions and rejects the original PDFs and a ramp-only inversion.",
+    "section": "9.7 A correction to three PDF legends",
+    "text": "9.7 A correction to three PDF legends\nThe colourbars of Figures 6(b), F.4 and F.2 now draw vector rectangles. In the earlier PDFs their ramps ran opposite to the numeric labels; the values, labels and panel coordinates are unchanged. Figure F.2 is the confirmatory stage’s FigF1, so its render departs from the earlier version in the legend alone; the original parity targets are kept in verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv. The corrected figure was rebuilt in the manuscript, from the original recipe and saved results, before the archive build, and provenance/pdf-legend-display-correction.json records the sources. verify_pdf_legends.py compares the rendered ramp colours at the PDF’s label positions, and rejects the original PDFs and a ramp-only reversal.",
     "crumbs": [
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Reproducibility and known limits</span>"
     ]

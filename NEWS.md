@@ -14,7 +14,8 @@ confirmatory-stage layer; the article layer is new.
   1,402-key ledger into `outputs/`, in the manuscript's own layout, by running
   the article's scripts unchanged in a scratch copy of the deposit.
 * The confirmatory stage's 15 exhibits and 196-key ledger moved to
-  `outputs/confirmatory-stage/`; their bytes and renders are unchanged.
+  `outputs/confirmatory-stage/`. Its tables and ledger are byte-identical, and
+  its figures render identically except FigF1's colourbar (below).
 
 ## Verification
 
@@ -33,10 +34,11 @@ confirmatory-stage layer; the article layer is new.
 * `oracles/stage2_engine_tests.py` (new) runs the engine's deterministic tests
   from this copy; each rewrites a receipt identical in its checks to the
   deposited one.
-* `negative_controls.sh` has six new controls for the article layer, five
-  retargeted to the files they were written for, and every plant asserted.
+* `negative_controls.sh` has six new controls for the article layer and three
+  for the corrections below, five retargeted to the files they were written
+  for, and every plant asserted.
 * `cold_start_rehearsal.sh` rebuilds both layers from a bare copy and runs the
-  new gates: 19 stages.
+  new gates, and the README's relative build too: 21 stages.
 
 ## Metadata
 
@@ -49,36 +51,31 @@ confirmatory-stage layer; the article layer is new.
 * Corrected in the guide: a stress condition the design does not contain, and
   the claim-boundary phrases (seven, not five).
 
+## Corrections before release
+
+* The PDF colourbars of Figures 6(b), F.4 and F.2 ran opposite to their
+  numeric labels; the PNG previews were right. They now draw vector
+  rectangles, here and in the manuscript. Only the colourbar strip changes:
+  the values, labels and panel coordinates are as before. Figure F.2 is the
+  confirmatory stage's FigF1, which therefore departs from its 1.0.0 render in
+  its legend alone; the original parity targets are kept in
+  `verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv`,
+  and `provenance/pdf-legend-display-correction.json` records the sources.
+  `verify_pdf_legends.py` (new) reads the rendered ramp at the PDF's label
+  positions. It rejects the original PDFs, kept in
+  `verification/fixtures/legend-inverted/`, and a ramp-only reversal.
+* The README's relative build, `Rscript exhibits/00_build_all.R` from the
+  archive root, failed in the article layer. The parent build now passes the
+  archive root to the child, and the cold start runs the relative command too.
+* Guide chapter 4 said that the SRS application was supported by
+  interpolation. It now states the article's evidence boundary.
+* Wording: the number-audit wrapper runs 28 of the article's 122 checks, and
+  one more, a wording check on the deposited SRS table, could run here; the
+  paired comparison has six standard intervals in all, calibrated BB and five
+  others; the per-replication exports are 8.9 GiB (9,590,365,609 bytes in
+  2,008 files).
+
 # bayesmokken-scalability-replication 1.0.0 (2026-08-13)
 
 The archive of the manuscript version that reported the confirmatory stage
 alone.
-
-## PDF legend correction (B-02)
-
-The paired and historical heatmap colourbars now use vector rectangles. Their
-PDF ramps previously ran opposite to their numeric labels; all scientific
-values, labels and panel coordinates are retained. Figure F.2 has an explicit
-legend-only display exception to v3 render identity: the original parity
-manifest is retained as `verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv`.
-The corrected reference was rebuilt in the canonical v7 manuscript from the
-original historical recipe and saved results before the archive build.
-`provenance/pdf-legend-display-correction.json` records the source identities.
-`verify_pdf_legends.py` compares actual rendered ramp colours at PDF numeric
-label positions and rejects the original PDFs and a ramp-only inversion.
-
-The P0 candidate also restores the documented relative build using an explicit
-parent-root handoff and corrects the SRS application evidence boundary in guide
-chapter 4. The current rehearsal has 21 stages, the negative suite 25 controls,
-and semantics 49 checks; the earlier counts above describe the prior build.
-
-## Documentation corrections (B-03, B-04, D-02)
-
-The archive number-audit wrapper retains its 28-check execution policy and now
-distinguishes its 94 omitted checks from the 93 requiring manuscript files;
-one deposited-float wording check makes 29 technically possible here. The
-paired comparison has six standard intervals in total: calibrated BB and five
-alternatives. Export storage is 8.9 GiB (9,590,365,609 bytes in 2,008 files);
-the former per-module approximate size breakdown is replaced by that verified
-total. The 158 MB production-manifest figure and all scientific values remain
-unchanged.

@@ -175,15 +175,16 @@ instead.
 verified in: R 4.6.0 on aarch64-apple-darwin23, with package versions and tool
 paths.
 
-## PDF legend correction (B-02)
+## A correction to three PDF legends
 
-The paired and historical heatmap colourbars now use vector rectangles. Their
-PDF ramps previously ran opposite to their numeric labels; all scientific
-values, labels and panel coordinates are retained. Figure F.2 has an explicit
-legend-only display exception to v3 render identity: the original parity
-manifest is retained as `verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv`.
-The corrected reference was rebuilt in the canonical v7 manuscript from the
-original historical recipe and saved results before the archive build.
-`provenance/pdf-legend-display-correction.json` records the source identities.
-`verify_pdf_legends.py` compares actual rendered ramp colours at PDF numeric
-label positions and rejects the original PDFs and a ramp-only inversion.
+The colourbars of Figures 6(b), F.4 and F.2 now draw vector rectangles. In the
+earlier PDFs their ramps ran opposite to the numeric labels; the values,
+labels and panel coordinates are unchanged. Figure F.2 is the confirmatory
+stage's FigF1, so its render departs from the earlier version in the legend
+alone; the original parity targets are kept in
+`verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv`. The
+corrected figure was rebuilt in the manuscript, from the original recipe and
+saved results, before the archive build, and
+`provenance/pdf-legend-display-correction.json` records the sources.
+`verify_pdf_legends.py` compares the rendered ramp colours at the PDF's label
+positions, and rejects the original PDFs and a ramp-only reversal.
