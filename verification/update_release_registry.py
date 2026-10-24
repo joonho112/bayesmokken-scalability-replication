@@ -23,6 +23,11 @@ def files_on_disk():
 def licence(rel):
     p = pathlib.PurePosixPath(rel)
     ext = p.suffix.lower()
+    if rel.startswith("docs/") and p.name in {
+        "guide-icons.woff", "guide-icons-LICENSE.txt",
+        "bootstrap-icons.woff", "bootstrap-icons.css",
+    }:
+        return "third-party-guide-icons", "MIT"
     if ext in {".r", ".py", ".sh"} or rel == "00_setup.R":
         return "code", "MIT"
     if rel.startswith("paired-comparison/"):

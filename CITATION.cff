@@ -6,7 +6,7 @@ message: >-
   If you use this package, please cite both it and the article it accompanies.
 type: software
 version: 2.0.0
-date-released: "2026-10-23"   # TODO(author): set to the date 2.0.0 is pushed
+date-released: "2026-10-24"
 license: MIT
 repository-code: https://github.com/joonho112/bayesmokken-scalability-replication
 url: https://joonho112.github.io/bayesmokken-scalability-replication/
@@ -56,7 +56,7 @@ references:
     year: 2026
     notes: preprint; identifier forthcoming
   - type: software
-    title: "bayesmokken: Calibrated Bayesian-Bootstrap Intervals for Mokken Scalability"
+    title: "bayesmokken: Bayesian-Bootstrap Confidence Intervals for Mokken Scalability"
     authors:
       - family-names: Lee
         given-names: JoonHo

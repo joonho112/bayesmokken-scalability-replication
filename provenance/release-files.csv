@@ -165,11 +165,14 @@ docs/_book/assets/fig3_coverage.png,replication-guide,CC-BY-4.0
 docs/_book/assets/fig4_cells.png,replication-guide,CC-BY-4.0
 docs/_book/assets/fig5_stress.png,replication-guide,CC-BY-4.0
 docs/_book/assets/fig6_srs.png,replication-guide,CC-BY-4.0
+docs/_book/assets/guide-icons-LICENSE.txt,third-party-guide-icons,MIT
+docs/_book/assets/guide-icons.json,replication-guide,CC-BY-4.0
+docs/_book/assets/guide-icons.woff,third-party-guide-icons,MIT
 docs/_book/index.html,replication-guide,CC-BY-4.0
 docs/_book/search.json,replication-guide,CC-BY-4.0
 docs/_book/site_libs/bootstrap/bootstrap-71f848a2aeb245bba3d660789bb1be18.min.css,replication-guide,CC-BY-4.0
-docs/_book/site_libs/bootstrap/bootstrap-icons.css,replication-guide,CC-BY-4.0
-docs/_book/site_libs/bootstrap/bootstrap-icons.woff,replication-guide,CC-BY-4.0
+docs/_book/site_libs/bootstrap/bootstrap-icons.css,third-party-guide-icons,MIT
+docs/_book/site_libs/bootstrap/bootstrap-icons.woff,third-party-guide-icons,MIT
 docs/_book/site_libs/bootstrap/bootstrap.min.js,replication-guide,CC-BY-4.0
 docs/_book/site_libs/clipboard/clipboard.min.js,replication-guide,CC-BY-4.0
 docs/_book/site_libs/quarto-html/anchor.min.js,replication-guide,CC-BY-4.0
@@ -194,6 +197,9 @@ docs/assets/fig3_coverage.png,replication-guide,CC-BY-4.0
 docs/assets/fig4_cells.png,replication-guide,CC-BY-4.0
 docs/assets/fig5_stress.png,replication-guide,CC-BY-4.0
 docs/assets/fig6_srs.png,replication-guide,CC-BY-4.0
+docs/assets/guide-icons-LICENSE.txt,third-party-guide-icons,MIT
+docs/assets/guide-icons.json,replication-guide,CC-BY-4.0
+docs/assets/guide-icons.woff,third-party-guide-icons,MIT
 docs/custom.scss,replication-guide,CC-BY-4.0
 docs/index.qmd,replication-guide,CC-BY-4.0
 exhibits/00_build_all.R,code,MIT
@@ -629,6 +635,7 @@ verification/oracles/stage2_engine_tests.py,code,MIT
 verification/oracles/theory/check-regular-continuity-bound.R,code,MIT
 verification/oracles/theory/results/regular-continuity-bound-audit.csv,code-or-code-documentation,MIT
 verification/oracles/truth/binary-truth.R,code,MIT
+verification/prune_guide_icons.py,code,MIT
 verification/rehearse_without_reference_code.sh,code,MIT
 verification/reobtain_ppsrs.R,code,MIT
 verification/update_release_registry.py,code,MIT

@@ -11,6 +11,8 @@ This repository is the replication package for
 > JoonHo Lee and Stefanie A. Wind (2026). Preprint (identifier forthcoming).
 > <!-- TODO(author): replace with the preprint identifier / DOI once posted. -->
 
+**Correspondence:** JoonHo Lee ([jlee296@ua.edu](mailto:jlee296@ua.edu)).
+
 The article rests on two simulation stages and an empirical application. This
 package contains the code that produces every number, figure and table of the
 article and its Online Supplement; the saved results those exhibits are built

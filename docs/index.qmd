@@ -6,6 +6,8 @@ This is the replication guide for
 > Scale-Level Scalability Coefficient.**
 > JoonHo Lee and Stefanie A. Wind (2026). Preprint (identifier forthcoming).
 
+**Correspondence:** JoonHo Lee ([jlee296@ua.edu](mailto:jlee296@ua.edu)).
+
 It walks through the package that rebuilds every number, figure and table in
 the article and its Online Supplement: what is in it, how to run it, what each
 check proves, and where the limits are.

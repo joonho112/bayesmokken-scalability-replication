@@ -1,12 +1,17 @@
 project:
   type: book
   output-dir: _book
+  resources:
+    - assets/guide-icons.*
+    - assets/guide-icons-LICENSE.txt
+  post-render:
+    - ../verification/prune_guide_icons.py
 
 book:
   title: "A Calibrated Bayesian Bootstrap Interval for Mokken's H"
   subtitle: "A replication guide — companion to Lee and Wind (2026)"
   author: ["JoonHo Lee", "Stefanie A. Wind"]
-  date: "2026-10-23"
+  date: "2026-10-24"
   date-format: "MMMM YYYY"
   search: true
   page-navigation: true
@@ -43,8 +48,8 @@ format:
 
 # This is a reading and reproduction guide, not a live computation. Code is
 # shown but never run, and figures are the shipped static images, so rendering
-# needs only Quarto -- no R, no packages, no data. That is what keeps the Pages
-# build fast and unbreakable, and it is decision D-2 in the master plan.
+# needs Quarto and standard-library Python for the interface icon subset;
+# no R, additional packages, or data are needed to render the guide.
 execute:
   eval: false
   echo: true

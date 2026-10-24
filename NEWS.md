@@ -42,6 +42,10 @@ confirmatory-stage layer; the article layer is new.
 
 ## Metadata
 
+* The guide ships only its nine interface icons, with the upstream MIT
+  copyright and licence preserved. A post-render step keeps the icon font and
+  styles aligned with the guide. Correspondence is listed for JoonHo Lee;
+  authorship remains JoonHo Lee and Stefanie A. Wind.
 * Version 2.0.0; authors JoonHo Lee and Stefanie A. Wind; bayesmokken pinned
   at 0.10.0. `config.yml` gains `article_contract` and
   `frozen_contract.paired_comparison`.

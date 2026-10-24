@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "A Calibrated Bayesian Bootstrap Interval for Mokken’s H",
     "section": "",
-    "text": "Welcome\nThis is the replication guide for\nIt walks through the package that rebuilds every number, figure and table in the article and its Online Supplement: what is in it, how to run it, what each check proves, and where the limits are.\nYou need no external data. Clone, run four commands, and the 27 exhibits the article prints rebuild, together with the 15 of its confirmatory stage, in about 16 seconds.",
+    "text": "Welcome\nThis is the replication guide for\nCorrespondence: JoonHo Lee (jlee296@ua.edu).\nIt walks through the package that rebuilds every number, figure and table in the article and its Online Supplement: what is in it, how to run it, what each check proves, and where the limits are.\nYou need no external data. Clone, run four commands, and the 27 exhibits the article prints rebuild, together with the 15 of its confirmatory stage, in about 16 seconds.",
     "crumbs": [
       "Welcome"
     ]

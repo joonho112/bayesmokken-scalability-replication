@@ -29,6 +29,7 @@ verification/oracles/run_oracles.R,entrypoint
 verification/oracles/stage2_engine_tests.py,entrypoint
 verification/oracles/theory/check-regular-continuity-bound.R,entrypoint
 verification/oracles/truth/binary-truth.R,entrypoint
+verification/prune_guide_icons.py,entrypoint
 verification/rehearse_without_reference_code.sh,entrypoint
 verification/reobtain_ppsrs.R,entrypoint
 verification/update_release_registry.py,entrypoint

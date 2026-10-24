@@ -17,6 +17,7 @@ per public file. **Executable type takes precedence over directory:** every
 | `outputs/` | rebuilt figures, tables and ledger: the article's (`outputs/figures/`, `outputs/floats/`, `outputs/key_numbers.csv`) and the confirmatory stage's (`outputs/confirmatory-stage/`) | [CC BY 4.0](LICENSE-DATA) |
 | `provenance/` | protocol, receipts, registers (except executable code) | [CC BY 4.0](LICENSE-DATA) |
 | `docs/` | the replication guide | [CC BY 4.0](LICENSE-DATA) |
+| `docs/assets/guide-icons.woff`, its licence notice, and the guide's Bootstrap icon font/styles | third-party guide icons | MIT; the upstream copyright and licence are retained in `docs/assets/guide-icons-LICENSE.txt` |
 | `verification/oracles/` | code | [MIT](LICENSE) |
 | `paired-comparison/tools/`, `paired-comparison/engine/` executables, `paired-comparison/Makefile` | code | [MIT](LICENSE) |
 | `paired-comparison/data/`, `paired-comparison/protocol/`, `paired-comparison/engine/` non-executable files (specifications, locks, manifests, receipts) | revision-stage saved results and protocol record | [CC BY 4.0](LICENSE-DATA) |

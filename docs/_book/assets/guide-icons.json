@@ -1,0 +1,17 @@
+{
+  "upstream": "Bootstrap Icons 1.13.1",
+  "upstream_url": "https://icons.getbootstrap.com/",
+  "upstream_font_sha256": "f55513b7b591cb84a3b87ff0e34ea24d4831d6fedc22e54b911ca64b5b544a15",
+  "font_sha256": "eb38827dcc23ba7658a1288d92fefd14a64325c5132645152e7f26a1e444d5b7",
+  "icons": {
+    "arrow-left-short": "f12c",
+    "arrow-right-short": "f135",
+    "caret-down-fill": "f229",
+    "check2": "f272",
+    "clipboard": "f290",
+    "exclamation-circle": "f333",
+    "github": "f3ed",
+    "layout-text-sidebar-reverse": "f461",
+    "search": "f52a"
+  }
+}
