@@ -41,8 +41,10 @@ Two kinds, recorded in the contract's `kind` column:
   column.
 - **legacy** — the six confirmatory-stage exhibits the article prints. The four
   figures are the confirmatory stage's own renders, placed under their article
-  names; the article's PDFs of them are byte-identical to the earlier ones. The
-  two tables changed layout and captions in the final version but not numbers,
+  names. Figure F.2 has a documented legend-only display correction: its
+  scientific values and labels are unchanged, while its PDF colourbar now agrees
+  with the numeric labels. The other three retain their earlier display.
+  The two tables changed layout and captions in the final version but not numbers,
   so they ship as the article's bytes, digest-pinned in
   `paired-comparison/notes/legacy-assets-v7-sha256.txt`, and their numeric cells
   are compared with the tables rebuilt from the frozen snapshot.
@@ -194,11 +196,16 @@ The file names are the manuscript's own and do not follow the printed numbering.
 `outputs/key_numbers.csv` — 1,402 keys, each with the saved-result file it was
 computed from. It is **byte-identical** to the manuscript's
 `tools/key_numbers_v5.csv`, and the article's own audit runs its regeneration
-and data checks against this rebuilt copy:
+and data checks selected by the wrapper's execution policy against this rebuilt copy:
 
 ```bash
-python3 verification/verify_manuscript_numbers_v7.py   # 28 / 28 portable checks
+python3 verification/verify_manuscript_numbers_v7.py   # 28 / 28 selected portable checks
 ```
+
+The 28 selected checks leave 94 of the 122 registered checks unexecuted here.
+One omitted wording check could use the deposited SRS float, making 29
+technically possible checks; 93 require manuscript sources or PDFs. See
+[the audit policy](09-reproducibility.qmd#the-archive-wrapper-selects-28-of-the-122-registered-checks).
 
 ---
 

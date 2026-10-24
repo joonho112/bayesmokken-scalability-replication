@@ -220,7 +220,7 @@ study. Each exclusion has a reason in `provenance/publication-boundary.md` and
 a per-file verdict in `provenance/ship-ledger.csv`.
 
 For the paired comparison: the module A, B and C production job manifests
-(158 MB) and the 8.9 GB of per-replication exports. The manifests' digests are
+(158 MB) and the 8.9 GiB of per-replication exports. The manifests' digests are
 in the protocol lock, its sidecars and `provenance/excluded-digests.csv`.
 
 **Nothing excluded is an input to a claim.**

@@ -261,7 +261,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="requirements" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="requirements"><span class="header-section-number">2.1</span> Requirements</h2>
 <p>The publication-parity build is declared for <strong>macOS</strong> because the published PDFs were produced with the Quartz device. It requires R ≥ 4.1 and eleven CRAN packages: <code>dplyr</code>, <code>tidyr</code>, <code>readr</code>, <code>ggplot2</code>, <code>scales</code>, <code>patchwork</code>, <code>tibble</code>, <code>ragg</code>, <code>yaml</code>, <code>digest</code>, and <code>jsonlite</code>.</p>
-<p>Four command-line tools: <code>pdfinfo</code> and <code>pdftoppm</code> (Poppler — figure parity renders PDFs to compare pixels), <code>python3</code> (the disclosure scan), and <code>quarto</code> (the release-gated guide render).</p>
+<p>Five command-line tools: <code>pdfinfo</code>, <code>pdftoppm</code> and <code>pdftotext</code> (Poppler — figure parity renders PDFs to compare pixels), <code>python3</code> (the disclosure scan), and <code>quarto</code> (the release-gated guide render).</p>
 <p><strong>Optional:</strong> <code>mokken</code> and <code>bayesmokken</code>. They are needed only for the <a href="./09-reproducibility.html#the-independent-oracle-lane">independent oracle lane</a>. Without them the oracle reports <code>skipped</code> and everything else runs normally.</p>
 </section>
 <section id="check-the-contract-first" class="level2" data-number="2.2">
@@ -321,13 +321,15 @@ confirmatory stage           16 / 16 exhibits reproduce
 <section id="run-everything-from-a-bare-copy" class="level2" data-number="2.5">
 <h2 data-number="2.5" class="anchored" data-anchor-id="run-everything-from-a-bare-copy"><span class="header-section-number">2.5</span> Run everything, from a bare copy</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> verification/cold_start_rehearsal.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>About 80 seconds. It copies the package to a temporary location, deletes the build outputs so the rebuild is genuine, and runs the whole workflow <strong>by absolute path from outside the copy</strong> — which is how a reader actually invokes things, and what catches path handling that only works when the working directory happens to be right.</p>
+<p>About 110 seconds. It copies the package to a temporary location, deletes the build outputs so the rebuild is genuine, and runs the whole workflow <strong>by absolute path from outside the copy</strong> — which is how a reader actually invokes things, and what catches path handling that only works when the working directory happens to be right.</p>
 <p>It deliberately puts the copy under a directory whose name contains a space. That is not decoration: R encodes spaces in the <code>--file=</code> argument as <code>~+~</code>, and an absolute invocation from such a directory silently resolves to a path that does not exist. It broke <code>00_setup.R</code> during development and this test is what found it.</p>
 </section>
 <section id="what-green-looks-like" class="level2" data-number="2.6">
 <h2 data-number="2.6" class="anchored" data-anchor-id="what-green-looks-like"><span class="header-section-number">2.6</span> What green looks like</h2>
 <pre><code>ok     00_setup.R                                    1s
 ok     exhibits/00_build_all.R                      16s
+ok     relative quick start                         16s
+ok     article direct relative                       9s
 ok     verify_numeric_basis.R                       10s
 ok     verify_reobtainment.R                         0s
 ok     verify_reproduction.R                         3s
@@ -346,7 +348,7 @@ ok     verify_guide_assets.py                        0s
 ok     check_guide_links.py                          0s
 ok     disclosure_scan.py                            2s
 ----------------------------------------------------------------------
-19 passed, 0 failed</code></pre>
+21 passed, 0 failed</code></pre>
 </section>
 <section id="when-it-is-not-green" class="level2" data-number="2.7">
 <h2 data-number="2.7" class="anchored" data-anchor-id="when-it-is-not-green"><span class="header-section-number">2.7</span> When it is not green</h2>

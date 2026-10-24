@@ -45,8 +45,10 @@ The PPSRS illustration has four limitations that remain part of its estimand:
 2. Restricting to complete cases defines \(F_{cc}\); it is not a missing-data
    correction.
 3. Respondent independence is a working assumption for this application.
-4. The observed \((n,J)=(337,11)\) lies between simulation conditions; the
-   application is supported by interpolation, not a matched design cell.
+4. Although \((n,J)=(337,11)\) lies inside the design ranges, the coverage
+   results describe particular population laws. The estimate .1302 lies below
+   the smallest simulated target .15; the simulation does not certify coverage
+   for this population. The example illustrates computation and interpretation.
 
 ## The procedure
 

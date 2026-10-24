@@ -234,10 +234,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#this-reproduces-saved-results-not-the-production-runs" id="toc-this-reproduces-saved-results-not-the-production-runs" class="nav-link" data-scroll-target="#this-reproduces-saved-results-not-the-production-runs"><span class="header-section-number">9.4.2</span> This reproduces saved results, not the production runs</a></li>
   <li><a href="#a-regenerated-replication-reproduces-the-computation-not-the-platform" id="toc-a-regenerated-replication-reproduces-the-computation-not-the-platform" class="nav-link" data-scroll-target="#a-regenerated-replication-reproduces-the-computation-not-the-platform"><span class="header-section-number">9.4.3</span> A regenerated replication reproduces the computation, not the platform</a></li>
   <li><a href="#the-receipt-chain-is-scoped" id="toc-the-receipt-chain-is-scoped" class="nav-link" data-scroll-target="#the-receipt-chain-is-scoped"><span class="header-section-number">9.4.4</span> The receipt chain is scoped</a></li>
-  <li><a href="#the-manuscript-text-checks-live-with-the-manuscript" id="toc-the-manuscript-text-checks-live-with-the-manuscript" class="nav-link" data-scroll-target="#the-manuscript-text-checks-live-with-the-manuscript"><span class="header-section-number">9.4.5</span> The manuscript-text checks live with the manuscript</a></li>
+  <li><a href="#the-archive-wrapper-selects-28-of-the-122-registered-checks" id="toc-the-archive-wrapper-selects-28-of-the-122-registered-checks" class="nav-link" data-scroll-target="#the-archive-wrapper-selects-28-of-the-122-registered-checks"><span class="header-section-number">9.4.5</span> The archive wrapper selects 28 of the 122 registered checks</a></li>
   </ul></li>
   <li><a href="#two-traps-worth-knowing-about" id="toc-two-traps-worth-knowing-about" class="nav-link" data-scroll-target="#two-traps-worth-knowing-about"><span class="header-section-number">9.5</span> Two traps worth knowing about</a></li>
   <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment"><span class="header-section-number">9.6</span> Environment</a></li>
+  <li><a href="#pdf-legend-correction-b-02" id="toc-pdf-legend-correction-b-02" class="nav-link" data-scroll-target="#pdf-legend-correction-b-02"><span class="header-section-number">9.7</span> PDF legend correction (B-02)</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/docs/09-reproducibility.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -298,7 +299,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td><code>verify_semantics.R</code></td>
 <td>do registers, inputs, axes, colours and the captions’ claims agree with the data?</td>
-<td><strong>48 / 48</strong></td>
+<td><strong>49 / 49</strong></td>
 </tr>
 <tr class="odd">
 <td><code>verify_governance.R</code></td>
@@ -343,12 +344,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><code>negative_controls.sh</code></td>
 <td>do the gates fail when they should?</td>
-<td><strong>22 / 22</strong></td>
+<td><strong>25 / 25</strong></td>
 </tr>
 <tr class="even">
 <td><code>cold_start_rehearsal.sh</code></td>
 <td>does it work from a bare copy?</td>
-<td><strong>19 / 19</strong></td>
+<td><strong>21 / 21</strong></td>
 </tr>
 </tbody>
 </table>
@@ -437,6 +438,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>disclosure_scan</code></td>
 </tr>
 <tr class="even">
+<td>restore an original wrong PDF or reverse only its ramp</td>
+<td><code>verify_pdf_legends</code> rejects its numeric colour mapping</td>
+</tr>
+<tr class="odd">
+<td>restore the old chapter-4 interpolation claim</td>
+<td>that chapter’s <code>verify_semantics</code> boundary check</td>
+</tr>
+<tr class="even">
+<td>remove the parent archive-root injection</td>
+<td>the relative README build fails</td>
+</tr>
+<tr class="odd">
 <td><strong>change nothing</strong></td>
 <td>every integrity gate must pass</td>
 </tr>
@@ -499,7 +512,7 @@ Important
 </section>
 <section id="this-reproduces-saved-results-not-the-production-runs" class="level3" data-number="9.4.2">
 <h3 data-number="9.4.2" class="anchored" data-anchor-id="this-reproduces-saved-results-not-the-production-runs"><span class="header-section-number">9.4.2</span> This reproduces saved results, not the production runs</h3>
-<p>The 12-worker confirmatory run is documented, not enabled. Re-running it needs the research tree’s layout and about 32 core-hours. The paired comparison’s engine generates samples only on a verified Google Cloud node, and its module A, B and C job manifests and its 8.9 GB of per-replication exports are not deposited. What is checkable here is that the exhibits follow from the saved results, that the saved results are what each run’s own locks and receipts say they are, and that the rules preceded the outcomes. As the article’s Appendix H puts it, agreement with saved results alone does not verify reproducibility in a fresh run.</p>
+<p>The 12-worker confirmatory run is documented, not enabled. Re-running it needs the research tree’s layout and about 32 core-hours. The paired comparison’s engine generates samples only on a verified Google Cloud node, and its module A, B and C job manifests and its 8.9 GiB of per-replication exports are not deposited. What is checkable here is that the exhibits follow from the saved results, that the saved results are what each run’s own locks and receipts say they are, and that the rules preceded the outcomes. As the article’s Appendix H puts it, agreement with saved results alone does not verify reproducibility in a fresh run.</p>
 </section>
 <section id="a-regenerated-replication-reproduces-the-computation-not-the-platform" class="level3" data-number="9.4.3">
 <h3 data-number="9.4.3" class="anchored" data-anchor-id="a-regenerated-replication-reproduces-the-computation-not-the-platform"><span class="header-section-number">9.4.3</span> A regenerated replication reproduces the computation, not the platform</h3>
@@ -510,9 +523,10 @@ Important
 <h3 data-number="9.4.4" class="anchored" data-anchor-id="the-receipt-chain-is-scoped"><span class="header-section-number">9.4.4</span> The receipt chain is scoped</h3>
 <p><code>verify_governance.R</code> verifies references made by v3 confirmatory receipts. The ancestry ships as context; its own outward references are out of scope. See <a href="./08-governance.html#where-the-chain-stops-and-why">governance</a>. The paired comparison’s chain starts at its own lock and is checked by <code>verify_paired_governance.R</code>.</p>
 </section>
-<section id="the-manuscript-text-checks-live-with-the-manuscript" class="level3" data-number="9.4.5">
-<h3 data-number="9.4.5" class="anchored" data-anchor-id="the-manuscript-text-checks-live-with-the-manuscript"><span class="header-section-number">9.4.5</span> The manuscript-text checks live with the manuscript</h3>
-<p>The article’s audit has 122 checks. Its 7 regeneration and 21 data checks run here, as its own code, against the rebuilt ledger; its 77 wording and 17 PDF checks grep the manuscript’s LaTeX sources and PDFs, and run with the manuscript’s <code>make check</code>. <code>verify_manuscript_numbers_v7.py</code> reconciles the run against a register of all 122, so a check that should run here and does not is a failure, not a silent skip.</p>
+<section id="the-archive-wrapper-selects-28-of-the-122-registered-checks" class="level3" data-number="9.4.5">
+<h3 data-number="9.4.5" class="anchored" data-anchor-id="the-archive-wrapper-selects-28-of-the-122-registered-checks"><span class="header-section-number">9.4.5</span> The archive wrapper selects 28 of the 122 registered checks</h3>
+<p>The article’s audit has 122 checks: 7 regeneration, 21 data, 77 wording and 17 PDF checks. The wrapper’s execution policy runs the 28 regeneration and data checks here, as the article’s own code, against the rebuilt ledger. It does not run the other 94 registered checks. One wording check tests the calibrated endpoints in the deposited <code>paired-comparison/floats/tab3_srs.tex</code>; it could also run here, making 29 technically possible checks. The remaining 93 need the manuscript’s LaTeX sources or PDFs. The wrapper keeps this float wording check outside its category-based policy; all 122 run with the manuscript’s <code>make check</code>.</p>
+<p><code>verify_manuscript_numbers_v7.py</code> reconciles the 28 selected checks against the complete register. A selected check that does not run or pass fails the gate. The 28/94 split describes the execution policy, not a claim that all 94 omitted checks require unavailable files.</p>
 <p>For the confirmatory stage, 62 of the 63 concordance checks of the manuscript version that first reported it are re-expressed against the rebuilt ledger. The 63rd — that its storyline abstract contains no numerals — is a property of the <code>.tex</code>.</p>
 </section>
 </section>
@@ -525,6 +539,10 @@ Important
 <section id="environment" class="level2" data-number="9.6">
 <h2 data-number="9.6" class="anchored" data-anchor-id="environment"><span class="header-section-number">9.6</span> Environment</h2>
 <p><code>sessioninfo.txt</code> records the exact environment this package was built and verified in: R 4.6.0 on aarch64-apple-darwin23, with package versions and tool paths.</p>
+</section>
+<section id="pdf-legend-correction-b-02" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="pdf-legend-correction-b-02"><span class="header-section-number">9.7</span> PDF legend correction (B-02)</h2>
+<p>The paired and historical heatmap colourbars now use vector rectangles. Their PDF ramps previously ran opposite to their numeric labels; all scientific values, labels and panel coordinates are retained. Figure F.2 has an explicit legend-only display exception to v3 render identity: the original parity manifest is retained as <code>verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv</code>. The corrected reference was rebuilt in the canonical v7 manuscript from the original historical recipe and saved results before the archive build. <code>provenance/pdf-legend-display-correction.json</code> records the source identities. <code>verify_pdf_legends.py</code> compares actual rendered ramp colours at PDF numeric label positions and rejects the original PDFs and a ramp-only inversion.</p>
 
 
 </section>

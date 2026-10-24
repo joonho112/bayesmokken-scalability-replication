@@ -20,10 +20,10 @@ about 16 seconds.
 Rscript 00_setup.R                          # reports what's missing; installs nothing
 Rscript exhibits/00_build_all.R             # both layers, ~16 s
 Rscript verification/verify_reproduction.R  # 28 / 28 + 16 / 16
-bash verification/cold_start_rehearsal.sh   # everything, from a bare copy, ~80 s
+bash verification/cold_start_rehearsal.sh   # everything, from a bare copy, ~110 s
 ```
 
-macOS, R ≥ 4.1, eleven CRAN packages, and four command-line tools.
+macOS, R ≥ 4.1, eleven CRAN packages, and five command-line tools.
 `00_setup.R` checks that exact contract. `bayesmokken` and `mokken` are
 **optional** — they are needed only for the independent oracle lane, not to
 rebuild a single exhibit.
@@ -36,7 +36,7 @@ both.
 | Stage | What it established | Rebuilt from |
 |---|---|---|
 | **Confirmatory stage** | a 32-cell, 108,000-replication test of the calibrated interval against prespecified acceptance criteria — all nine were met | the frozen snapshot in `data-frozen/` |
-| **Paired comparison** | the calibrated interval side by side with six standard intervals on fresh common samples from the same 32 population laws, plus four sensitivity modules | the 32 saved-result files in `paired-comparison/data/` |
+| **Paired comparison** | the calibrated interval side by side with five other standard intervals (six in total) on fresh common samples from the same 32 population laws, plus four sensitivity modules | the 32 saved-result files in `paired-comparison/data/` |
 
 The article's main simulation evidence is the paired comparison. Six of the
 exhibits it prints come from the confirmatory stage: Figure 1, three appendix
@@ -51,7 +51,10 @@ figures and two appendix tables.
 - **The article's 1,402-key number ledger**, byte-identical to the one the
   manuscript was verified against.
 - **The article's own number audit**, run unchanged against the rebuilt
-  ledger: all 28 of its regeneration and data checks pass.
+  ledger: all 28 regeneration and data checks selected by the wrapper's policy
+  pass. One further wording check can use a deposited float (29 technically
+  possible here); 93 checks need the manuscript. The wrapper leaves all 94
+  other registered checks to the manuscript's full 122-check audit.
 - **The confirmatory stage on its own** — its 15 exhibits and 196-key ledger
   under `outputs/confirmatory-stage/`, with 62 of the 63 concordance checks of
   the manuscript version that first reported it.

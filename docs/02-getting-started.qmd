@@ -7,7 +7,7 @@ PDFs were produced with the Quartz device. It requires R ≥ 4.1 and eleven CRAN
 packages: `dplyr`, `tidyr`, `readr`, `ggplot2`, `scales`, `patchwork`, `tibble`,
 `ragg`, `yaml`, `digest`, and `jsonlite`.
 
-Four command-line tools: `pdfinfo` and `pdftoppm` (Poppler — figure parity
+Five command-line tools: `pdfinfo`, `pdftoppm` and `pdftotext` (Poppler — figure parity
 renders PDFs to compare pixels), `python3` (the disclosure scan), and `quarto`
 (the release-gated guide render).
 
@@ -85,7 +85,7 @@ rebuilt from the frozen snapshot.
 bash verification/cold_start_rehearsal.sh
 ```
 
-About 80 seconds. It copies the package to a temporary location, deletes the
+About 110 seconds. It copies the package to a temporary location, deletes the
 build outputs so the rebuild is genuine, and runs the whole workflow **by
 absolute path from outside the copy** — which is how a reader actually invokes
 things, and what catches path handling that only works when the working
@@ -102,6 +102,8 @@ what found it.
 ```
 ok     00_setup.R                                    1s
 ok     exhibits/00_build_all.R                      16s
+ok     relative quick start                         16s
+ok     article direct relative                       9s
 ok     verify_numeric_basis.R                       10s
 ok     verify_reobtainment.R                         0s
 ok     verify_reproduction.R                         3s
@@ -120,7 +122,7 @@ ok     verify_guide_assets.py                        0s
 ok     check_guide_links.py                          0s
 ok     disclosure_scan.py                            2s
 ----------------------------------------------------------------------
-19 passed, 0 failed
+21 passed, 0 failed
 ```
 
 ## When it is not green

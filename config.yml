@@ -62,6 +62,7 @@ environment:
     required:
       - pdfinfo
       - pdftoppm
+      - pdftotext
       - python3
       - quarto
   engines:
@@ -160,7 +161,7 @@ article_contract:
     main: 3
     supplement: 13
   key_numbers_rows: 1402
-  manuscript_checks: 28     # the regeneration + data checks of v7's own audit
+  manuscript_checks: 28     # selected regeneration + data policy; 29 technically possible, 93 manuscript-only
 
 # Release gates. All must pass before Phase 12 closes.
 gates:

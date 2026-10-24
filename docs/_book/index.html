@@ -288,8 +288,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> 00_setup.R                          <span class="co"># reports what's missing; installs nothing</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> exhibits/00_build_all.R             <span class="co"># both layers, ~16 s</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> verification/verify_reproduction.R  <span class="co"># 28 / 28 + 16 / 16</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> verification/cold_start_rehearsal.sh   <span class="co"># everything, from a bare copy, ~80 s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>macOS, R ≥ 4.1, eleven CRAN packages, and four command-line tools. <code>00_setup.R</code> checks that exact contract. <code>bayesmokken</code> and <code>mokken</code> are <strong>optional</strong> — they are needed only for the independent oracle lane, not to rebuild a single exhibit.</p>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> verification/cold_start_rehearsal.sh   <span class="co"># everything, from a bare copy, ~110 s</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>macOS, R ≥ 4.1, eleven CRAN packages, and five command-line tools. <code>00_setup.R</code> checks that exact contract. <code>bayesmokken</code> and <code>mokken</code> are <strong>optional</strong> — they are needed only for the independent oracle lane, not to rebuild a single exhibit.</p>
 </section>
 <section id="two-stages-one-article" class="level2">
 <h2 class="anchored" data-anchor-id="two-stages-one-article">Two stages, one article</h2>
@@ -315,7 +315,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><strong>Paired comparison</strong></td>
-<td>the calibrated interval side by side with six standard intervals on fresh common samples from the same 32 population laws, plus four sensitivity modules</td>
+<td>the calibrated interval side by side with five other standard intervals (six in total) on fresh common samples from the same 32 population laws, plus four sensitivity modules</td>
 <td>the 32 saved-result files in <code>paired-comparison/data/</code></td>
 </tr>
 </tbody>
@@ -327,7 +327,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>All 27 exhibits the article prints</strong> — 11 figures and 16 LaTeX floats, in the manuscript’s own layout under <code>outputs/</code>. The floats are byte-identical to the published build; the figures match on page geometry and a fixed-DPI render hash.</li>
 <li><strong>The article’s 1,402-key number ledger</strong>, byte-identical to the one the manuscript was verified against.</li>
-<li><strong>The article’s own number audit</strong>, run unchanged against the rebuilt ledger: all 28 of its regeneration and data checks pass.</li>
+<li><strong>The article’s own number audit</strong>, run unchanged against the rebuilt ledger: all 28 regeneration and data checks selected by the wrapper’s policy pass. One further wording check can use a deposited float (29 technically possible here); 93 checks need the manuscript. The wrapper leaves all 94 other registered checks to the manuscript’s full 122-check audit.</li>
 <li><strong>The confirmatory stage on its own</strong> — its 15 exhibits and 196-key ledger under <code>outputs/confirmatory-stage/</code>, with 62 of the 63 concordance checks of the manuscript version that first reported it.</li>
 </ul>
 </section>

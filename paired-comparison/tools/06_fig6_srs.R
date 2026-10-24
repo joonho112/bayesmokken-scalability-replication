@@ -89,7 +89,8 @@ p_pairs <- ggplot(pairs, aes(x = item_i, y = item_j, fill = H_ij)) +
     low = "#8C3B00", mid = "#F7F5F2", high = "#084571",
     midpoint = 0, limits = c(-0.10, 0.66),
     breaks = c(0, 0.3, 0.6), labels = c("0", ".3", ".6"),
-    name = expression(italic(H)[italic(ij)])
+    name = expression(italic(H)[italic(ij)]),
+    guide = guide_colourbar(display = "rectangles")
   ) +
   scale_x_discrete(position = "bottom") +
   labs(x = NULL, y = NULL) +

@@ -445,8 +445,10 @@ paired-comparison/tools/04_fig4_cells.R,code,MIT
 paired-comparison/tools/05_fig5_stress.R,code,MIT
 paired-comparison/tools/06_fig6_srs.R,code,MIT
 paired-comparison/tools/07_supp_figures.R,code,MIT
+paired-comparison/tools/08_historical_cells.R,code,MIT
 paired-comparison/tools/build_key_numbers.py,code,MIT
 paired-comparison/tools/build_tables.py,code,MIT
+paired-comparison/tools/historical-v3-style.R,code,MIT
 paired-comparison/tools/key_numbers_v5.csv,generated-exhibit,CC-BY-4.0
 paired-comparison/tools/verify_numbers.py,code,MIT
 provenance/chart-specs-confirmatory-stage.csv,provenance,CC-BY-4.0
@@ -524,6 +526,7 @@ provenance/handoff.md,provenance,CC-BY-4.0
 provenance/manuscript-artifact-contract-confirmatory-stage.csv,provenance,CC-BY-4.0
 provenance/manuscript-artifact-contract.csv,provenance,CC-BY-4.0
 provenance/package-file-origins.csv,provenance,CC-BY-4.0
+provenance/pdf-legend-display-correction.json,provenance,CC-BY-4.0
 provenance/ppsrs-irw-export-order-v1.csv,provenance,CC-BY-4.0
 provenance/publication-boundary.md,provenance,CC-BY-4.0
 provenance/redactions.csv,provenance,CC-BY-4.0
@@ -596,11 +599,15 @@ verification/build_expected.R,code,MIT
 verification/check_guide_links.py,code,MIT
 verification/cold_start_rehearsal.sh,code,MIT
 verification/disclosure_scan.py,code,MIT
+verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv,code-or-code-documentation,MIT
 verification/expected/confirmatory-stage/exhibit-parity.csv,code-or-code-documentation,MIT
 verification/expected/confirmatory-stage/key_numbers-manuscript.csv,code-or-code-documentation,MIT
 verification/expected/exhibit-parity.csv,code-or-code-documentation,MIT
 verification/expected/key_numbers-manuscript.csv,code-or-code-documentation,MIT
 verification/expected/v7-check-register.csv,code-or-code-documentation,MIT
+verification/fixtures/legend-inverted/FigF4_fresh_cells_all_methods.pdf,negative-control-display-fixture,CC-BY-4.0
+verification/fixtures/legend-inverted/FigH_cells_sf04.pdf,negative-control-display-fixture,CC-BY-4.0
+verification/fixtures/legend-inverted/fig6_srs.pdf,negative-control-display-fixture,CC-BY-4.0
 verification/negative_controls.sh,code,MIT
 verification/oracles/README-upstream.md,code-or-code-documentation,MIT
 verification/oracles/README.md,code-or-code-documentation,MIT
@@ -631,6 +638,7 @@ verification/verify_manuscript_numbers.R,code,MIT
 verification/verify_manuscript_numbers_v7.py,code,MIT
 verification/verify_numeric_basis.R,code,MIT
 verification/verify_paired_governance.R,code,MIT
+verification/verify_pdf_legends.py,code,MIT
 verification/verify_quarantine.py,code,MIT
 verification/verify_reobtainment.R,code,MIT
 verification/verify_reproduction.R,code,MIT

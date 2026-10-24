@@ -1,0 +1,11 @@
+{
+  "finding": "B-02",
+  "original_common": "paper-A-bayesian-scalability/manuscript/manuscript-scalability-v1-PsyMeth/figures-src/00_common.R",
+  "original_common_sha256": "66dfcaa5f3c9f119ff36bfa58285488d93bbe8750a50edc6424c262784c9b7b9",
+  "original_recipe": "paper-A-bayesian-scalability/manuscript/manuscript-scalability-v1-PsyMeth/figures-src/08_osm_figures.R",
+  "original_recipe_sha256": "42c3076e7aea1860ac6f5303cf538bbf1eab42a62215ac1c0d74e6138981f729",
+  "change": "Historical heatmap recipe/style extracted independently from original manuscript sources; portable saved-result inputs/output and vector colourbar only; no scientific calculation changed. Original v3 parity retained; corrected display reference is generated in the canonical v7 manuscript before archive build.",
+  "corrected_canonical_pdf_sha256": "bd82217e892694fd818429a57755e0b9ceda6951a489b6316b6cdbece8762e8b",
+  "original_v3_parity_manifest_sha256": "2a15987adc6f76b68f60315da99a5a65bea45c00549c0af980c2732f19bc3e1c",
+  "corrected_render_sha256": "45b04d08b288997befb84a33bfbe027c48f6ec4b9bb7158f84e276827134dc67"
+}

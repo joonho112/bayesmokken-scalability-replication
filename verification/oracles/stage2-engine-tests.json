@@ -2,7 +2,7 @@
   "schema": "stage2-engine-tests-1",
   "files_placed": 83,
   "layout": "paired-comparison/SOURCES.csv source paths, rebuilt in a temporary directory",
-  "python": "3.13.2",
+  "python": "3.14.2",
   "results": [
     {
       "test": "test-comparators.R",

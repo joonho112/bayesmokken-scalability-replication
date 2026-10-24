@@ -65,6 +65,9 @@ rm -rf "$COPY/.git" "$COPY/docs/_book" "$COPY/docs/.quarto"
 
 step "00_setup.R"                    Rscript "$COPY/00_setup.R"
 step "exhibits/00_build_all.R"       Rscript "$COPY/exhibits/00_build_all.R"
+# Exercise the documented relative path after a clean article output removal.
+step "relative quick start" bash -c 'cd "$1" && rm -rf outputs/figures outputs/floats outputs/key_numbers.csv && Rscript exhibits/00_build_all.R' _ "$COPY"
+step "article direct relative" bash -c 'cd "$1" && Rscript exhibits/10_article_v7.R' _ "$COPY"
 step "verify_numeric_basis.R"        Rscript "$COPY/verification/verify_numeric_basis.R"
 step "verify_reobtainment.R"         Rscript "$COPY/verification/verify_reobtainment.R"
 step "verify_reproduction.R"         Rscript "$COPY/verification/verify_reproduction.R"

@@ -124,7 +124,7 @@ The three worker tiers — every interval endpoint, every threshold score, and t
 seed of every one of the 108,000 replications — do ship.
 
 For the paired comparison: the module A, B and C production job manifests
-(158 MB of per-job seed and condition rows) and the 8.9 GB of per-replication
+(158 MB of per-job seed and condition rows) and the 8.9 GiB of per-replication
 exports. The manifests' digests are recorded in `paired-comparison/protocol/lock.json`,
 in their `.sha256` sidecars and in
 [`provenance/excluded-digests.csv`](provenance/excluded-digests.csv); the

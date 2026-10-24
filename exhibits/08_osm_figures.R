@@ -36,7 +36,8 @@ f1 <- ggplot(reg, aes(x = cell_lab, y = method, fill = coverage)) +
     values = scales::rescale(c(0.10, 0.5, 0.8, 0.9, 0.94, 0.95, 0.97)),
     limits = c(0.10, 0.97), name = "Coverage",
     breaks = c(0.25, 0.50, 0.75, 0.95),
-    labels = c(".25", ".50", ".75", ".95")
+    labels = c(".25", ".50", ".75", ".95"),
+    guide = guide_colourbar(display = "rectangles")
   ) +
   labs(x = expression("Design cell ("*italic(N) %.% italic(J)*")"), y = NULL) +
   theme_pa() +

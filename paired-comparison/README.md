@@ -14,8 +14,8 @@ The rest of this repository holds the **confirmatory stage** (the 32-cell,
 108,000-replication run, its worker tiers, governance record and exhibit
 layer). The article's main simulation evidence is a later, separately locked
 **paired comparison**: on fresh common samples from the same 32 population
-laws, the calibrated interval is evaluated side by side with six standard
-intervals (raw equal-tail Bayesian bootstrap, nonparametric-bootstrap
+laws, the calibrated interval is evaluated side by side with five other standard
+intervals (six standard intervals in total) (raw equal-tail Bayesian bootstrap, nonparametric-bootstrap
 percentile and BCa, and the Wald and range-preserving intervals of `mokken`),
 plus two historically screened diagnostics, in five modules:
 
@@ -210,7 +210,7 @@ both digests.
 | Item | Size | Why, and where its identity is recorded |
 |---|---:|---|
 | production job manifests for modules A, B, C (`A.json`, `B.json`, `C.json`) | 90.1 MB, 30.2 MB, 37.4 MB (21.5 MB gzipped together) | one row per scheduled job with its seeds; too large for the repository. Digests in `protocol/lock.json`, `protocol/manifests/*.sha256` and `../provenance/excluded-digests.csv`; schedule counts and seed ranges in `lock.json`; the allocator is deterministic (`engine/run/README.md`, `engine/run/build-protocol.R`). Available from the author, or as a release asset |
-| full-precision per-replication exports (`validated-export01/`: endpoints, method details, RNG lineage, sample diagnostics, timing; 2,008 files) | 8.9 GB (A 4.9 GB, B 1.7 GB, C 2.2 GB, D 112 MB, E 132 KB) | the per-job rows the `data/` summaries aggregate; the export report with per-chunk digests and the independent key-pairing and RNG-integrity receipts are in the research tree. The `data/` summaries are the article's complete numeric basis |
+| full-precision per-replication exports (`validated-export01/`: endpoints, method details, RNG lineage, sample diagnostics, timing; 2,008 files) | 8.9 GiB (9,590,365,609 bytes) | the per-job rows the `data/` summaries aggregate; the export report with per-chunk digests and the independent key-pairing and RNG-integrity receipts are in the research tree. The `data/` summaries are the article's complete numeric basis |
 | Phase 8 analysis staging databases (SQLite) | 1.85 GB, 677 MB, 815 MB, 356 MB | intermediate stores of the analysis scripts that produced `data/` |
 | retrieved raw node archives (four nodes) | 1.56 GB (archives), 3.1 GB extracted | the compute nodes' raw output; superseded by the validated export |
 | working ledgers and inventories of the revision study (input inventory with machine-local paths, retrospective correction ledgers, phase checkpoints, cloud operations logs) | — | authoring records, not inputs to any claim |
@@ -231,3 +231,14 @@ depositors' own CC BY 4.0 terms (Caliciuri et al., 2024, OSF `jk9dp`), which
 this repository cannot relicense. The `data/ppsrs-*` files are statistics
 derived from that administration. See `../LICENSE-SCOPE.md` and
 `../DATA_ACCESS.md`.
+
+## Candidate PDF legend display correction
+
+The current canonical manuscript tools use vector colourbars for Figure 6(b)
+and Figure F.4. Historical Figure F.2 is independently rebuilt by
+`tools/08_historical_cells.R` with `tools/historical-v3-style.R`, extracted from
+the original seven-method manuscript recipe and reading the existing saved
+historical CSV. The archive's stage-1 port reproduces that corrected canonical
+display. The previous v3 render target remains preserved; only the PDF legend
+display is corrected, with scientific values and labels unchanged. See
+`../provenance/pdf-legend-display-correction.json`.

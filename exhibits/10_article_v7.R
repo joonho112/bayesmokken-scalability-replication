@@ -23,12 +23,18 @@
 #     against the stage-1 tables by verify_reproduction.R).
 # =============================================================================
 
-.here <- local({
+# sys.source() inherits the parent command-line --file, which may be relative
+# to a cwd the parent already left. Prefer the root injected before that move.
+.archive_root <- if (exists(".build_archive_root", inherits = FALSE)) {
+  normalizePath(.build_archive_root, mustWork = TRUE)
+} else {
   fa <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
-  if (length(fa)) dirname(normalizePath(gsub("~+~", " ", sub("^--file=", "", fa[1]),
-                                             fixed = TRUE), mustWork = FALSE)) else getwd()
-})
-source(file.path(dirname(.here), "common", "R", "paths.R"))
+  if (!length(fa)) stop("run this entry point with Rscript or the build driver")
+  self <- normalizePath(gsub("~+~", " ", sub("^--file=", "", fa[1]), fixed = TRUE),
+                        mustWork = TRUE)
+  dirname(dirname(self))
+}
+source(file.path(.archive_root, "common", "R", "paths.R"))
 suppressPackageStartupMessages(library(digest))
 cfg <- yaml::read_yaml(PATHS$config)
 

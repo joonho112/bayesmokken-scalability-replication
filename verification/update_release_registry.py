@@ -43,6 +43,8 @@ def licence(rel):
             # because the supplement cites them by path.
             return "manuscript-record", "CC-BY-4.0"
         return "documentation-or-metadata", "CC-BY-4.0"
+    if rel.startswith("verification/fixtures/legend-inverted/"):
+        return "negative-control-display-fixture", "CC-BY-4.0"
     if rel.startswith(("common/", "exhibits/", "verification/", "reference-code/")):
         return "code-or-code-documentation", "MIT"
     if rel.startswith("data-frozen/empirical/responses/"):

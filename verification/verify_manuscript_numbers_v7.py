@@ -17,10 +17,11 @@ statement, against this archive:
 
   * the ledger every predicate reads is the one this archive rebuilt
     (outputs/key_numbers.csv), not the deposited copy;
-  * the wording and pdf checks need the manuscript's LaTeX sources and PDFs,
-    which are not part of this archive; a statement that touches them is
-    recorded as manuscript-scope and not run. Those checks are the manuscript's
-    `make check`.
+  * the category-based policy runs only regeneration and data checks (28);
+    the 94 other registered checks are outside that policy. One wording check
+    could use the deposited floats/tab3_srs.tex, making 29 checks technically
+    possible here; the remaining 93 need manuscript sources or PDFs. All 122
+    run in the manuscript's `make check`.
 
 The run is reconciled against verification/expected/v7-check-register.csv,
 taken from a run of the same audit in the manuscript directory: every
@@ -39,7 +40,7 @@ PORTABLE = {"regeneration", "data"}
 
 
 class ManuscriptScope(Exception):
-    """Raised when a statement needs the manuscript's text."""
+    """Raised for text statements outside the archive execution policy."""
 
 
 class _NoText:
@@ -74,8 +75,9 @@ def run_audit(audit_root, archive_mode, ledger=None):
                 raise ManuscriptScope("needle")
             ns["needle"] = needle
             continue
-        # A statement that names the manuscript text is manuscript-scope; the
-        # register reconciliation below catches any data check this would drop.
+        # Text statements are outside this category-based execution policy,
+        # including the feasible SRS-float wording check. Register reconciliation
+        # below catches any selected data check this would drop.
         if archive_mode and any(isinstance(n, ast.Name) and n.id in ("SRC", "needle")
                                 for n in ast.walk(stmt)):
             skipped += 1
@@ -133,7 +135,7 @@ def main():
     by_cat = Counter(c for _, c, _ in record)
     reg_cat = Counter(r["category"] for r in reg)
     print("ran here:", ", ".join(f"{c} {by_cat[c]}" for c in sorted(by_cat)),
-          f"| manuscript-scope statements not run: {skipped}")
+          f"| statements outside execution policy: {skipped}")
     print("register:", ", ".join(f"{c} {reg_cat[c]}" for c in ("regeneration", "data", "wording", "pdf")))
     for l in failed:
         print("FAIL ", l)
@@ -142,8 +144,9 @@ def main():
     for l in extra:
         print("EXTRA", l)
     ok = not failed and not missing and not extra and len(got) == len(want)
-    print(f"{len(got) - len(failed)} / {len(want)} portable checks pass"
+    print(f"{len(got) - len(failed)} / {len(want)} policy-selected portable checks pass"
           + ("" if ok else "  -- NOT RECONCILED"))
+    print("policy: 28 selected; 94 registered checks not run (29 technically possible here; 93 manuscript-only)")
     return 0 if ok else 1
 
 

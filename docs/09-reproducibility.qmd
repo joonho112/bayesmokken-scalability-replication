@@ -11,7 +11,7 @@ bash verification/cold_start_rehearsal.sh     # runs all of these
 | `verify_reproduction.R` | did the build reproduce what the article prints, and the confirmatory stage's exhibits? | **28 / 28** + **16 / 16** |
 | `verify_manuscript_numbers_v7.py` | does the rebuilt ledger pass the article's own number audit? | **28 / 28** portable checks |
 | `verify_manuscript_numbers.R` | does the rebuilt confirmatory-stage ledger agree with the paper that first reported it? | digest match + **62 / 62** |
-| `verify_semantics.R` | do registers, inputs, axes, colours and the captions' claims agree with the data? | **48 / 48** |
+| `verify_semantics.R` | do registers, inputs, axes, colours and the captions' claims agree with the data? | **49 / 49** |
 | `verify_governance.R` | does the confirmatory stage's receipt chain close? | **114 / 114** |
 | `verify_paired_governance.R` | does the paired comparison's lock chain close? | **10 / 10** |
 | `verify_reobtainment.R` | does an order-independent IRW row set reproduce the archived CSV? | **pass** |
@@ -20,8 +20,8 @@ bash verification/cold_start_rehearsal.sh     # runs all of these
 | `oracles/run_oracles.R` | does an independent implementation agree? | **6 / 6** |
 | `oracles/package_oracle.R` | does the pinned bayesmokken 0.10.0 give the article's SRS interval? | **12 / 12** |
 | `oracles/stage2_engine_tests.py` | do the paired comparison's deterministic engine tests pass from this copy? | **5 / 5** (198 checks) |
-| `negative_controls.sh` | do the gates fail when they should? | **22 / 22** |
-| `cold_start_rehearsal.sh` | does it work from a bare copy? | **19 / 19** |
+| `negative_controls.sh` | do the gates fail when they should? | **25 / 25** |
+| `cold_start_rehearsal.sh` | does it work from a bare copy? | **21 / 21** |
 
 ## A gate that cannot fail is not a gate
 
@@ -49,6 +49,9 @@ caught defect.
 | plant an absolute path in a manuscript record | `disclosure_scan` |
 | alter the protocol lock's sidecar digest | `verify_paired_governance` |
 | add an unregistered file to the paired comparison | `disclosure_scan` |
+| restore an original wrong PDF or reverse only its ramp | `verify_pdf_legends` rejects its numeric colour mapping |
+| restore the old chapter-4 interpolation claim | that chapter's `verify_semantics` boundary check |
+| remove the parent archive-root injection | the relative README build fails |
 | **change nothing** | every integrity gate must pass |
 
 The last one is what makes the planted controls mean anything. Without it, every
@@ -108,7 +111,7 @@ timestamp, so every figure differs on every run regardless.
 The 12-worker confirmatory run is documented, not enabled. Re-running it needs
 the research tree's layout and about 32 core-hours. The paired comparison's
 engine generates samples only on a verified Google Cloud node, and its module
-A, B and C job manifests and its 8.9 GB of per-replication exports are not
+A, B and C job manifests and its 8.9 GiB of per-replication exports are not
 deposited. What is checkable here is that the exhibits follow from the saved
 results, that the saved results are what each run's own locks and receipts say
 they are, and that the rules preceded the outcomes. As the article's
@@ -132,14 +135,22 @@ ancestry ships as context; its own outward references are out of scope. See
 comparison's chain starts at its own lock and is checked by
 `verify_paired_governance.R`.
 
-### The manuscript-text checks live with the manuscript
+### The archive wrapper selects 28 of the 122 registered checks
 
-The article's audit has 122 checks. Its 7 regeneration and 21 data checks run
-here, as its own code, against the rebuilt ledger; its 77 wording and 17 PDF
-checks grep the manuscript's LaTeX sources and PDFs, and run with the
-manuscript's `make check`. `verify_manuscript_numbers_v7.py` reconciles the
-run against a register of all 122, so a check that should run here and does not
-is a failure, not a silent skip.
+The article's audit has 122 checks: 7 regeneration, 21 data, 77 wording and
+17 PDF checks. The wrapper's execution policy runs the 28 regeneration and
+data checks here, as the article's own code, against the rebuilt ledger.
+It does not run the other 94 registered checks. One wording check tests the
+calibrated endpoints in the deposited `paired-comparison/floats/tab3_srs.tex`; it could also run
+here, making 29 technically possible checks. The remaining 93 need the
+manuscript's LaTeX sources or PDFs. The wrapper keeps this float wording
+check outside its category-based policy; all 122 run with the manuscript's
+`make check`.
+
+`verify_manuscript_numbers_v7.py` reconciles the 28 selected checks against
+the complete register. A selected check that does not run or pass fails the
+gate. The 28/94 split describes the execution policy, not a claim that all
+94 omitted checks require unavailable files.
 
 For the confirmatory stage, 62 of the 63 concordance checks of the manuscript
 version that first reported it are re-expressed against the rebuilt ledger. The
@@ -163,3 +174,16 @@ instead.
 `sessioninfo.txt` records the exact environment this package was built and
 verified in: R 4.6.0 on aarch64-apple-darwin23, with package versions and tool
 paths.
+
+## PDF legend correction (B-02)
+
+The paired and historical heatmap colourbars now use vector rectangles. Their
+PDF ramps previously ran opposite to their numeric labels; all scientific
+values, labels and panel coordinates are retained. Figure F.2 has an explicit
+legend-only display exception to v3 render identity: the original parity
+manifest is retained as `verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv`.
+The corrected reference was rebuilt in the canonical v7 manuscript from the
+original historical recipe and saved results before the archive build.
+`provenance/pdf-legend-display-correction.json` records the source identities.
+`verify_pdf_legends.py` compares actual rendered ramp colours at PDF numeric
+label positions and rejects the original PDFs and a ramp-only inversion.

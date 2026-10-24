@@ -53,3 +53,32 @@ confirmatory-stage layer; the article layer is new.
 
 The archive of the manuscript version that reported the confirmatory stage
 alone.
+
+## PDF legend correction (B-02)
+
+The paired and historical heatmap colourbars now use vector rectangles. Their
+PDF ramps previously ran opposite to their numeric labels; all scientific
+values, labels and panel coordinates are retained. Figure F.2 has an explicit
+legend-only display exception to v3 render identity: the original parity
+manifest is retained as `verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv`.
+The corrected reference was rebuilt in the canonical v7 manuscript from the
+original historical recipe and saved results before the archive build.
+`provenance/pdf-legend-display-correction.json` records the source identities.
+`verify_pdf_legends.py` compares actual rendered ramp colours at PDF numeric
+label positions and rejects the original PDFs and a ramp-only inversion.
+
+The P0 candidate also restores the documented relative build using an explicit
+parent-root handoff and corrects the SRS application evidence boundary in guide
+chapter 4. The current rehearsal has 21 stages, the negative suite 25 controls,
+and semantics 49 checks; the earlier counts above describe the prior build.
+
+## Documentation corrections (B-03, B-04, D-02)
+
+The archive number-audit wrapper retains its 28-check execution policy and now
+distinguishes its 94 omitted checks from the 93 requiring manuscript files;
+one deposited-float wording check makes 29 technically possible here. The
+paired comparison has six standard intervals in total: calibrated BB and five
+alternatives. Export storage is 8.9 GiB (9,590,365,609 bytes in 2,008 files);
+the former per-module approximate size breakdown is replaced by that verified
+total. The 158 MB production-manifest figure and all scientific values remain
+unchanged.

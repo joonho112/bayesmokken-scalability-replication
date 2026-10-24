@@ -64,6 +64,7 @@ for (g in GENERATORS) {
     # Each generator sources 00_common.R itself, so each runs in its own
     # environment and cannot leak state into the next.
     callr_env <- new.env(parent = globalenv())
+    callr_env$.build_archive_root <- dirname(EXH)
     sys.source(g, envir = callr_env)
     TRUE
   }, error = function(e) {

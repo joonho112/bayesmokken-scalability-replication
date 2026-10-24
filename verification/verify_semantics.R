@@ -188,8 +188,11 @@ chk("public method guide states the complete-case fixed-item estimand and limits
                  collapse = "\n")
   need <- c("F_{cc}", "H_S(F_{cc})", "fixed** set", "ratio-of-sums",
             "denominator is zero", "snowball/nonprobability",
-            "not a missing-data", "working assumption", "interpolation")
+            "not a missing-data", "working assumption",
+            "the simulation does not certify coverage",
+            "The example illustrates computation and interpretation")
   stopifnot(all(vapply(need, function(x) grepl(x, guide, fixed = TRUE), logical(1))))
+  stopifnot(!grepl("application is supported by interpolation", guide, fixed = TRUE))
 })
 
 # ---- 3. the confirmatory stage's claims, on frozen data ---------------------
@@ -499,6 +502,11 @@ chk("the documented six-method endpoint structure is what ships", {
   f <- list.files(PATHS$endpoints, pattern = "[.]gz$", full.names = TRUE)[1]
   d <- read_locked_csv_gz(f)
   stopifnot(length(unique(d$method_id)) == 6L, !(CAL %in% d$method_id))
+})
+
+chk("PDF legend numeric labels agree with the actual rendered ramps", {
+  status <- system2("python3", shQuote(file.path(PATHS$root, "verification", "verify_pdf_legends.py")))
+  stopifnot(status == 0L)
 })
 
 cat(strrep("-", 72), "\n", sep = "")

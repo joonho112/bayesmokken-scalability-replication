@@ -51,6 +51,7 @@ figures:
 	$(RSCRIPT) tools/05_fig5_stress.R
 	$(RSCRIPT) tools/06_fig6_srs.R
 	$(RSCRIPT) tools/07_supp_figures.R
+	$(RSCRIPT) tools/08_historical_cells.R
 
 tables:
 	$(PYTHON) -I tools/build_tables.py

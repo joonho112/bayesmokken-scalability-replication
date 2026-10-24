@@ -162,6 +162,6 @@ cloud execution record, and reconstruction scripts for every table and
 figure, with a SHA-256 manifest of every file. The production job
 manifests of modules A, B, and C (158 MB of per-job seed and condition
 rows) are not in the repository; their digests are recorded there. The
-full-precision per-replication exports (8.9 GB) are not deposited; the
+full-precision per-replication exports (8.9 GiB) are not deposited; the
 saved summaries from which every number in the article is drawn are.
 SF03 remains sealed.

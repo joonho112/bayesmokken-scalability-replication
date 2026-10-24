@@ -38,6 +38,7 @@ verification/verify_manuscript_numbers.R,entrypoint
 verification/verify_manuscript_numbers_v7.py,entrypoint
 verification/verify_numeric_basis.R,entrypoint
 verification/verify_paired_governance.R,entrypoint
+verification/verify_pdf_legends.py,entrypoint
 verification/verify_quarantine.py,entrypoint
 verification/verify_reobtainment.R,entrypoint
 verification/verify_reproduction.R,entrypoint

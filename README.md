@@ -33,11 +33,11 @@ about 16 seconds.
 Rscript 00_setup.R                          # reports what's missing; installs nothing
 Rscript exhibits/00_build_all.R             # both layers below, ~16 s
 Rscript verification/verify_reproduction.R  # 28 / 28 + 16 / 16
-bash verification/cold_start_rehearsal.sh   # everything, from a bare copy, ~80 s
+bash verification/cold_start_rehearsal.sh   # everything, from a bare copy, ~110 s
 ```
 
-Requires macOS, R ≥ 4.1, eleven CRAN packages, and four command-line tools
-(`pdfinfo`, `pdftoppm`, `python3`, `quarto`); `00_setup.R` checks that exact
+Requires macOS, R ≥ 4.1, eleven CRAN packages, and five command-line tools
+(`pdfinfo`, `pdftoppm`, `pdftotext`, `python3`, `quarto`); `00_setup.R` checks that exact
 contract and exercises the Quartz PDF and JSON paths used by the build.
 `bayesmokken` and `mokken` are **optional** — they are needed only for the
 independent oracle lane, not to rebuild a single exhibit. Every entry point
@@ -50,7 +50,7 @@ works when invoked by absolute path from outside the clone.
 | Stage | What it established | Deposited in | Rebuilt into |
 |---|---|---|---|
 | **Confirmatory stage** | 32 cells, 108,000 replications: the calibrated interval met all nine prespecified acceptance criteria | `data-frozen/`, `reference-code/`, `provenance/governance/` | `outputs/confirmatory-stage/` |
-| **Paired comparison** | on fresh common samples from the same 32 population laws, the calibrated interval side by side with six standard intervals, plus four sensitivity modules: 198,001 scheduled samples, 1,596,820 interval endpoints, under its own protocol lock | [`paired-comparison/`](paired-comparison/README.md) | `outputs/` |
+| **Paired comparison** | on fresh common samples from the same 32 population laws, the calibrated interval side by side with five other standard intervals (six in total), plus four sensitivity modules: 198,001 scheduled samples, 1,596,820 interval endpoints, under its own protocol lock | [`paired-comparison/`](paired-comparison/README.md) | `outputs/` |
 
 The article prints exhibits from both: of its 11 figures and 16 tables, Figure 1,
 three appendix figures and two appendix tables come from the confirmatory stage.
@@ -65,8 +65,11 @@ three appendix figures and two appendix tables come from the confirmatory stage.
 - **The article's 1,402-key number ledger, byte-identical** to the one the
   manuscript was verified against.
 - **The article's own number audit**, run unchanged against the *rebuilt*
-  ledger: all 28 of its regeneration and data checks pass. Its other 94 checks
-  grep the manuscript's text and PDFs and run where those live.
+  ledger: all 28 regeneration and data checks selected by this wrapper's
+  policy pass. The remaining 94 registered checks are not run by the wrapper.
+  One of those wording checks reads the deposited SRS float, so 29 checks are
+  technically possible here; the other 93 need the manuscript's sources or
+  PDFs. All 122 run with the manuscript's `make check`.
 - **The confirmatory stage on its own**: its 15 exhibits and 196-key ledger
   (SHA-256 `d128c692…`) against the build of the manuscript version that first
   reported it, and 62 of that manuscript's 63 concordance checks on the rebuilt
@@ -95,7 +98,7 @@ The paired comparison ran on Google Cloud. Its engine ships as source
 (`paired-comparison/engine/`) and refuses to generate samples anywhere but a
 verified Google Cloud Linux node. Two parts of its record are not deposited: the
 module A, B and C production job manifests (158 MB, whose digests are in the
-lock, its sidecars and `provenance/excluded-digests.csv`) and the 8.9 GB of
+lock, its sidecars and `provenance/excluded-digests.csv`) and the 8.9 GiB of
 per-replication exports. The paired comparison's
 [README](paired-comparison/README.md) states the two levels of reproduction the
 article distinguishes (Appendix H) and which file answers which requirement.
@@ -180,7 +183,7 @@ scratch copy and collects their outputs, so the deposit is never written to.
 | `verify_reproduction.R` | did the build reproduce what the article prints, and the confirmatory stage's exhibits? | **28 / 28** + **16 / 16** |
 | `verify_manuscript_numbers_v7.py` | does the rebuilt ledger pass the article's own number audit? | **28 / 28** portable checks |
 | `verify_manuscript_numbers.R` | does the rebuilt confirmatory-stage ledger agree with the paper that first reported it? | digest match + **62 / 62** |
-| `verify_semantics.R` | do registers, inputs, axes, colours and the captions' claims agree with the data? | **48 / 48** |
+| `verify_semantics.R` | do registers, inputs, axes, colours and the captions' claims agree with the data? | **49 / 49** |
 | `verify_governance.R` | does the confirmatory stage's receipt chain close? | **114 / 114** |
 | `verify_paired_governance.R` | does the paired comparison's lock chain close? | **10 / 10** |
 | `verify_reobtainment.R` | does an order-independent IRW row set reproduce the archived CSV? | **pass** |
@@ -189,8 +192,8 @@ scratch copy and collects their outputs, so the deposit is never written to.
 | `oracles/run_oracles.R` | does an independent implementation agree? | **6 / 6** |
 | `oracles/package_oracle.R` | does the pinned bayesmokken 0.10.0 give the article's SRS interval? | **12 / 12** |
 | `oracles/stage2_engine_tests.py` | do the paired comparison's deterministic engine tests pass from this copy? | **5 / 5** (198 checks) |
-| `negative_controls.sh` | do the gates fail when they should? | **22 / 22** |
-| `cold_start_rehearsal.sh` | does it work from a bare copy? | **19 / 19** |
+| `negative_controls.sh` | do the gates fail when they should? | **25 / 25** |
+| `cold_start_rehearsal.sh` | does it work from a bare copy? | **21 / 21** |
 
 ```bash
 bash verification/cold_start_rehearsal.sh   # runs all of the above
