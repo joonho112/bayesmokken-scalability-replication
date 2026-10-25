@@ -170,7 +170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -231,13 +231,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#known-limits" id="toc-known-limits" class="nav-link" data-scroll-target="#known-limits"><span class="header-section-number">9.4</span> Known limits</a>
   <ul class="collapse">
   <li><a href="#cross-platform-raster-identity" id="toc-cross-platform-raster-identity" class="nav-link" data-scroll-target="#cross-platform-raster-identity"><span class="header-section-number">9.4.1</span> Cross-platform raster identity</a></li>
-  <li><a href="#this-reproduces-the-analysis-snapshot-not-the-production-run" id="toc-this-reproduces-the-analysis-snapshot-not-the-production-run" class="nav-link" data-scroll-target="#this-reproduces-the-analysis-snapshot-not-the-production-run"><span class="header-section-number">9.4.2</span> This reproduces the analysis snapshot, not the production run</a></li>
+  <li><a href="#this-reproduces-saved-results-not-the-production-runs" id="toc-this-reproduces-saved-results-not-the-production-runs" class="nav-link" data-scroll-target="#this-reproduces-saved-results-not-the-production-runs"><span class="header-section-number">9.4.2</span> This reproduces saved results, not the production runs</a></li>
   <li><a href="#a-regenerated-replication-reproduces-the-computation-not-the-platform" id="toc-a-regenerated-replication-reproduces-the-computation-not-the-platform" class="nav-link" data-scroll-target="#a-regenerated-replication-reproduces-the-computation-not-the-platform"><span class="header-section-number">9.4.3</span> A regenerated replication reproduces the computation, not the platform</a></li>
   <li><a href="#the-receipt-chain-is-scoped" id="toc-the-receipt-chain-is-scoped" class="nav-link" data-scroll-target="#the-receipt-chain-is-scoped"><span class="header-section-number">9.4.4</span> The receipt chain is scoped</a></li>
-  <li><a href="#the-manuscript-text-checks-live-with-the-manuscript" id="toc-the-manuscript-text-checks-live-with-the-manuscript" class="nav-link" data-scroll-target="#the-manuscript-text-checks-live-with-the-manuscript"><span class="header-section-number">9.4.5</span> The manuscript-text checks live with the manuscript</a></li>
+  <li><a href="#the-archive-wrapper-selects-28-of-the-122-registered-checks" id="toc-the-archive-wrapper-selects-28-of-the-122-registered-checks" class="nav-link" data-scroll-target="#the-archive-wrapper-selects-28-of-the-122-registered-checks"><span class="header-section-number">9.4.5</span> The archive wrapper selects 28 of the 122 registered checks</a></li>
   </ul></li>
   <li><a href="#two-traps-worth-knowing-about" id="toc-two-traps-worth-knowing-about" class="nav-link" data-scroll-target="#two-traps-worth-knowing-about"><span class="header-section-number">9.5</span> Two traps worth knowing about</a></li>
   <li><a href="#environment" id="toc-environment" class="nav-link" data-scroll-target="#environment"><span class="header-section-number">9.6</span> Environment</a></li>
+  <li><a href="#a-correction-to-three-pdf-legends" id="toc-a-correction-to-three-pdf-legends" class="nav-link" data-scroll-target="#a-correction-to-three-pdf-legends"><span class="header-section-number">9.7</span> A correction to three PDF legends</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/docs/09-reproducibility.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -282,23 +283,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><code>verify_reproduction.R</code></td>
-<td>did the build reproduce the paper’s exhibits?</td>
-<td><strong>16 / 16</strong></td>
+<td>did the build reproduce what the article prints, and the confirmatory stage’s exhibits?</td>
+<td><strong>28 / 28</strong> + <strong>16 / 16</strong></td>
 </tr>
 <tr class="even">
-<td><code>verify_manuscript_numbers.R</code></td>
-<td>does the rebuilt ledger agree with the paper?</td>
-<td>digest match + <strong>62 / 62</strong></td>
+<td><code>verify_manuscript_numbers_v7.py</code></td>
+<td>does the rebuilt ledger pass the article’s own number audit?</td>
+<td><strong>28 / 28</strong> portable checks</td>
 </tr>
 <tr class="odd">
-<td><code>verify_semantics.R</code></td>
-<td>are IDs, exact inputs, axes, claims and the codebook consistent?</td>
-<td><strong>20 / 20</strong></td>
+<td><code>verify_manuscript_numbers.R</code></td>
+<td>does the rebuilt confirmatory-stage ledger agree with the paper that first reported it?</td>
+<td>digest match + <strong>62 / 62</strong></td>
 </tr>
 <tr class="even">
+<td><code>verify_semantics.R</code></td>
+<td>do registers, inputs, axes, colours and the captions’ claims agree with the data?</td>
+<td><strong>49 / 49</strong></td>
+</tr>
+<tr class="odd">
 <td><code>verify_governance.R</code></td>
-<td>does the receipt chain close?</td>
+<td>does the confirmatory stage’s receipt chain close?</td>
 <td><strong>114 / 114</strong></td>
+</tr>
+<tr class="even">
+<td><code>verify_paired_governance.R</code></td>
+<td>does the paired comparison’s lock chain close?</td>
+<td><strong>10 / 10</strong></td>
 </tr>
 <tr class="odd">
 <td><code>verify_reobtainment.R</code></td>
@@ -321,21 +332,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><strong>6 / 6</strong></td>
 </tr>
 <tr class="odd">
+<td><code>oracles/package_oracle.R</code></td>
+<td>does the pinned bayesmokken 0.10.0 give the article’s SRS interval?</td>
+<td><strong>12 / 12</strong></td>
+</tr>
+<tr class="even">
+<td><code>oracles/stage2_engine_tests.py</code></td>
+<td>do the paired comparison’s deterministic engine tests pass from this copy?</td>
+<td><strong>5 / 5</strong> (198 checks)</td>
+</tr>
+<tr class="odd">
 <td><code>negative_controls.sh</code></td>
 <td>do the gates fail when they should?</td>
-<td><strong>16 / 16</strong></td>
+<td><strong>25 / 25</strong></td>
 </tr>
 <tr class="even">
 <td><code>cold_start_rehearsal.sh</code></td>
 <td>does it work from a bare copy?</td>
-<td><strong>15 / 15</strong></td>
+<td><strong>21 / 21</strong></td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="a-gate-that-cannot-fail-is-not-a-gate" class="level2" data-number="9.2">
 <h2 data-number="9.2" class="anchored" data-anchor-id="a-gate-that-cannot-fail-is-not-a-gate"><span class="header-section-number">9.2</span> A gate that cannot fail is not a gate</h2>
-<p>Every gate above has a negative control that plants one defect in a scratch copy and asserts the owning gate turns red.</p>
+<p>Every integrity gate above has a negative control that plants one defect in a scratch copy and asserts the owning gate turns red. Each also asserts that its defect was actually planted, so an edit that silently matches nothing cannot pass for a caught defect.</p>
 <table class="table">
 <colgroup>
 <col style="width: 50%">
@@ -393,13 +414,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>build_expected</code> must refuse</td>
 </tr>
 <tr class="even">
+<td>change one saved result of the paired comparison</td>
+<td><code>verify_manuscript_numbers_v7</code>, and <code>verify_reproduction</code> after a rebuild</td>
+</tr>
+<tr class="odd">
+<td>delete one float the article prints</td>
+<td><code>verify_semantics</code>, <code>verify_reproduction</code></td>
+</tr>
+<tr class="even">
+<td>declare a band on Figure 3’s display axis</td>
+<td><code>verify_semantics</code></td>
+</tr>
+<tr class="odd">
+<td>plant an absolute path in a manuscript record</td>
+<td><code>disclosure_scan</code></td>
+</tr>
+<tr class="even">
+<td>alter the protocol lock’s sidecar digest</td>
+<td><code>verify_paired_governance</code></td>
+</tr>
+<tr class="odd">
+<td>add an unregistered file to the paired comparison</td>
+<td><code>disclosure_scan</code></td>
+</tr>
+<tr class="even">
+<td>restore an original wrong PDF or reverse only its ramp</td>
+<td><code>verify_pdf_legends</code> rejects its numeric colour mapping</td>
+</tr>
+<tr class="odd">
+<td>restore the old chapter-4 interpolation claim</td>
+<td>that chapter’s <code>verify_semantics</code> boundary check</td>
+</tr>
+<tr class="even">
+<td>remove the parent archive-root injection</td>
+<td>the relative README build fails</td>
+</tr>
+<tr class="odd">
 <td><strong>change nothing</strong></td>
 <td>every integrity gate must pass</td>
 </tr>
 </tbody>
 </table>
 <p>The last one is what makes the planted controls mean anything. Without it, every control could be firing because the gate is broken rather than because the defect was found — and it caught a real instance of exactly that during development.</p>
-<p>The third is the one this project most needed. A chart whose axis mapping and caption point in opposite directions has passed type-checking, parity and rendering in two sibling projects. <code>provenance/chart-specs.csv</code> declares each figure’s mapping and direction claim as data, and <code>verify_semantics.R</code> tests it against the frozen numbers.</p>
+<p>The third is the one this project most needed. A chart whose axis mapping and caption point in opposite directions has passed type-checking, parity and rendering in two sibling projects. <code>provenance/chart-specs.csv</code> (the article) and <code>chart-specs-confirmatory-stage.csv</code> declare each figure’s mapping and direction claim as data, and <code>verify_semantics.R</code> tests each against the data the figure is drawn from — including that nothing a panel plots falls outside its drawn range, which ggplot would drop with nothing but a warning.</p>
 </section>
 <section id="the-independent-oracle-lane" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="the-independent-oracle-lane"><span class="header-section-number">9.3</span> The independent oracle lane</h2>
@@ -453,9 +510,9 @@ Important
 <p>Figure parity uses <code>pdftoppm</code> at 150 dpi and hashes the pixels. <strong>That hash depends on the Poppler build doing the rendering.</strong></p>
 <p>If a figure fails with matching page geometry but differing pixels, the likely cause is a different Poppler version, not a different figure. Check the geometry line first, then render both to PNG and compare by eye before concluding anything. Comparing PDF bytes instead is not an option: quartz embeds a creation timestamp, so every figure differs on every run regardless.</p>
 </section>
-<section id="this-reproduces-the-analysis-snapshot-not-the-production-run" class="level3" data-number="9.4.2">
-<h3 data-number="9.4.2" class="anchored" data-anchor-id="this-reproduces-the-analysis-snapshot-not-the-production-run"><span class="header-section-number">9.4.2</span> This reproduces the analysis snapshot, not the production run</h3>
-<p>The 12-worker confirmatory run is documented, not enabled. Re-running it needs the research tree’s layout and about 32 core-hours. What is checkable here is that the exhibits follow from the snapshot, that the snapshot is what the run’s own receipts say it is, and that the rules preceded the outcomes.</p>
+<section id="this-reproduces-saved-results-not-the-production-runs" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="this-reproduces-saved-results-not-the-production-runs"><span class="header-section-number">9.4.2</span> This reproduces saved results, not the production runs</h3>
+<p>The 12-worker confirmatory run is documented, not enabled. Re-running it needs the research tree’s layout and about 32 core-hours. The paired comparison’s engine generates samples only on a verified Google Cloud node, and its module A, B and C job manifests and its 8.9 GiB of per-replication exports are not deposited. What is checkable here is that the exhibits follow from the saved results, that the saved results are what each run’s own locks and receipts say they are, and that the rules preceded the outcomes. As the article’s Appendix H puts it, agreement with saved results alone does not verify reproducibility in a fresh run.</p>
 </section>
 <section id="a-regenerated-replication-reproduces-the-computation-not-the-platform" class="level3" data-number="9.4.3">
 <h3 data-number="9.4.3" class="anchored" data-anchor-id="a-regenerated-replication-reproduces-the-computation-not-the-platform"><span class="header-section-number">9.4.3</span> A regenerated replication reproduces the computation, not the platform</h3>
@@ -464,11 +521,13 @@ Important
 </section>
 <section id="the-receipt-chain-is-scoped" class="level3" data-number="9.4.4">
 <h3 data-number="9.4.4" class="anchored" data-anchor-id="the-receipt-chain-is-scoped"><span class="header-section-number">9.4.4</span> The receipt chain is scoped</h3>
-<p><code>verify_governance.R</code> verifies references made by v3 confirmatory receipts. The ancestry ships as context; its own outward references are out of scope. See <a href="./08-governance.html#where-the-chain-stops-and-why">governance</a>.</p>
+<p><code>verify_governance.R</code> verifies references made by v3 confirmatory receipts. The ancestry ships as context; its own outward references are out of scope. See <a href="./08-governance.html#where-the-chain-stops-and-why">governance</a>. The paired comparison’s chain starts at its own lock and is checked by <code>verify_paired_governance.R</code>.</p>
 </section>
-<section id="the-manuscript-text-checks-live-with-the-manuscript" class="level3" data-number="9.4.5">
-<h3 data-number="9.4.5" class="anchored" data-anchor-id="the-manuscript-text-checks-live-with-the-manuscript"><span class="header-section-number">9.4.5</span> The manuscript-text checks live with the manuscript</h3>
-<p>62 of the manuscript’s 63 concordance checks are re-expressed here against the rebuilt ledger. The 63rd — that the storyline abstract contains no numerals — is a property of the <code>.tex</code> and is checked by <code>make check</code> in the manuscript directory, together with the needle half of every other check.</p>
+<section id="the-archive-wrapper-selects-28-of-the-122-registered-checks" class="level3" data-number="9.4.5">
+<h3 data-number="9.4.5" class="anchored" data-anchor-id="the-archive-wrapper-selects-28-of-the-122-registered-checks"><span class="header-section-number">9.4.5</span> The archive wrapper selects 28 of the 122 registered checks</h3>
+<p>The article’s audit has 122 checks: 7 regeneration, 21 data, 77 wording and 17 PDF checks. The wrapper’s execution policy runs the 28 regeneration and data checks here, as the article’s own code, against the rebuilt ledger. It does not run the other 94 registered checks. One wording check tests the calibrated endpoints in the deposited <code>paired-comparison/floats/tab3_srs.tex</code>; it could also run here, making 29 technically possible checks. The remaining 93 need the manuscript’s LaTeX sources or PDFs. The wrapper keeps this float wording check outside its category-based policy; all 122 run with the manuscript’s <code>make check</code>.</p>
+<p><code>verify_manuscript_numbers_v7.py</code> reconciles the 28 selected checks against the complete register. A selected check that does not run or pass fails the gate. The 28/94 split describes the execution policy, not a claim that all 94 omitted checks require unavailable files.</p>
+<p>For the confirmatory stage, 62 of the 63 concordance checks of the manuscript version that first reported it are re-expressed against the rebuilt ledger. The 63rd — that its storyline abstract contains no numerals — is a property of the <code>.tex</code>.</p>
 </section>
 </section>
 <section id="two-traps-worth-knowing-about" class="level2" data-number="9.5">
@@ -480,6 +539,10 @@ Important
 <section id="environment" class="level2" data-number="9.6">
 <h2 data-number="9.6" class="anchored" data-anchor-id="environment"><span class="header-section-number">9.6</span> Environment</h2>
 <p><code>sessioninfo.txt</code> records the exact environment this package was built and verified in: R 4.6.0 on aarch64-apple-darwin23, with package versions and tool paths.</p>
+</section>
+<section id="a-correction-to-three-pdf-legends" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="a-correction-to-three-pdf-legends"><span class="header-section-number">9.7</span> A correction to three PDF legends</h2>
+<p>The colourbars of Figures 6(b), F.4 and F.2 now draw vector rectangles. In the earlier PDFs their ramps ran opposite to the numeric labels; the values, labels and panel coordinates are unchanged. Figure F.2 is the confirmatory stage’s FigF1, so its render departs from the earlier version in the legend alone; the original parity targets are kept in <code>verification/expected/confirmatory-stage/exhibit-parity-original-v3.csv</code>. The corrected figure was rebuilt in the manuscript, from the original recipe and saved results, before the archive build, and <code>provenance/pdf-legend-display-correction.json</code> records the sources. <code>verify_pdf_legends.py</code> compares the rendered ramp colours at the PDF’s label positions, and rejects the original PDFs and a ramp-only reversal.</p>
 
 
 </section>

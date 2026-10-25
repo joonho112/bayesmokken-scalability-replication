@@ -170,7 +170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -257,6 +257,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>An Italian administration of the Scientific Reasoning Scale: <strong>337 complete cases, 11 true/false items, 55 item pairs.</strong></p>
+<p>The analysis frame was fixed before any coefficient was computed: the dataset, the full item set and the eligibility rules were recorded first, so neither the choice of example nor the retention of all 11 items depended on the estimates.</p>
 <section id="the-result" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="the-result"><span class="header-section-number">7.1</span> The result</h2>
 <table class="table">
@@ -266,28 +267,51 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><strong>0.1302</strong></td>
 </tr>
 <tr class="even">
-<td>Raw equal-tail 95 % interval</td>
-<td>[0.10291, 0.16144]</td>
-</tr>
-<tr class="odd">
-<td><strong>Calibrated 95 % interval</strong></td>
-<td><strong>[0.10251, 0.16184]</strong></td>
-</tr>
-<tr class="even">
-<td>Width multiplier</td>
-<td><strong>1.0136</strong></td>
-</tr>
-<tr class="odd">
 <td><code>mokken::coefH()</code> scale H</td>
 <td>0.1302059299625<strong>72</strong></td>
 </tr>
-<tr class="even">
-<td><code>mokken</code> standard error</td>
-<td>0.014831</td>
+<tr class="odd">
+<td>Width multiplier k<sub>n</sub></td>
+<td><strong>1.0136</strong></td>
 </tr>
 </tbody>
 </table>
-<p>The interval sits far below any conventional scalability threshold — and says so <em>with a margin of error</em>, which is the point of the exercise. Reporting H = 0.13 alone leaves a reader unable to tell a precisely-estimated weak scale from a noisy one.</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th>Interval</th>
+<th>95 % interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Raw equal-tail BB</td>
+<td>[.1029, .1614]</td>
+</tr>
+<tr class="even">
+<td><strong>Calibrated BB</strong></td>
+<td><strong>[.1025, .1618]</strong></td>
+</tr>
+<tr class="odd">
+<td>NPB percentile</td>
+<td>[.1024, .1613]</td>
+</tr>
+<tr class="even">
+<td>NPB BCa</td>
+<td>[.1019, .1608]</td>
+</tr>
+<tr class="odd">
+<td>Wald (analytic SE .0148)</td>
+<td>[.1011, .1593]</td>
+</tr>
+<tr class="even">
+<td>Range-preserving</td>
+<td>[.1006, .1588]</td>
+</tr>
+</tbody>
+</table>
+<p>The BB intervals use 50,000 draws, the NPB intervals 50,000 multinomial resamples. Every upper endpoint lies below the conventional .30 reference, and the six intervals give the same substantive reading. The article reports that comparison descriptively, without a threshold decision — and the point of the exercise is that it can say so <em>with a margin of error</em>. Reporting H = 0.13 alone leaves a reader unable to tell a precisely estimated weak scale from a noisy one.</p>
+<p>The simulation does not certify coverage for this population: the estimate lies beneath the smallest simulated target of .15. The example illustrates computation and interpretation.</p>
 </section>
 <section id="item-and-pair-structure" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="item-and-pair-structure"><span class="header-section-number">7.2</span> Item and pair structure</h2>
@@ -348,7 +372,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="stability" class="level2" data-number="7.5">
 <h2 data-number="7.5" class="anchored" data-anchor-id="stability"><span class="header-section-number">7.5</span> Stability</h2>
-<p><code>ppsrs-seed-sensitivity-v1.csv</code> and <code>ppsrs-draw-count-sensitivity-v1.csv</code> record how the interval moves with the bootstrap seed and with the number of draws; Figure G1 shows it. The spread is small relative to the interval’s width, which is what makes a single reported interval defensible.</p>
+<p><code>ppsrs-seed-sensitivity-v1.csv</code> and <code>ppsrs-draw-count-sensitivity-v1.csv</code> record how the interval moves with the bootstrap seed and with the number of draws; Table 3 and Table G.1 report it. Across three independent 50,000-draw seeds the calibrated endpoints moved by at most .0007, and reversing the item order reproduces the interval to numerical precision. The spread is small relative to the interval’s width, which is what makes a single reported interval defensible. (The confirmatory stage’s Figure G1 shows the same sensitivity; it is rebuilt in <code>outputs/confirmatory-stage/</code>.)</p>
 </section>
 <section id="provenance" class="level2" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="provenance"><span class="header-section-number">7.6</span> Provenance</h2>

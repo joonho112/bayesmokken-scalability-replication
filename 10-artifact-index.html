@@ -169,7 +169,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -181,7 +181,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -226,7 +226,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#registers" id="toc-registers" class="nav-link active" data-scroll-target="#registers"><span class="header-section-number">10.1</span> Registers</a></li>
   <li><a href="#layout" id="toc-layout" class="nav-link" data-scroll-target="#layout"><span class="header-section-number">10.2</span> Layout</a></li>
-  <li><a href="#two-conventions-carry-the-rest" id="toc-two-conventions-carry-the-rest" class="nav-link" data-scroll-target="#two-conventions-carry-the-rest"><span class="header-section-number">10.3</span> Two conventions carry the rest</a></li>
+  <li><a href="#three-conventions-carry-the-rest" id="toc-three-conventions-carry-the-rest" class="nav-link" data-scroll-target="#three-conventions-carry-the-rest"><span class="header-section-number">10.3</span> Three conventions carry the rest</a></li>
   <li><a href="#the-one-command-that-runs-everything" id="toc-the-one-command-that-runs-everything" class="nav-link" data-scroll-target="#the-one-command-that-runs-everything"><span class="header-section-number">10.4</span> The one command that runs everything</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading"><span class="header-section-number">10.5</span> Further reading</a></li>
   </ul>
@@ -274,67 +274,117 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><code>provenance/ship-ledger.csv</code></td>
 <td style="text-align: right;">284</td>
-<td>every upstream file, its verdict, and why</td>
+<td>every upstream file of the confirmatory stage, its verdict, and why</td>
 </tr>
 <tr class="even">
 <td><code>provenance/package-file-origins.csv</code></td>
 <td style="text-align: right;">251</td>
-<td>every shipped file → upstream path, size, uncompressed digest</td>
+<td>every shipped file of that stage → upstream path, size, uncompressed digest</td>
 </tr>
 <tr class="odd">
 <td><code>provenance/release-files.csv</code></td>
-<td style="text-align: right;">405</td>
+<td style="text-align: right;">644</td>
 <td>exact public file set, class, and governing licence</td>
 </tr>
 <tr class="even">
 <td><code>provenance/shared-harness-files.csv</code></td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">10</td>
 <td>reviewed cross-package base set and SHA-256</td>
 </tr>
 <tr class="odd">
 <td><code>provenance/runnable-code.csv</code></td>
-<td style="text-align: right;">38</td>
+<td style="text-align: right;">44</td>
 <td>exact executable audit surface</td>
 </tr>
 <tr class="even">
 <td><code>provenance/reproduction-map.csv</code></td>
-<td style="text-align: right;">16</td>
-<td>exhibit → generator → frozen inputs → parity method</td>
+<td style="text-align: right;">28</td>
+<td>the article’s exhibits → generator → inputs → parity method</td>
 </tr>
 <tr class="odd">
 <td><code>provenance/manuscript-artifact-contract.csv</code></td>
-<td style="text-align: right;">16</td>
-<td>exhibit → printed label → claim supported</td>
+<td style="text-align: right;">28</td>
+<td>the article’s exhibits → printed label → claim supported → kind</td>
 </tr>
 <tr class="even">
 <td><code>provenance/chart-specs.csv</code></td>
-<td style="text-align: right;">10</td>
-<td>each figure’s axis mapping, band, and direction claim</td>
+<td style="text-align: right;">20</td>
+<td>each article figure’s axis mapping, drawn range, band, and direction claim</td>
 </tr>
 <tr class="odd">
-<td><code>provenance/excluded-digests.csv</code></td>
-<td style="text-align: right;">29</td>
-<td>what was excluded, with a reason each</td>
+<td><code>provenance/reproduction-map-confirmatory-stage.csv</code></td>
+<td style="text-align: right;">16</td>
+<td>the confirmatory stage’s exhibits → generator → frozen inputs → parity method</td>
 </tr>
 <tr class="even">
-<td><code>provenance/redactions.csv</code></td>
-<td style="text-align: right;">3</td>
-<td>every file modified before shipping, with both digests</td>
+<td><code>provenance/manuscript-artifact-contract-confirmatory-stage.csv</code></td>
+<td style="text-align: right;">16</td>
+<td>the confirmatory stage’s exhibits → printed label → claim supported</td>
 </tr>
 <tr class="odd">
+<td><code>provenance/chart-specs-confirmatory-stage.csv</code></td>
+<td style="text-align: right;">10</td>
+<td>the confirmatory stage’s figure specs</td>
+</tr>
+<tr class="even">
+<td><code>provenance/excluded-digests.csv</code></td>
+<td style="text-align: right;">32</td>
+<td>what was excluded, with a reason each</td>
+</tr>
+<tr class="odd">
+<td><code>provenance/redactions.csv</code></td>
+<td style="text-align: right;">12</td>
+<td>every file modified before shipping, with both digests</td>
+</tr>
+<tr class="even">
 <td><code>provenance/governance/DIGESTS.csv</code></td>
 <td style="text-align: right;">67</td>
 <td>every governance file with its SHA-256</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>reference-code/ARCHIVAL-DIGESTS.csv</code></td>
 <td style="text-align: right;">52</td>
 <td>archival vs shipped digest for every reference file</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>verification/expected/exhibit-parity.csv</code></td>
+<td style="text-align: right;">27</td>
+<td>the article’s parity target, taken from the published build</td>
+</tr>
+<tr class="odd">
+<td><code>verification/expected/confirmatory-stage/exhibit-parity.csv</code></td>
 <td style="text-align: right;">15</td>
-<td>the parity target, taken from the published build</td>
+<td>the confirmatory stage’s parity target</td>
+</tr>
+<tr class="even">
+<td><code>verification/expected/v7-check-register.csv</code></td>
+<td style="text-align: right;">122</td>
+<td>every check of the article’s own number audit, with its category</td>
+</tr>
+<tr class="odd">
+<td><code>paired-comparison/SOURCES.csv</code></td>
+<td style="text-align: right;">177</td>
+<td>every file of the paired comparison → its source, with both digests</td>
+</tr>
+<tr class="even">
+<td><code>paired-comparison/MANIFEST-sha256.txt</code></td>
+<td style="text-align: right;">180</td>
+<td>SHA-256 of every file of the paired comparison</td>
+</tr>
+<tr class="odd">
+<td><code>paired-comparison/PAYLOAD-MAP.csv</code></td>
+<td style="text-align: right;">37</td>
+<td>the lock’s runtime payload → its copies here</td>
+</tr>
+<tr class="even">
+<td><code>paired-comparison/notes/data-manifest-sha256.txt</code></td>
+<td style="text-align: right;">32</td>
+<td>the saved-result files the article’s audit pins</td>
+</tr>
+<tr class="odd">
+<td><code>paired-comparison/notes/legacy-assets-v7-sha256.txt</code></td>
+<td style="text-align: right;">9</td>
+<td>the confirmatory-stage display files the manuscript keeps frozen</td>
 </tr>
 </tbody>
 </table>
@@ -347,23 +397,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ├── common/R/
 │   ├── paths.R               the only file that resolves a location
 │   └── io.R                  typed readers; assert on every read
-├── data-frozen/              36 MB, 120 files — see CODEBOOK.md
+├── data-frozen/              the confirmatory stage: 36 MB, 120 evidence files — see CODEBOOK.md
 │   ├── design/               the 32-cell design and truth lock
 │   ├── confirmatory/         11 files, the run's final output
 │   ├── worker-tiers/         648k endpoints + 324k scores + 108k seeds
 │   ├── empirical/            34 SRS artifacts + the CC-BY response mirror
 │   ├── validation/           the Phase 8 interval-validation artifacts
 │   └── receipts/             two cross-cutting locked receipts
-├── exhibits/                 the runnable layer, 10 files
-├── outputs/                  9 figures, 6 floats, the 196-key ledger
-├── reference-code/           the pipeline, annotated, NEVER sourced
+├── paired-comparison/        the paired comparison
+│   ├── data/                 32 saved-result files
+│   ├── tools/                the article's own reconstruction scripts
+│   ├── floats/  figures/     the article's tables and figures, as deposited
+│   ├── protocol/             plan, contracts, designs, lock, manifests, truth
+│   ├── engine/               engine sources, cloud record, deterministic tests
+│   └── manuscript-records/   the Online Supplement's companion records
+├── exhibits/                 the runnable layer: 01–08 the confirmatory stage, 10_article_v7.R the article
+├── outputs/                  what the article prints: 11 figures, 16 floats, the 1,402-key ledger
+│   └── confirmatory-stage/   the confirmatory stage: 9 figures, 6 floats, the 196-key ledger
+├── reference-code/           the confirmatory pipeline, annotated, NEVER sourced
 ├── provenance/               boundary, seeds, governance, the registers
 ├── verification/             the gates, their controls, and the oracles
 └── docs/                     this guide</code></pre>
 </section>
-<section id="two-conventions-carry-the-rest" class="level2" data-number="10.3">
-<h2 data-number="10.3" class="anchored" data-anchor-id="two-conventions-carry-the-rest"><span class="header-section-number">10.3</span> Two conventions carry the rest</h2>
+<section id="three-conventions-carry-the-rest" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="three-conventions-carry-the-rest"><span class="header-section-number">10.3</span> Three conventions carry the rest</h2>
 <p><strong>Absolute paths live in exactly one file.</strong> <code>common/R/paths.R</code> resolves the package root by walking up to a <code>.replication-root</code> marker, and contains no absolute path itself. Every entry point works when invoked by absolute path from outside the clone — including from a directory whose name contains a space, which is what the cold-start rehearsal deliberately tests.</p>
+<p><strong>The article’s own scripts run unchanged.</strong> <code>exhibits/10_article_v7.R</code> runs <code>paired-comparison/tools/</code> in a scratch copy of the deposit and collects their outputs, so the scripts that built the manuscript build the archive and the deposit is never written to.</p>
 <p><strong><code>reference-code/</code> is never sourced or executed by the registered runnable layer.</strong> Verification may read it as archival text/data for banner and digest checks. <code>verification/verify_quarantine.py</code> audits source, import, and subprocess calls, and the cold-start suite also rebuilds with the entire directory unavailable.</p>
 </section>
 <section id="the-one-command-that-runs-everything" class="level2" data-number="10.4">
@@ -395,21 +454,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>reference-code/PIPELINE.md</code></td>
-<td>how the snapshot was produced, including how the run failed</td>
+<td>how the confirmatory snapshot was produced, including how the run failed</td>
 </tr>
 <tr class="even">
+<td><code>paired-comparison/README.md</code></td>
+<td>the paired comparison: modules, the article’s two levels of reproduction, what is not deposited</td>
+</tr>
+<tr class="odd">
 <td><code>provenance/publication-boundary.md</code></td>
 <td>what ships, what does not, and why</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>provenance/seed-tree.md</code></td>
 <td>the seed layout, measured rather than described</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>DATA_ACCESS.md</code></td>
 <td>the SRS provenance chain and how to re-obtain it</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>LICENSE-SCOPE.md</code></td>
 <td>which licence covers which file</td>
 </tr>

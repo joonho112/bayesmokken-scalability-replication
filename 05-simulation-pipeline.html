@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; The simulation pipeline – A Calibrated Bayesian Bootstrap Interval for Mokken's H</title>
+<title>5&nbsp; The simulation pipelines – A Calibrated Bayesian Bootstrap Interval for Mokken's H</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -121,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-simulation-pipeline.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-simulation-pipeline.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -170,7 +170,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-data.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The frozen data</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The data</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -182,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-simulation-pipeline.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -225,15 +225,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#what-ran" id="toc-what-ran" class="nav-link active" data-scroll-target="#what-ran"><span class="header-section-number">5.1</span> What ran</a></li>
-  <li><a href="#it-did-not-go-smoothly-and-that-is-on-the-record" id="toc-it-did-not-go-smoothly-and-that-is-on-the-record" class="nav-link" data-scroll-target="#it-did-not-go-smoothly-and-that-is-on-the-record"><span class="header-section-number">5.2</span> It did not go smoothly, and that is on the record</a></li>
-  <li><a href="#a-defect-was-found-confirmed-and-bounded-before-the-gate" id="toc-a-defect-was-found-confirmed-and-bounded-before-the-gate" class="nav-link" data-scroll-target="#a-defect-was-found-confirmed-and-bounded-before-the-gate"><span class="header-section-number">5.3</span> A defect was found, confirmed, and bounded — before the gate</a></li>
-  <li><a href="#then-the-gate" id="toc-then-the-gate" class="nav-link" data-scroll-target="#then-the-gate"><span class="header-section-number">5.4</span> Then the gate</a></li>
-  <li><a href="#the-reference-code" id="toc-the-reference-code" class="nav-link" data-scroll-target="#the-reference-code"><span class="header-section-number">5.5</span> The reference code</a>
+  <li><a href="#the-confirmatory-stage" id="toc-the-confirmatory-stage" class="nav-link active" data-scroll-target="#the-confirmatory-stage"><span class="header-section-number">5.1</span> The confirmatory stage</a>
   <ul class="collapse">
-  <li><a href="#the--v1.1-pairs" id="toc-the--v1.1-pairs" class="nav-link" data-scroll-target="#the--v1.1-pairs"><span class="header-section-number">5.5.1</span> The <code>-v1.1</code> pairs</a></li>
+  <li><a href="#what-ran" id="toc-what-ran" class="nav-link" data-scroll-target="#what-ran"><span class="header-section-number">5.1.1</span> What ran</a></li>
+  <li><a href="#it-did-not-go-smoothly-and-that-is-on-the-record" id="toc-it-did-not-go-smoothly-and-that-is-on-the-record" class="nav-link" data-scroll-target="#it-did-not-go-smoothly-and-that-is-on-the-record"><span class="header-section-number">5.1.2</span> It did not go smoothly, and that is on the record</a></li>
+  <li><a href="#a-defect-was-found-confirmed-and-bounded-before-the-gate" id="toc-a-defect-was-found-confirmed-and-bounded-before-the-gate" class="nav-link" data-scroll-target="#a-defect-was-found-confirmed-and-bounded-before-the-gate"><span class="header-section-number">5.1.3</span> A defect was found, confirmed, and bounded — before the gate</a></li>
+  <li><a href="#then-the-gate" id="toc-then-the-gate" class="nav-link" data-scroll-target="#then-the-gate"><span class="header-section-number">5.1.4</span> Then the gate</a></li>
+  <li><a href="#the-reference-code" id="toc-the-reference-code" class="nav-link" data-scroll-target="#the-reference-code"><span class="header-section-number">5.1.5</span> The reference code</a></li>
   </ul></li>
-  <li><a href="#what-you-can-and-cannot-re-run" id="toc-what-you-can-and-cannot-re-run" class="nav-link" data-scroll-target="#what-you-can-and-cannot-re-run"><span class="header-section-number">5.6</span> What you can and cannot re-run</a></li>
+  <li><a href="#the-paired-comparison" id="toc-the-paired-comparison" class="nav-link" data-scroll-target="#the-paired-comparison"><span class="header-section-number">5.2</span> The paired comparison</a>
+  <ul class="collapse">
+  <li><a href="#the-lock" id="toc-the-lock" class="nav-link" data-scroll-target="#the-lock"><span class="header-section-number">5.2.1</span> The lock</a></li>
+  <li><a href="#what-ran-1" id="toc-what-ran-1" class="nav-link" data-scroll-target="#what-ran-1"><span class="header-section-number">5.2.2</span> What ran</a></li>
+  <li><a href="#the-cloud-environment" id="toc-the-cloud-environment" class="nav-link" data-scroll-target="#the-cloud-environment"><span class="header-section-number">5.2.3</span> The cloud environment</a></li>
+  <li><a href="#what-ships-and-what-does-not" id="toc-what-ships-and-what-does-not" class="nav-link" data-scroll-target="#what-ships-and-what-does-not"><span class="header-section-number">5.2.4</span> What ships, and what does not</a></li>
+  </ul></li>
+  <li><a href="#what-you-can-and-cannot-re-run" id="toc-what-you-can-and-cannot-re-run" class="nav-link" data-scroll-target="#what-you-can-and-cannot-re-run"><span class="header-section-number">5.3</span> What you can and cannot re-run</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/blob/main/docs/05-simulation-pipeline.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/joonho112/bayesmokken-scalability-replication/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -242,7 +249,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipeline</span></h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The simulation pipelines</span></h1>
 </div>
 
 
@@ -259,9 +266,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>The confirmatory study ran once, on one cloud instance, in July 2026. This chapter is the short version; <code>reference-code/PIPELINE.md</code> is the full one, and every figure in both is drawn from a receipt that ships.</p>
-<section id="what-ran" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="what-ran"><span class="header-section-number">5.1</span> What ran</h2>
+<p>The article’s simulation evidence comes from two runs, each fixed by its own protocol lock before its outcomes existed:</p>
+<table class="table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Where it ran</th>
+<th style="text-align: right;">Scheduled</th>
+<th>Full record</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>the confirmatory stage</td>
+<td>one AWS instance, July 2026, twelve workers</td>
+<td style="text-align: right;">108,000 replications</td>
+<td><code>reference-code/PIPELINE.md</code></td>
+</tr>
+<tr class="even">
+<td>the paired comparison</td>
+<td>Google Cloud, under a lock of 2026-10-06</td>
+<td style="text-align: right;">198,001 outer samples</td>
+<td><code>paired-comparison/README.md</code></td>
+</tr>
+</tbody>
+</table>
+<p>This chapter is the short version of each. Every figure in it is drawn from a receipt or lock that ships.</p>
+<section id="the-confirmatory-stage" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="the-confirmatory-stage"><span class="header-section-number">5.1</span> The confirmatory stage</h2>
+<p>The confirmatory study ran once, on one cloud instance, in July 2026. The training and held-out selection that fixed the calibration constant came first, on earlier subfamilies; the confirmatory test used fresh subfamilies. (A first scheduled attempt, SF03, was sealed without examining its results after an infrastructure failure.)</p>
+<section id="what-ran" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="what-ran"><span class="header-section-number">5.1.1</span> What ran</h3>
 <table class="table">
 <colgroup>
 <col style="width: 50%">
@@ -288,8 +329,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>The launcher, worker, finalizer and independent validator were all <strong>hash-bound and reused unchanged</strong> from the pre-declared protocol. The output root was verified absent before the run started, so nothing could be mistaken for a previous attempt.</p>
 </section>
-<section id="it-did-not-go-smoothly-and-that-is-on-the-record" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="it-did-not-go-smoothly-and-that-is-on-the-record"><span class="header-section-number">5.2</span> It did not go smoothly, and that is on the record</h2>
+<section id="it-did-not-go-smoothly-and-that-is-on-the-record" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="it-did-not-go-smoothly-and-that-is-on-the-record"><span class="header-section-number">5.1.2</span> It did not go smoothly, and that is on the record</h3>
 <p><code>v3-aws-run-completion-marker-v1.txt</code>:</p>
 <pre><code>status=FAIL
 exit_status=1
@@ -337,8 +378,8 @@ Note
 </div>
 </div>
 </section>
-<section id="a-defect-was-found-confirmed-and-bounded-before-the-gate" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="a-defect-was-found-confirmed-and-bounded-before-the-gate"><span class="header-section-number">5.3</span> A defect was found, confirmed, and bounded — before the gate</h2>
+<section id="a-defect-was-found-confirmed-and-bounded-before-the-gate" class="level3" data-number="5.1.3">
+<h3 data-number="5.1.3" class="anchored" data-anchor-id="a-defect-was-found-confirmed-and-bounded-before-the-gate"><span class="header-section-number">5.1.3</span> A defect was found, confirmed, and bounded — before the gate</h3>
 <p>Before any outcome was evaluated, an audit compared the truth values in the launch lock against those serialized into the endpoint files.</p>
 <table class="table">
 <tbody>
@@ -381,8 +422,8 @@ Note
 </div>
 </div>
 </section>
-<section id="then-the-gate" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="then-the-gate"><span class="header-section-number">5.4</span> Then the gate</h2>
+<section id="then-the-gate" class="level3" data-number="5.1.4">
+<h3 data-number="5.1.4" class="anchored" data-anchor-id="then-the-gate"><span class="header-section-number">5.1.4</span> Then the gate</h3>
 <table class="table">
 <colgroup>
 <col style="width: 50%">
@@ -417,8 +458,8 @@ Note
 </table>
 <p>Those three counts are the tiers this package ships, confirmed by a receipt written at the time rather than by counting files afterwards. The readers in <code>common/R/io.R</code> assert the same numbers on every load.</p>
 </section>
-<section id="the-reference-code" class="level2" data-number="5.5">
-<h2 data-number="5.5" class="anchored" data-anchor-id="the-reference-code"><span class="header-section-number">5.5</span> The reference code</h2>
+<section id="the-reference-code" class="level3" data-number="5.1.5">
+<h3 data-number="5.1.5" class="anchored" data-anchor-id="the-reference-code"><span class="header-section-number">5.1.5</span> The reference code</h3>
 <p><code>reference-code/</code> holds the pipeline as it ran. The registered runnable layer does not source, import, or execute it:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> verification/verify_quarantine.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Verification may still read archival files as text/data for banner and digest checks. The execution boundary is a rule, not an accident. The archival code cannot run here — it needs the research tree’s layout, a twelve-worker fleet and about 32 core-hours — and keeping it unsourced means it cannot break a build, which in turn lets it stay <strong>faithful to what actually ran</strong> rather than being quietly modernised until it no longer documents the run it exists to document.</p>
@@ -431,16 +472,117 @@ Note
   scripts/        32 launch, lock, audit, profile and summarize scripts
   PIPELINE.md     the full narrative</code></pre>
 <p>Every <code>.R</code> file carries a nine-line banner saying it is archival. <strong>No code line was changed</strong>: <code>ARCHIVAL-DIGESTS.csv</code> records the archival and shipped SHA-256 for all 52 files, so <code>tail -n +11 &lt;file&gt; | shasum -a 256</code> recovers the original exactly.</p>
-<section id="the--v1.1-pairs" class="level3" data-number="5.5.1">
-<h3 data-number="5.5.1" class="anchored" data-anchor-id="the--v1.1-pairs"><span class="header-section-number">5.5.1</span> The <code>-v1.1</code> pairs</h3>
+<section id="the--v1.1-pairs" class="level4" data-number="5.1.5.1">
+<h4 data-number="5.1.5.1" class="anchored" data-anchor-id="the--v1.1-pairs"><span class="header-section-number">5.1.5.1</span> The <code>-v1.1</code> pairs</h4>
 <p>Several engine and script files exist in a base and a <code>-v1.1</code> form. The <code>-v1.1</code> set produced the shipped evidence; the base set is its predecessor. Both ship because the audit scripts that compare them — <code>audit-primary-v1.1-execution-path.R</code>, <code>validate-primary-runtime-identity.R</code> — are part of the record. Reading the pair is how you check that the revision changed what it said it changed.</p>
 </section>
 </section>
-<section id="what-you-can-and-cannot-re-run" class="level2" data-number="5.6">
-<h2 data-number="5.6" class="anchored" data-anchor-id="what-you-can-and-cannot-re-run"><span class="header-section-number">5.6</span> What you can and cannot re-run</h2>
-<p><strong>Cannot:</strong> the pipeline. Documented, not enabled.</p>
-<p><strong>Can:</strong> everything downstream. <code>exhibits/00_build_all.R</code> rebuilds all 15 exhibits and the ledger in about six seconds.</p>
-<p><strong>Can, independently:</strong> recompute any coverage number from <code>data-frozen/worker-tiers/endpoints/</code>. All 648,000 rows are there, with <code>interval_defined</code> so undefined intervals can be counted as the unconditional misses they are. And <code>replication-features/</code> carries the seed of every one of the 108,000 replications, so an individual replication can be regenerated rather than taken on trust — <code>provenance/seed-tree.md</code> shows how.</p>
+</section>
+<section id="the-paired-comparison" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="the-paired-comparison"><span class="header-section-number">5.2</span> The paired comparison</h2>
+<section id="the-lock" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="the-lock"><span class="header-section-number">5.2.1</span> The lock</h3>
+<p>The paired comparison was fixed by the internal protocol lock <code>PAPERA-V4-REVISION-20261006-v1</code> (<code>paired-comparison/protocol/lock.json</code>), recorded at 2026-10-06T11:56:18Z — after the confirmatory results were known and before any new sample was drawn. It is an internal, time-ordered record, not an externally witnessed registration, and the article says so.</p>
+<p>The lock names, by SHA-256, everything the run was allowed to use: eight run manifests, the 59-condition register, the finite-draw design, the 37-file runtime payload and the eight provenance files it was built from. <code>verify_paired_governance.R</code> walks that chain against what ships (<a href="./08-governance.html">governance</a>).</p>
+</section>
+<section id="what-ran-1" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="what-ran-1"><span class="header-section-number">5.2.2</span> What ran</h3>
+<p>On fresh common samples from the confirmatory stage’s 32 population laws, the calibrated interval was computed side by side with the five other standard intervals and the two screened diagnostics, in five modules:</p>
+<table class="table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Module</th>
+<th>What</th>
+<th style="text-align: right;">Conditions</th>
+<th style="text-align: right;">Scheduled outer samples</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>the paired comparison on the 32 confirmatory laws</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">108,000 (22 regular × 4,000 + 10 stress × 2,000)</td>
+<td>B = 2,000</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>matched N / J contrasts at H = .30</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">40,000</td>
+<td>B = 2,000</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>designated-pair gap (tie) sensitivity</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">48,000</td>
+<td>B = 2,000</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td>finite-draw sensitivity with independent inner seeds</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2,000</td>
+<td>B ∈ {2,000; 10,000; 50,000}</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td>the Scientific Reasoning Scale application</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>B ∈ {2,000; 10,000; 50,000}</td>
+</tr>
+</tbody>
+</table>
+<p>In all, 198,001 scheduled scientific outer samples and 1,596,820 endpoint rows. The lock also schedules three pilot manifests (37 outer samples), which are excluded from every analysis. The confirmatory stage’s original response matrices were not recovered and shown identical, which is why the paired comparison drew fresh common samples under the same laws.</p>
+</section>
+<section id="the-cloud-environment" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="the-cloud-environment"><span class="header-section-number">5.2.3</span> The cloud environment</h3>
+<table class="table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Platform</td>
+<td>Google Cloud, Linux x86_64</td>
+</tr>
+<tr class="even">
+<td>Software</td>
+<td>R 4.6.0, <code>mokken</code> 3.1.2, <code>boot</code> 1.3-32</td>
+</tr>
+<tr class="odd">
+<td>Environment record</td>
+<td><code>engine/cloud/package-env.lock.json</code>: package versions, build strings, source-tarball digests, single-thread settings, and the protocol lock’s digest</td>
+</tr>
+<tr class="even">
+<td>Parity smoke</td>
+<td><code>engine/cloud/receipts/gcp-stochastic-smoke.json</code>: <strong>PASS</strong> on the pilot manifest, with all 37 payload inputs verified</td>
+</tr>
+</tbody>
+</table>
+<p>Every random stream is seeded from one of three domains (sample, BB, NPB) by a contiguous allocator; <code>paired-comparison/engine/run/README.md</code> documents the contract. The engine <strong>refuses</strong> to generate samples or draws anywhere but on a verified Google Cloud Linux node. That is a property of <code>runner.R</code> and <code>sample-factory.R</code>, not a configuration, and nothing in this package starts, bills or authorizes a cloud resource.</p>
+</section>
+<section id="what-ships-and-what-does-not" class="level3" data-number="5.2.4">
+<h3 data-number="5.2.4" class="anchored" data-anchor-id="what-ships-and-what-does-not"><span class="header-section-number">5.2.4</span> What ships, and what does not</h3>
+<p>The protocol, designs and specifications, the lock and its sidecars, the module D and E manifests and the three pilot manifests, the engine sources, the cloud record, and the 32 saved-result files ship. Two things do not: the module A, B and C production job manifests (90.1, 30.2 and 37.4 MB of per-job seed and condition rows), whose digests are in the lock, and the 8.9 GiB of per-replication exports that the saved results aggregate.</p>
+</section>
+</section>
+<section id="what-you-can-and-cannot-re-run" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="what-you-can-and-cannot-re-run"><span class="header-section-number">5.3</span> What you can and cannot re-run</h2>
+<p><strong>Cannot:</strong> either stage’s stochastic computation. The confirmatory pipeline is documented, not enabled; the paired comparison’s engine runs only on a verified cloud node.</p>
+<p><strong>Can:</strong> everything downstream. <code>exhibits/00_build_all.R</code> rebuilds the article’s 27 exhibits, the confirmatory stage’s 15, and both ledgers in about 16 seconds.</p>
+<p><strong>Can, independently:</strong> recompute any coverage number of the confirmatory stage from <code>data-frozen/worker-tiers/endpoints/</code>. All 648,000 rows are there, with <code>interval_defined</code> so undefined intervals can be counted as the unconditional misses they are. And <code>replication-features/</code> carries the seed of every one of the 108,000 replications, so an individual replication can be regenerated rather than taken on trust — <code>provenance/seed-tree.md</code> shows how. For the paired comparison, the article’s own scripts also run directly in <code>paired-comparison/</code>; its README gives the commands.</p>
 
 
 </section>
